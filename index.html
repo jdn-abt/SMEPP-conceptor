@@ -68,6 +68,20 @@
       box-sizing: border-box;
     }
 
+    .slide-num-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 1px 6px;
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
     .slide-header {
       background-color: #000000;
       color: #ffffff;
@@ -150,34 +164,47 @@
       background-size: 24px 24px;
     }
 
-    /* Impression & Export PDF Haute Définition 16:9 */
+    /* Impression & Export PDF Haute Définition Paysage 16:9 */
     @media print {
       @page {
-        size: 297mm 167mm;
+        size: 297mm 167mm landscape;
         margin: 0;
       }
-      body {
+      html, body {
+        width: 297mm !important;
+        height: 167mm !important;
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
+        overflow: visible !important;
       }
-      #top-header, #sticky-nav, #editor-section, #crop-modal, .no-print {
+      #top-header, #sticky-nav, #editor-section, #crop-modal, .slide-num-badge, .no-print {
         display: none !important;
       }
       #preview-section {
         display: block !important;
+        width: 297mm !important;
         padding: 0 !important;
         margin: 0 !important;
+        background: #ffffff !important;
+      }
+      #slides-container {
+        width: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
       .slide-wrapper {
         width: 297mm !important;
         height: 167mm !important;
-        max-width: none !important;
+        max-width: 297mm !important;
+        min-width: 297mm !important;
         margin: 0 !important;
         border: none !important;
         box-shadow: none !important;
         page-break-after: always;
         break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -199,7 +226,6 @@
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div class="flex items-center gap-3">
         <div id="header-crest-preview" class="w-11 h-11 rounded-full bg-white flex items-center justify-center overflow-hidden border-2 border-slate-500 shrink-0">
-          <!-- Rondache SVG par défaut -->
           <svg viewBox="0 0 100 100" class="w-full h-full">
             <circle cx="50" cy="50" r="48" fill="#000" stroke="#fff" stroke-width="2"/>
             <path d="M 12 50 A 38 38 0 0 1 88 50 Z" fill="#b91c1c"/>
@@ -210,10 +236,15 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-base md:text-lg font-extrabold tracking-wide text-white leading-tight">
-            GÉNÉRATEUR SMEPP — ORDRE INITIAL
-          </h1>
-          <p class="text-xs text-slate-400">PSIG SABRE • LA ROCHE-SUR-YON • Format 16:9 (31 slides)</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base md:text-lg font-extrabold tracking-wide text-white leading-tight">
+              GÉNÉRATEUR SMEPP — ORDRE INITIAL
+            </h1>
+            <span id="autosave-indicator" class="text-[10px] font-semibold text-emerald-400 bg-emerald-950/70 border border-emerald-700/50 px-2 py-0.5 rounded-full">
+              Sauvegarde auto active
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">PSIG SABRE • LA ROCHE-SUR-YON • Format Paysage 16:9 (31 slides)</p>
         </div>
       </div>
 
@@ -235,6 +266,9 @@
           📂 Importer JSON
           <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
         </label>
+        <button onclick="resetAllData()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-amber-300 transition" title="Réinitialiser le brouillon">
+          ↺ Nouveau
+        </button>
         <button onclick="triggerPrintPDF()" class="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-bold text-white shadow transition">
           🖨️ Imprimer / Exporter PDF
         </button>
@@ -274,7 +308,6 @@
 
     <!-- ONGLET 0 : GARDE & SITUATION (SLIDES 1-10) -->
     <section class="tab-panel space-y-6">
-      <!-- Page de garde & Écusson -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-4">
           <div>
@@ -408,7 +441,6 @@
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-5">
         <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">I. Modes d'Action, Amis, Environnement, Météo & Cadre Légal (Slides 6-10)</h2>
 
-        <!-- D - Modes d'action adverse -->
         <div class="space-y-2">
           <h3 class="text-xs font-bold text-amber-400 uppercase">D — Modes d'Action Adverse (Slide 6)</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -418,7 +450,6 @@
           </div>
         </div>
 
-        <!-- E - Amis & F - Population/Médias -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-700">
           <div class="space-y-2">
             <h3 class="text-xs font-bold text-amber-400 uppercase">E — Amis (Slide 7)</h3>
@@ -439,7 +470,6 @@
           </div>
         </div>
 
-        <!-- G - Météo & H - Cadre Légal -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-700">
           <div class="space-y-2">
             <h3 class="text-xs font-bold text-amber-400 uppercase">G — Météo (Slide 9)</h3>
@@ -483,7 +513,6 @@
         </div>
       </div>
 
-      <!-- Barre de navigation bas de page -->
       <div class="flex items-center justify-between pt-2 pb-4 border-t border-slate-800">
         <div></div>
         <button onclick="showTab(1)" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs sm:text-sm font-bold text-white shadow transition">
@@ -516,7 +545,6 @@
         </div>
       </div>
 
-      <!-- Tableau d'articulation dynamique -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
           <div>
@@ -537,7 +565,6 @@
                 <th class="p-2.5 border border-slate-700">Trigrammes (séparés par espace/virgule)</th>
                 <th class="p-2.5 border border-slate-700">Fonction / Mission</th>
                 <th class="p-2.5 border border-slate-700">Équipement</th>
-                <th class="p-2.5 border border-slate-700">Radio (CONF / Back-up)</th>
                 <th class="p-2.5 border border-slate-700">VL</th>
                 <th class="p-2.5 border border-slate-700 text-center">Suppr.</th>
               </tr>
@@ -545,9 +572,49 @@
             <tbody id="articulation-tbody"></tbody>
           </table>
         </div>
+
+        <!-- Moyen Radio sous le tableau (Principal + Secondaire Spare) -->
+        <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Moyen radio (Principal & Secondaire / Spare)</h3>
+            <span class="text-[11px] text-slate-400">CONF / DIR / Conférence téléphonique</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Moyen Principal -->
+            <div class="bg-slate-800/70 border border-slate-700 rounded-lg p-3 space-y-2">
+              <label class="block text-xs font-bold text-blue-300">Moyen principal</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <select id="radio-main-type" onchange="updateRadioConfig('mainType', this.value)" class="bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-2 text-xs font-semibold text-white">
+                  <option value="CONF">CONF</option>
+                  <option value="DIR">DIR</option>
+                  <option value="Conférence téléphonique">Conférence téléphonique</option>
+                </select>
+                <input type="text" id="radio-main-val" oninput="updateRadioConfig('mainVal', this.value)" placeholder="Ex: 85 / 3323 / code conf" class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
+              </div>
+            </div>
+
+            <!-- Moyen Secondaire (Spare) -->
+            <div class="bg-slate-800/70 border border-slate-700 rounded-lg p-3 space-y-2">
+              <label class="block text-xs font-bold text-emerald-300">Moyen secondaire (Spare)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <select id="radio-spare-type" onchange="updateRadioConfig('spareType', this.value)" class="bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-2 text-xs font-semibold text-white">
+                  <option value="DIR">DIR</option>
+                  <option value="CONF">CONF</option>
+                  <option value="Conférence téléphonique">Conférence téléphonique</option>
+                </select>
+                <input type="text" id="radio-spare-val" oninput="updateRadioConfig('spareVal', this.value)" placeholder="Ex: 3323 / 85 / 00000" class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-300 bg-slate-950/70 border border-slate-800 rounded-lg px-3 py-2">
+            <span class="text-slate-400 font-semibold">Rendu : </span>
+            <span id="radio-preview-text" class="font-bold text-amber-300"></span>
+          </div>
+        </div>
       </div>
 
-      <!-- Barre de navigation bas de page -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-4 border-t border-slate-800">
         <button onclick="showTab(0)" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-200 transition">
           ← Étape précédente
@@ -580,19 +647,14 @@
           </div>
         </div>
 
-        <!-- Champs complémentaires selon la slide sélectionnée -->
         <div id="terrain-extra-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-900/70 p-3 rounded-lg border border-slate-700"></div>
-
-        <!-- Barre d'outils de dessin -->
         <div id="toolbar-terrain"></div>
 
-        <!-- Zone Canvas -->
         <div class="canvas-stage canvas-grid" id="stage-terrain">
           <canvas id="canvas-terrain" class="w-full h-full block"></canvas>
         </div>
       </div>
 
-      <!-- Barre de navigation bas de page -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-4 border-t border-slate-800">
         <button onclick="showTab(1)" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-200 transition">
           ← Étape précédente
@@ -605,7 +667,6 @@
 
     <!-- ONGLET 3 : VL, AO, EFFRACTION & ASSAUT (SLIDES 22-28) -->
     <section class="tab-panel hidden space-y-6">
-      <!-- Slide 22 : Organisation VL / Colonne -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <div>
@@ -632,7 +693,6 @@
         </div>
       </div>
 
-      <!-- Effraction & Assaut Textes (Slides 24, 25, 27) -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">Effraction & Assaut — Consignes (Slides 24, 25, 27)</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -657,12 +717,11 @@
         </div>
       </div>
 
-      <!-- Atelier Graphique : AO (23), Portes Effrac (26), Schéma Assaut (28) -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col gap-3 border-b border-slate-700 pb-3">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Atelier Graphique : AO, Portes Effraction & Schéma Assaut (Slides 23, 26, 28)</h2>
-            <p class="text-xs text-slate-400">Sur la slide 23 (AO), cliquez sur « Placer pions AO » pour positionner directement les trigrammes verts sur la vue aérienne.</p>
+            <p class="text-xs text-slate-400">Sur la slide 23 (AO), cliquez sur « Placer pions AO » puis glissez chaque pion à son poste sur la carte.</p>
           </div>
           <div class="w-full">
             <select id="select-canvas-tactique" onchange="selectCanvasKey('tactique', this.value)" class="w-full max-w-full truncate bg-slate-900 border border-blue-500 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none">
@@ -680,7 +739,6 @@
         </div>
       </div>
 
-      <!-- Barre de navigation bas de page -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-4 border-t border-slate-800">
         <button onclick="showTab(2)" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-200 transition">
           ← Étape précédente
@@ -721,7 +779,6 @@
         </div>
       </div>
 
-      <!-- Barre de navigation bas de page -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-4 border-t border-slate-800">
         <button onclick="showTab(3)" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-200 transition">
           ← Étape précédente
@@ -768,15 +825,19 @@
   <!-- ZONE 2 : APERÇU 31 SLIDES 16:9, RETOUCHES DIRECTES & EXPORT PDF -->
   <section id="preview-section" class="hidden flex-1 w-full bg-slate-950 py-6 px-3">
     <div class="max-w-5xl mx-auto mb-5 bg-slate-900 border border-slate-700 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
-      <div class="text-xs text-slate-300">
-        <strong class="text-white">Mode Aperçu & Retouches :</strong> Cliquez sur n'importe quel texte dans les 31 diapositives pour l'ajuster avant d'exporter en PDF (format paysage 16:9).
+      <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+        <strong class="text-white">Aperçu & Retouches :</strong>
+        <span>Cliquez sur un texte pour le modifier.</span>
+        <select id="jump-slide-select" onchange="jumpToSlide(this.value)" class="bg-slate-800 border border-slate-600 rounded px-2 py-1 text-xs font-bold text-amber-300">
+          <option value="">Aller à la slide...</option>
+        </select>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="switchMode('edit')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white">
           ← Retour saisie
         </button>
         <button onclick="triggerPrintPDF()" class="px-4 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-bold text-white shadow">
-          🖨️ Exporter en PDF (31 slides)
+          🖨️ Exporter PDF Paysage (31 slides)
         </button>
       </div>
     </div>
@@ -785,6 +846,8 @@
   </section>
 
   <script>
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v1';
+
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE AU DÉFILEMENT
     // =========================================================================
@@ -802,7 +865,7 @@
     }, { passive: true });
 
     // =========================================================================
-    // 2. ÉTAT GLOBAL DE L'APPLICATION (DATA STORE)
+    // 2. ÉTAT GLOBAL DE L'APPLICATION & SAUVEGARDE AUTOMATIQUE
     // =========================================================================
     const DEFAULT_CREST_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
@@ -816,103 +879,140 @@
       </svg>
     `);
 
-    const state = {
-      crestImg: DEFAULT_CREST_SVG,
-      uniteHeader: "PSIG SABRE — LA ROCHE-SUR-YON",
-      typeInter: "",
-      dateOp: "",
-      adresseTO: "",
-      sitGen: "",
-      sitPart: "",
-      targetNom: "",
-      targetPrenom: "",
-      hasAlias: false,
-      targetAlias: "",
-      targetDob: "",
-      targetAge: "",
-      targetPob: "",
-      targetTaille: "",
-      targetAspect: "Normale",
-      targetVehicule: "",
-      targetEmployeur: "",
-      targetCooccupants: "",
-      targetAntecedents: "",
-      targetComplements: "",
-      targetPhotos: [],
-      me1: "",
-      me2: "",
-      me3: "",
-      unitePJ: "",
-      soutienAmis: "",
-      popContext: "Favorable",
-      popDetail: "",
-      medias: "",
-      leverJour: "",
-      jourNuit: "Jour",
-      eclairagePublic: false,
-      cadreEnquete: "Flagrance",
-      effractionLegal: "OUI",
-      art76: false,
-      art78: false,
-      deInfo: "",
-      doInfo: "",
-      missionText: "",
-      t1: "",
-      t2: "",
-      t3: "",
-      articulation: [
-        { cell: "INTER 1", type: "INTER", trigs: "CDG DUF BER", func: "Assaut / Interpellation", equip: "Bouc. + LBD + Dot. ind.", radio: "CONF 1 (BU: CONF 2)", vl: "VL1" },
-        { cell: "EFFRAC", type: "EFFRAC", trigs: "MAR LEB", func: "Ouverture portes H1/H2", equip: "Bélier + Halligan + Masse", radio: "CONF 1 (BU: CONF 2)", vl: "VL2" },
-        { cell: "AO", type: "AO", trigs: "PET MOR", func: "Appui / Observation extérieur", equip: "Jumelles + Dot. ind.", radio: "CONF 1 (BU: CONF 2)", vl: "VL3" }
-      ],
-      vl1Text: "CDG DUF BER",
-      vl2Text: "MAR LEB",
-      vl3Text: "PET MOR",
-      transportDist: "",
-      transportTime: "",
-      demotAddr: "",
-      blindSides: {
-        s16_alpha: false,
-        s17_bravo: false,
-        s18_charlie: false,
-        s19_delta: false
-      },
-      effracH1: "",
-      effracH2: "",
-      effracOrga: "",
-      effracSortie: "",
-      assautMission: "",
-      assautItineraire: "",
-      assautCAT: "",
-      placeCDG: "",
-      placeCDM: "",
-      catList: [
-        "Allumage CAM dans le SOUM",
-        "Discrétion et silence absolus lors de l'approche",
-        "CR GD dès que le Target est interpellé + TO sécurisé",
-        "Destruction de preuves : surveillance accrue des individus et de leurs faits et gestes + CR BR",
-        "PAP FO : respect de l'intervention graduée et du cadre légal UDA"
-      ],
-      cncList: [
-        "Si Target extérieur TO : interpellation par INDIA coordonnée avec OSCAR",
-        "Si présence de plusieurs individus : sécuriser l'ensemble des personnes présentes avec discernement et isoler les individus"
-      ],
-      logistiqueSan: "CHD Vendée (La Roche-sur-Yon) à XX min / XX km — CIS La Roche-sur-Yon à XX min",
-      logistiqueComp: "",
-      canvases: {
-        s14_plan: { bg: null, shapes: [] },
-        s15_aerien: { bg: null, shapes: [] },
-        s16_alpha: { bg: null, shapes: [] },
-        s17_bravo: { bg: null, shapes: [] },
-        s18_charlie: { bg: null, shapes: [] },
-        s19_delta: { bg: null, shapes: [] },
-        s20_transport: { bg: null, shapes: [] },
-        s21_demot: { bg: null, shapes: [] },
-        s23_ao: { bg: null, shapes: [] },
-        s26_portes: { bg: null, shapes: [] },
-        s28_assaut: { bg: null, shapes: [] }
-      }
-    };
+    function createInitialState() {
+      return {
+        crestImg: DEFAULT_CREST_SVG,
+        uniteHeader: "PSIG SABRE — LA ROCHE-SUR-YON",
+        typeInter: "",
+        dateOp: "",
+        adresseTO: "",
+        sitGen: "",
+        sitPart: "",
+        targetNom: "",
+        targetPrenom: "",
+        hasAlias: false,
+        targetAlias: "",
+        targetDob: "",
+        targetAge: "",
+        targetPob: "",
+        targetTaille: "",
+        targetAspect: "Normale",
+        targetVehicule: "",
+        targetEmployeur: "",
+        targetCooccupants: "",
+        targetAntecedents: "",
+        targetComplements: "",
+        targetPhotos: [],
+        me1: "",
+        me2: "",
+        me3: "",
+        unitePJ: "",
+        soutienAmis: "",
+        popContext: "Favorable",
+        popDetail: "",
+        medias: "",
+        leverJour: "",
+        jourNuit: "Jour",
+        eclairagePublic: false,
+        cadreEnquete: "Flagrance",
+        effractionLegal: "OUI",
+        art76: false,
+        art78: false,
+        deInfo: "",
+        doInfo: "",
+        missionText: "",
+        t1: "",
+        t2: "",
+        t3: "",
+        articulation: [
+          { cell: "INTER 1", type: "INTER", trigs: "CDG DUF BER", func: "Assaut / Interpellation", equip: "Bouc. + LBD + Dot. ind.", vl: "VL1" },
+          { cell: "EFFRAC", type: "EFFRAC", trigs: "MAR LEB", func: "Ouverture portes H1/H2", equip: "Bélier + Halligan + Masse", vl: "VL2" },
+          { cell: "AO", type: "AO", trigs: "PET MOR", func: "Appui / Observation extérieur", equip: "Jumelles + Dot. ind.", vl: "VL3" }
+        ],
+        radioMainType: "CONF",
+        radioMainVal: "85",
+        radioSpareType: "DIR",
+        radioSpareVal: "3323",
+        vl1Text: "CDG DUF BER",
+        vl2Text: "MAR LEB",
+        vl3Text: "PET MOR",
+        transportDist: "",
+        transportTime: "",
+        demotAddr: "",
+        blindSides: {
+          s16_alpha: false,
+          s17_bravo: false,
+          s18_charlie: false,
+          s19_delta: false
+        },
+        effracH1: "",
+        effracH2: "",
+        effracOrga: "",
+        effracSortie: "",
+        assautMission: "",
+        assautItineraire: "",
+        assautCAT: "",
+        placeCDG: "",
+        placeCDM: "",
+        catList: [
+          "Allumage CAM dans le SOUM",
+          "Discrétion et silence absolus lors de l'approche",
+          "CR GD dès que le Target est interpellé + TO sécurisé",
+          "Destruction de preuves : surveillance accrue des individus et de leurs faits et gestes + CR BR",
+          "PAP FO : respect de l'intervention graduée et du cadre légal UDA"
+        ],
+        cncList: [
+          "Si Target extérieur TO : interpellation par INDIA coordonnée avec OSCAR",
+          "Si présence de plusieurs individus : sécuriser l'ensemble des personnes présentes avec discernement et isoler les individus"
+        ],
+        logistiqueSan: "CHD Vendée (La Roche-sur-Yon) à XX min / XX km — CIS La Roche-sur-Yon à XX min",
+        logistiqueComp: "",
+        canvases: {
+          s14_plan: { bg: null, shapes: [] },
+          s15_aerien: { bg: null, shapes: [] },
+          s16_alpha: { bg: null, shapes: [] },
+          s17_bravo: { bg: null, shapes: [] },
+          s18_charlie: { bg: null, shapes: [] },
+          s19_delta: { bg: null, shapes: [] },
+          s20_transport: { bg: null, shapes: [] },
+          s21_demot: { bg: null, shapes: [] },
+          s23_ao: { bg: null, shapes: [] },
+          s26_portes: { bg: null, shapes: [] },
+          s28_assaut: { bg: null, shapes: [] }
+        }
+      };
+    }
+
+    let state = createInitialState();
+
+    function saveDraftToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const badge = document.getElementById('autosave-indicator');
+        if (badge) {
+          badge.textContent = "Enregistré";
+          setTimeout(() => { badge.textContent = "Sauvegarde auto active"; }, 1200);
+        }
+      } catch (e) {}
+    }
+
+    function loadDraftFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state = Object.assign(createInitialState(), parsed);
+        if (parsed.blindSides) state.blindSides = Object.assign(createInitialState().blindSides, parsed.blindSides);
+        if (parsed.canvases) state.canvases = Object.assign(createInitialState().canvases, parsed.canvases);
+      } catch (e) {}
+    }
+
+    function resetAllData() {
+      if (!confirm("Réinitialiser tous les champs et dessins pour préparer un nouvel Ordre Initial ?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = createInitialState();
+      refreshAllUI();
+    }
 
     // =========================================================================
     // 3. LIAISON DES CHAMPS DE FORMULAIRE & LOGIQUE MÉTIER
@@ -921,18 +1021,27 @@
       document.querySelectorAll('[data-bind]').forEach(el => {
         const key = el.getAttribute('data-bind');
         if (state[key] !== undefined) el.value = state[key];
-        el.addEventListener('input', () => {
+        el.oninput = () => {
           state[key] = el.value;
-        });
+          saveDraftToStorage();
+        };
       });
 
       document.querySelectorAll('[data-bind-chk]').forEach(el => {
         const key = el.getAttribute('data-bind-chk');
         el.checked = !!state[key];
-        el.addEventListener('change', () => {
+        el.onchange = () => {
           state[key] = el.checked;
-        });
+          saveDraftToStorage();
+        };
       });
+
+      toggleConditional('alias-box', !!state.hasAlias);
+      toggleConditional('pop-detail-box', state.popContext === 'Défavorable');
+      toggleConditional('eclairage-box', state.jourNuit === 'Nuit');
+      toggleConditional('prelim-articles', state.cadreEnquete === 'Enquête Préliminaire');
+      document.getElementById('target-photo-count').textContent = `${state.targetPhotos.length} photo(s)`;
+      document.getElementById('header-crest-preview').innerHTML = `<img src="${state.crestImg}" class="w-full h-full object-contain"/>`;
     }
 
     function toggleConditional(id, show) {
@@ -947,6 +1056,7 @@
       if (!m) {
         state.targetAge = "";
         helper.textContent = "";
+        saveDraftToStorage();
         return;
       }
       const d = parseInt(m[1], 10);
@@ -964,6 +1074,7 @@
         state.targetAge = "";
         helper.textContent = "";
       }
+      saveDraftToStorage();
     }
 
     function handleCrestUpload(e) {
@@ -973,6 +1084,7 @@
       reader.onload = ev => {
         state.crestImg = ev.target.result;
         document.getElementById('header-crest-preview').innerHTML = `<img src="${state.crestImg}" class="w-full h-full object-contain"/>`;
+        saveDraftToStorage();
       };
       reader.readAsDataURL(file);
     }
@@ -980,6 +1092,7 @@
     function resetCrest() {
       state.crestImg = DEFAULT_CREST_SVG;
       document.getElementById('header-crest-preview').innerHTML = `<img src="${state.crestImg}" class="w-full h-full object-contain"/>`;
+      saveDraftToStorage();
     }
 
     function handleTargetPhotos(e) {
@@ -989,6 +1102,7 @@
         reader.onload = ev => {
           state.targetPhotos.push(ev.target.result);
           document.getElementById('target-photo-count').textContent = `${state.targetPhotos.length} photo(s)`;
+          saveDraftToStorage();
         };
         reader.readAsDataURL(f);
       });
@@ -997,10 +1111,11 @@
     function clearTargetPhotos() {
       state.targetPhotos = [];
       document.getElementById('target-photo-count').textContent = "0 photo";
+      saveDraftToStorage();
     }
 
     // =========================================================================
-    // 4. TABLEAU D'ARTICULATION & SYNCHRONISATION VL / AO
+    // 4. TABLEAU D'ARTICULATION, MOYEN RADIO & SYNCHRONISATION VL / AO
     // =========================================================================
     function renderArticulationTable() {
       const tbody = document.getElementById('articulation-tbody');
@@ -1019,9 +1134,8 @@
             </select>
           </td>
           <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(row.trigs)}" onchange="updateArt(${idx}, 'trigs', this.value)" class="w-32 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white uppercase font-mono"/></td>
-          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(row.func)}" onchange="updateArt(${idx}, 'func', this.value)" class="w-36 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
-          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(row.equip)}" onchange="updateArt(${idx}, 'equip', this.value)" class="w-36 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
-          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(row.radio)}" onchange="updateArt(${idx}, 'radio', this.value)" class="w-32 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
+          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(row.func)}" onchange="updateArt(${idx}, 'func', this.value)" class="w-40 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
+          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(row.equip)}" onchange="updateArt(${idx}, 'equip', this.value)" class="w-40 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
           <td class="p-1.5 border border-slate-700">
             <select onchange="updateArt(${idx}, 'vl', this.value)" class="bg-slate-800 border border-slate-600 rounded px-1.5 py-1 text-white">
               <option value="VL1" ${row.vl === 'VL1' ? 'selected' : ''}>VL1</option>
@@ -1040,17 +1154,65 @@
     function updateArt(idx, key, val) {
       state.articulation[idx][key] = val;
       syncVLFromArticulation();
+      saveDraftToStorage();
     }
 
     function addArticulationRow() {
-      state.articulation.push({ cell: "CELLULE", type: "INTER", trigs: "", func: "", equip: "", radio: "CONF 1", vl: "VL1" });
+      state.articulation.push({ cell: "CELLULE", type: "INTER", trigs: "", func: "", equip: "", vl: "VL1" });
       renderArticulationTable();
+      saveDraftToStorage();
     }
 
     function removeArtRow(idx) {
       state.articulation.splice(idx, 1);
       renderArticulationTable();
       syncVLFromArticulation();
+      saveDraftToStorage();
+    }
+
+    function formatRadioLabel(type, val) {
+      const cleanVal = (val || '').trim();
+      if (type === 'Conférence téléphonique') {
+        return cleanVal ? `Conférence téléphonique ${cleanVal}` : 'Conférence téléphonique';
+      }
+      return cleanVal ? `${type} ${cleanVal}` : type;
+    }
+
+    function getFormattedRadioString() {
+      const mainStr = formatRadioLabel(state.radioMainType, state.radioMainVal);
+      const spareValClean = (state.radioSpareVal || '').trim();
+      if (!spareValClean && state.radioSpareType === 'DIR') {
+        return `${mainStr} (spare non précisé)`;
+      }
+      const spareLower = state.radioSpareType === 'Conférence téléphonique'
+        ? `conférence téléphonique${spareValClean ? ' ' + spareValClean : ''}`
+        : `${state.radioSpareType}${spareValClean ? ' ' + spareValClean : ''}`;
+      return `${mainStr} (spare ${spareLower})`;
+    }
+
+    function bindRadioControls() {
+      const mainTypeEl = document.getElementById('radio-main-type');
+      const mainValEl = document.getElementById('radio-main-val');
+      const spareTypeEl = document.getElementById('radio-spare-type');
+      const spareValEl = document.getElementById('radio-spare-val');
+
+      if (mainTypeEl) mainTypeEl.value = state.radioMainType;
+      if (mainValEl) mainValEl.value = state.radioMainVal;
+      if (spareTypeEl) spareTypeEl.value = state.radioSpareType;
+      if (spareValEl) spareValEl.value = state.radioSpareVal;
+
+      renderRadioPreview();
+    }
+
+    function updateRadioConfig(key, val) {
+      state[key] = val;
+      renderRadioPreview();
+      saveDraftToStorage();
+    }
+
+    function renderRadioPreview() {
+      const el = document.getElementById('radio-preview-text');
+      if (el) el.textContent = getFormattedRadioString();
     }
 
     function syncVLFromArticulation() {
@@ -1068,6 +1230,7 @@
       if (i1) i1.value = state.vl1Text;
       if (i2) i2.value = state.vl2Text;
       if (i3) i3.value = state.vl3Text;
+      saveDraftToStorage();
     }
 
     function getTrigramType(tri) {
@@ -1100,7 +1263,7 @@
           const div = document.createElement('div');
           div.className = 'flex items-center gap-2';
           div.innerHTML = `
-            <input type="text" value="${escapeAttr(item)}" oninput="state['${listKey}'][${i}] = this.value" class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-sm text-white"/>
+            <input type="text" value="${escapeAttr(item)}" oninput="state['${listKey}'][${i}] = this.value; saveDraftToStorage();" class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-sm text-white"/>
             <button onclick="removeListItem('${listKey}', ${i})" class="px-2.5 py-1.5 bg-red-900/50 hover:bg-red-800 text-red-200 rounded-lg text-xs font-bold">✕</button>
           `;
           container.appendChild(div);
@@ -1111,11 +1274,13 @@
     function addListItem(listKey) {
       state[listKey].push("Nouvelle consigne...");
       renderListsEditor();
+      saveDraftToStorage();
     }
 
     function removeListItem(listKey, idx) {
       state[listKey].splice(idx, 1);
       renderListsEditor();
+      saveDraftToStorage();
     }
 
     // =========================================================================
@@ -1125,7 +1290,7 @@
       group: null,
       img: null,
       box: { x: 0, y: 0, w: 0, h: 0 },
-      dragMode: null, // 'move', 'nw', 'ne', 'sw', 'se'
+      dragMode: null,
       startX: 0,
       startY: 0,
       startBox: null
@@ -1140,7 +1305,6 @@
         canvas.width = img.width;
         canvas.height = img.height;
 
-        // Cadre initial centré au ratio 16:9
         const targetRatio = 16 / 9;
         let cw = img.width * 0.85;
         let ch = cw / targetRatio;
@@ -1175,14 +1339,12 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
 
-      // Assombrissement hors sélection
       ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
       ctx.fillRect(0, 0, canvas.width, box.y);
       ctx.fillRect(0, box.y + box.h, canvas.width, canvas.height - (box.y + box.h));
       ctx.fillRect(0, box.y, box.x, box.h);
       ctx.fillRect(box.x + box.w, box.y, canvas.width - (box.x + box.w), box.h);
 
-      // Bordure de sélection et règle des tiers
       const lw = Math.max(2, Math.round(canvas.width / 350));
       ctx.strokeStyle = '#3b82f6';
       ctx.lineWidth = lw;
@@ -1201,7 +1363,6 @@
       ctx.lineTo(box.x + box.w, box.y + (2 * box.h) / 3);
       ctx.stroke();
 
-      // Poignées des 4 coins
       const hs = Math.max(14, Math.round(canvas.width / 45));
       ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = '#1d4ed8';
@@ -1237,7 +1398,6 @@
         const pos = getPos(evt);
         const { box } = cropState;
         const tol = Math.max(26, canvas.width / 25);
-
         const near = (x1, y1) => Math.hypot(pos.x - x1, pos.y - y1) <= tol;
 
         if (near(box.x, box.y)) cropState.dragMode = 'nw';
@@ -1315,9 +1475,10 @@
       const ctx = out.getContext('2d');
       ctx.drawImage(img, box.x, box.y, box.w, box.h, 0, 0, out.width, out.height);
       const key = editors[group].currentKey;
-      state.canvases[key].bg = out.toDataURL('image/jpeg', 0.92);
+      state.canvases[key].bg = out.toDataURL('image/jpeg', 0.9);
       closeCropModal();
       redrawCanvas(group);
+      saveDraftToStorage();
     }
 
     function useFullUncroppedImage() {
@@ -1327,14 +1488,15 @@
       state.canvases[key].bg = img.src;
       closeCropModal();
       redrawCanvas(group);
+      saveDraftToStorage();
     }
 
     // =========================================================================
-    // 7. ATELIER GRAPHIQUE (ANNOTATIONS TACTIQUES & PLAN À LA LEVÉE)
+    // 7. ATELIER GRAPHIQUE (ANNOTATIONS TACTIQUES, DÉPLACEMENT PIONS & LEVÉE)
     // =========================================================================
     const editors = {
-      terrain: { currentKey: 's14_plan', tool: 'arrow', color: '#ef4444', lineWidth: 4, fontSize: 18, drawing: false, startX: 0, startY: 0, tempShape: null },
-      tactique: { currentKey: 's23_ao', tool: 'arrow', color: '#ef4444', lineWidth: 4, fontSize: 18, drawing: false, startX: 0, startY: 0, tempShape: null }
+      terrain: { currentKey: 's14_plan', tool: 'arrow', color: '#ef4444', lineWidth: 4, fontSize: 18, drawing: false, movingPinIdx: -1, startX: 0, startY: 0, tempShape: null },
+      tactique: { currentKey: 's23_ao', tool: 'arrow', color: '#ef4444', lineWidth: 4, fontSize: 18, drawing: false, movingPinIdx: -1, startX: 0, startY: 0, tempShape: null }
     };
 
     function buildToolbar(group) {
@@ -1392,7 +1554,7 @@
         const checked = !!state.blindSides[key];
         box.innerHTML = `
           <label class="flex items-center gap-2 text-xs font-bold text-amber-300 col-span-full cursor-pointer">
-            <input type="checkbox" ${checked ? 'checked' : ''} onchange="state.blindSides['${key}'] = this.checked" class="w-4 h-4 accent-amber-500"/>
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="state.blindSides['${key}'] = this.checked; saveDraftToStorage();" class="w-4 h-4 accent-amber-500"/>
             Face aveugle (affiche automatiquement la mention réglementaire « PAS DE VUE » sur la diapositive)
           </label>
         `;
@@ -1400,22 +1562,22 @@
         box.innerHTML = `
           <div>
             <label class="block text-[11px] text-slate-300">Distance Transport (km)</label>
-            <input type="text" value="${escapeAttr(state.transportDist)}" oninput="state.transportDist = this.value" placeholder="Ex: 14 km" class="w-full bg-slate-800 border border-slate-600 rounded px-2.5 py-1 text-xs text-white"/>
+            <input type="text" value="${escapeAttr(state.transportDist)}" oninput="state.transportDist = this.value; saveDraftToStorage();" placeholder="Ex: 14 km" class="w-full bg-slate-800 border border-slate-600 rounded px-2.5 py-1 text-xs text-white"/>
           </div>
           <div>
             <label class="block text-[11px] text-slate-300">Temps de trajet (min)</label>
-            <input type="text" value="${escapeAttr(state.transportTime)}" oninput="state.transportTime = this.value" placeholder="Ex: 18'" class="w-full bg-slate-800 border border-slate-600 rounded px-2.5 py-1 text-xs text-white"/>
+            <input type="text" value="${escapeAttr(state.transportTime)}" oninput="state.transportTime = this.value; saveDraftToStorage();" placeholder="Ex: 18'" class="w-full bg-slate-800 border border-slate-600 rounded px-2.5 py-1 text-xs text-white"/>
           </div>
           <div>
             <label class="block text-[11px] text-slate-300">Adresse point DEMOT</label>
-            <input type="text" value="${escapeAttr(state.demotAddr)}" oninput="state.demotAddr = this.value" placeholder="Ex: Parking zone artisanale..." class="w-full bg-slate-800 border border-slate-600 rounded px-2.5 py-1 text-xs text-white"/>
+            <input type="text" value="${escapeAttr(state.demotAddr)}" oninput="state.demotAddr = this.value; saveDraftToStorage();" placeholder="Ex: Parking zone artisanale..." class="w-full bg-slate-800 border border-slate-600 rounded px-2.5 py-1 text-xs text-white"/>
           </div>
         `;
       } else if (key === 's21_demot') {
         box.innerHTML = `
           <div class="col-span-full">
             <label class="block text-[11px] text-slate-300">Précision itinéraire DEMOT → Objectif</label>
-            <input type="text" value="${escapeAttr(state.demotAddr)}" oninput="state.demotAddr = this.value" placeholder="Adresse ou point de regroupement DEMOT" class="w-full bg-slate-800 border border-slate-600 rounded px-2.5 py-1 text-xs text-white"/>
+            <input type="text" value="${escapeAttr(state.demotAddr)}" oninput="state.demotAddr = this.value; saveDraftToStorage();" placeholder="Adresse ou point de regroupement DEMOT" class="w-full bg-slate-800 border border-slate-600 rounded px-2.5 py-1 text-xs text-white"/>
           </div>
         `;
       } else {
@@ -1450,18 +1612,21 @@
         });
       });
       redrawCanvas('tactique');
+      saveDraftToStorage();
     }
 
     function undoShape(group) {
       const key = editors[group].currentKey;
       state.canvases[key].shapes.pop();
       redrawCanvas(group);
+      saveDraftToStorage();
     }
 
     function clearCanvasShapes(group) {
       const key = editors[group].currentKey;
       state.canvases[key].shapes = [];
       redrawCanvas(group);
+      saveDraftToStorage();
     }
 
     function setupCanvasInteractions(group) {
@@ -1484,10 +1649,24 @@
         evt.preventDefault();
         const pos = getCoords(evt);
         const key = ed.currentKey;
+        const shapes = state.canvases[key].shapes;
+
+        for (let i = shapes.length - 1; i >= 0; i--) {
+          const s = shapes[i];
+          if (s.type === 'ao_pin' && Math.hypot(pos.x - s.x, pos.y - s.y) <= 34) {
+            ed.movingPinIdx = i;
+            return;
+          }
+          if (s.type === 'text' && Math.hypot(pos.x - (s.x + 30), pos.y - (s.y - 8)) <= 36) {
+            ed.movingPinIdx = i;
+            return;
+          }
+        }
+
         if (ed.tool === 'text') {
           const txt = prompt("Texte tactique à inscrire :");
           if (txt && txt.trim()) {
-            state.canvases[key].shapes.push({
+            shapes.push({
               type: 'text',
               text: txt.trim(),
               x: pos.x,
@@ -1496,6 +1675,7 @@
               fontSize: ed.fontSize
             });
             redrawCanvas(group);
+            saveDraftToStorage();
           }
           return;
         }
@@ -1514,6 +1694,18 @@
       };
 
       const moveDraw = (evt) => {
+        const key = ed.currentKey;
+        if (ed.movingPinIdx >= 0) {
+          evt.preventDefault();
+          const pos = getCoords(evt);
+          const item = state.canvases[key].shapes[ed.movingPinIdx];
+          if (item) {
+            item.x = pos.x;
+            item.y = pos.y;
+            redrawCanvas(group);
+          }
+          return;
+        }
         if (!ed.drawing || !ed.tempShape) return;
         evt.preventDefault();
         const pos = getCoords(evt);
@@ -1523,12 +1715,18 @@
       };
 
       const endDraw = () => {
+        if (ed.movingPinIdx >= 0) {
+          ed.movingPinIdx = -1;
+          saveDraftToStorage();
+          return;
+        }
         if (!ed.drawing || !ed.tempShape) return;
         ed.drawing = false;
         const key = ed.currentKey;
         state.canvases[key].shapes.push(ed.tempShape);
         ed.tempShape = null;
         redrawCanvas(group);
+        saveDraftToStorage();
       };
 
       canvas.addEventListener('mousedown', startDraw);
@@ -1539,7 +1737,6 @@
       window.addEventListener('touchend', endDraw);
     }
 
-    // Collage direct d'image depuis le presse-papier (Ctrl+V) -> ouvre le recadrage
     window.addEventListener('paste', (e) => {
       const items = (e.clipboardData || e.originalEvent.clipboardData).items;
       for (const item of items) {
@@ -1668,12 +1865,29 @@
       `;
     }
 
+    function populateJumpSelect() {
+      const sel = document.getElementById('jump-slide-select');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">Aller à la slide...</option>';
+      for (let i = 1; i <= 31; i++) {
+        sel.innerHTML += `<option value="${i}">Slide ${i} / 31</option>`;
+      }
+    }
+
+    function jumpToSlide(num) {
+      if (!num) return;
+      const wrappers = document.querySelectorAll('#slides-container .slide-wrapper');
+      const target = wrappers[parseInt(num, 10) - 1];
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function generateAllSlides() {
       const container = document.getElementById('slides-container');
       const fullTarget = `${(state.targetNom || 'NOM').toUpperCase()} ${state.targetPrenom || 'Prénom'} (TARGET)`;
       const dobLine = `${state.targetDob || 'JJ/MM/AAAA'} ${state.targetAge ? `(${state.targetAge})` : ''} — ${state.targetPob || 'LIEU (CP)'}`;
       const mediasFinal = state.medias.trim() ? `${state.medias.trim()} — MEF prise de vue` : `Néant — MEF prise de vue`;
       const soutienFinal = state.soutienAmis.trim() || "Néant";
+      const radioLine = getFormattedRadioString();
 
       const vl1Badges = state.vl1Text.split(/\s+/).filter(Boolean).map(renderTriBadgeHTML).join(' ');
       const vl2Badges = state.vl2Text.split(/\s+/).filter(Boolean).map(renderTriBadgeHTML).join(' ');
@@ -1681,344 +1895,277 @@
       const allDebarqueBadges = [vl1Badges, vl2Badges, vl3Badges].filter(Boolean).join(' &nbsp;|&nbsp; ');
       const aoBadges = getAOTrigrams().map(renderTriBadgeHTML).join(' ');
 
-      const slidesHTML = [
-        // SLIDE 1 : GARDE
+      const rawSlides = [
         `
-        <div class="slide-wrapper">
-          <div class="slide-body items-center justify-center text-center gap-3">
-            <img src="${state.crestImg}" class="w-36 h-36 object-contain mb-1" />
-            <div class="text-2xl font-black tracking-wider uppercase editable-field" contenteditable="true">ORDRE INITIAL</div>
-            <div class="text-lg font-extrabold text-slate-800 uppercase editable-field" contenteditable="true">${escapeHtml(state.uniteHeader)}</div>
-            <div class="w-2/3 h-0.5 bg-black my-1"></div>
-            <div class="text-xl font-bold text-blue-900 uppercase editable-field" contenteditable="true">${escapeHtml(state.typeInter || "TYPE D'INTERVENTION")}</div>
-            <div class="text-base font-semibold text-slate-700 editable-field" contenteditable="true">${escapeHtml(state.dateOp || "JJ mois AAAA")}</div>
-            <div class="text-xl font-black text-red-700 mt-1 editable-field" contenteditable="true">${escapeHtml(fullTarget)}</div>
-            <div class="text-base font-bold text-slate-900 editable-field" contenteditable="true">${escapeHtml(state.adresseTO || "Adresse - VILLE")}</div>
+        <div class="slide-body items-center justify-center text-center gap-3">
+          <img src="${state.crestImg}" class="w-36 h-36 object-contain mb-1" />
+          <div class="text-2xl font-black tracking-wider uppercase editable-field" contenteditable="true">ORDRE INITIAL</div>
+          <div class="text-lg font-extrabold text-slate-800 uppercase editable-field" contenteditable="true">${escapeHtml(state.uniteHeader)}</div>
+          <div class="w-2/3 h-0.5 bg-black my-1"></div>
+          <div class="text-xl font-bold text-blue-900 uppercase editable-field" contenteditable="true">${escapeHtml(state.typeInter || "TYPE D'INTERVENTION")}</div>
+          <div class="text-base font-semibold text-slate-700 editable-field" contenteditable="true">${escapeHtml(state.dateOp || "JJ mois AAAA")}</div>
+          <div class="text-xl font-black text-red-700 mt-1 editable-field" contenteditable="true">${escapeHtml(fullTarget)}</div>
+          <div class="text-base font-bold text-slate-900 editable-field" contenteditable="true">${escapeHtml(state.adresseTO || "Adresse - VILLE")}</div>
+        </div>
+        `,
+        `
+        <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">A — SITUATION GÉNÉRALE</span></div>
+        <div class="slide-body">
+          <div class="text-lg leading-relaxed whitespace-pre-line editable-field flex-1" contenteditable="true">${escapeHtml(state.sitGen || "Renseigner la situation générale...")}</div>
+        </div>
+        `,
+        `
+        <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">B — SITUATION PARTICULIÈRE</span></div>
+        <div class="slide-body">
+          <div class="text-lg leading-relaxed whitespace-pre-line editable-field flex-1" contenteditable="true">${escapeHtml(state.sitPart || "Renseigner la situation particulière...")}</div>
+        </div>
+        `,
+        `
+        <div class="slide-header"><span>I. SITUATION — C. ADVERSAIRE</span><span class="slide-sub">Position : ${escapeHtml(state.adresseTO || 'Adresse intervention')}</span></div>
+        <div class="slide-body justify-center">
+          <table class="w-full border-collapse border border-slate-400 text-sm">
+            <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400 w-1/3">NOM / PRÉNOM</td><td class="p-2 border border-slate-400 font-bold editable-field" contenteditable="true">${escapeHtml((state.targetNom||'NOM').toUpperCase())} ${escapeHtml(state.targetPrenom||'Prénom')}</td></tr>
+            <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">ALIAS</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${state.hasAlias ? escapeHtml(state.targetAlias || 'Oui') : 'Néant'}</td></tr>
+            <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">DATE & LIEU DE NAISSANCE</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(dobLine)}</td></tr>
+            <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">TAILLE / ASPECT GÉNÉRAL</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetTaille || 'XXX cm')} — Aspect : ${escapeHtml(state.targetAspect)}</td></tr>
+            <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">ADRESSE</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.adresseTO)}</td></tr>
+            <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">VÉHICULE(S)</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetVehicule || 'Néant')}</td></tr>
+            <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">PERSONNES DANS LE TO</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetCooccupants || 'À déterminer')}</td></tr>
+            <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">EMPLOYEUR</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetEmployeur || 'Néant')}</td></tr>
+            <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">ANTÉCÉDENTS JUDICIAIRES</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetAntecedents || 'Néant')}</td></tr>
+            <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">COMPLÉMENTS</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetComplements || 'Néant')}</td></tr>
+          </table>
+        </div>
+        `,
+        `
+        <div class="slide-header"><span>I. SITUATION — C. ADVERSAIRE</span><span class="slide-sub">${escapeHtml(fullTarget)}</span></div>
+        <div class="slide-body items-center justify-center">
+          ${state.targetPhotos.length
+            ? `<div class="flex flex-wrap items-center justify-center gap-4 h-full">${state.targetPhotos.map(src => `<img src="${src}" class="max-h-96 max-w-sm object-contain border-2 border-slate-800 rounded shadow"/>`).join('')}</div>`
+            : `<div class="border-2 border-dashed border-slate-400 rounded-xl p-12 text-slate-500 font-bold text-xl">Aucune photo Target intégrée</div>`
+          }
+        </div>
+        `,
+        `
+        <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">D — MODES D'ACTION ADVERSE</span></div>
+        <div class="slide-body justify-center space-y-5 text-lg">
+          <div class="p-3 bg-slate-100 border-l-4 border-red-700 editable-field" contenteditable="true"><strong>ME 1 :</strong> ${escapeHtml(state.me1 || 'Non renseigné')}</div>
+          <div class="p-3 bg-slate-100 border-l-4 border-red-700 editable-field" contenteditable="true"><strong>ME 2 :</strong> ${escapeHtml(state.me2 || 'Non renseigné')}</div>
+          <div class="p-3 bg-slate-100 border-l-4 border-red-700 editable-field" contenteditable="true"><strong>ME 3 :</strong> ${escapeHtml(state.me3 || 'Non renseigné')}</div>
+        </div>
+        `,
+        `
+        <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">E — AMIS</span></div>
+        <div class="slide-body justify-center space-y-6 text-xl">
+          <div class="editable-field" contenteditable="true"><strong>• Unités PJ :</strong><br/><span class="ml-4">${escapeHtml(state.unitePJ || 'À préciser')}</span></div>
+          <div class="editable-field" contenteditable="true"><strong>• Soutien amis :</strong><br/><span class="ml-4">${escapeHtml(soutienFinal)}</span></div>
+        </div>
+        `,
+        `
+        <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">F — POPULATION / ÉLUS / MÉDIAS</span></div>
+        <div class="slide-body justify-center space-y-6 text-xl">
+          <div class="editable-field" contenteditable="true">
+            <strong>• Population / Élus :</strong> ${escapeHtml(state.popContext)}
+            ${state.popContext === 'Défavorable' ? `<div class="ml-4 mt-1 text-red-700 font-semibold">${escapeHtml(state.popDetail)}</div>` : ''}
+          </div>
+          <div class="editable-field" contenteditable="true"><strong>• Médias :</strong> ${escapeHtml(mediasFinal)}</div>
+        </div>
+        `,
+        `
+        <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">G — MÉTÉO</span></div>
+        <div class="slide-body justify-center space-y-6 text-xl">
+          <div class="editable-field" contenteditable="true"><strong>• Lever du jour :</strong> ${escapeHtml(state.leverJour || 'XXHXX')}</div>
+          <div class="editable-field" contenteditable="true">
+            <strong>• Conditions de luminosité :</strong> ${escapeHtml(state.jourNuit)}
+            ${state.jourNuit === 'Nuit' ? `<div class="ml-4 mt-2 font-bold ${state.eclairagePublic ? 'text-red-700' : 'text-slate-700'}">${state.eclairagePublic ? 'Présence éclairage public — MEF éclairage public' : 'Absence d’éclairage public'}</div>` : ''}
           </div>
         </div>
         `,
-        // SLIDE 2 : I. SITUATION A - GÉNÉRALE
         `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">A — SITUATION GÉNÉRALE</span></div>
-          <div class="slide-body">
-            <div class="text-lg leading-relaxed whitespace-pre-line editable-field flex-1" contenteditable="true">${escapeHtml(state.sitGen || "Renseigner la situation générale...")}</div>
-          </div>
-        </div>
-        `,
-        // SLIDE 3 : I. SITUATION B - PARTICULIÈRE
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">B — SITUATION PARTICULIÈRE</span></div>
-          <div class="slide-body">
-            <div class="text-lg leading-relaxed whitespace-pre-line editable-field flex-1" contenteditable="true">${escapeHtml(state.sitPart || "Renseigner la situation particulière...")}</div>
-          </div>
-        </div>
-        `,
-        // SLIDE 4 : I. SITUATION C - ADVERSAIRE (FICHE)
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>I. SITUATION — C. ADVERSAIRE</span><span class="slide-sub">Position : ${escapeHtml(state.adresseTO || 'Adresse intervention')}</span></div>
-          <div class="slide-body justify-center">
-            <table class="w-full border-collapse border border-slate-400 text-sm">
-              <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400 w-1/3">NOM / PRÉNOM</td><td class="p-2 border border-slate-400 font-bold editable-field" contenteditable="true">${escapeHtml((state.targetNom||'NOM').toUpperCase())} ${escapeHtml(state.targetPrenom||'Prénom')}</td></tr>
-              <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">ALIAS</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${state.hasAlias ? escapeHtml(state.targetAlias || 'Oui') : 'Néant'}</td></tr>
-              <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">DATE & LIEU DE NAISSANCE</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(dobLine)}</td></tr>
-              <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">TAILLE / ASPECT GÉNÉRAL</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetTaille || 'XXX cm')} — Aspect : ${escapeHtml(state.targetAspect)}</td></tr>
-              <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">ADRESSE</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.adresseTO)}</td></tr>
-              <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">VÉHICULE(S)</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetVehicule || 'Néant')}</td></tr>
-              <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">PERSONNES DANS LE TO</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetCooccupants || 'À déterminer')}</td></tr>
-              <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">EMPLOYEUR</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetEmployeur || 'Néant')}</td></tr>
-              <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">ANTÉCÉDENTS JUDICIAIRES</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetAntecedents || 'Néant')}</td></tr>
-              <tr><td class="font-bold bg-slate-200 p-2 border border-slate-400">COMPLÉMENTS</td><td class="p-2 border border-slate-400 editable-field" contenteditable="true">${escapeHtml(state.targetComplements || 'Néant')}</td></tr>
-            </table>
-          </div>
-        </div>
-        `,
-        // SLIDE 5 : I. SITUATION C - PHOTOS TARGET
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>I. SITUATION — C. ADVERSAIRE</span><span class="slide-sub">${escapeHtml(fullTarget)}</span></div>
-          <div class="slide-body items-center justify-center">
-            ${state.targetPhotos.length
-              ? `<div class="flex flex-wrap items-center justify-center gap-4 h-full">${state.targetPhotos.map(src => `<img src="${src}" class="max-h-96 max-w-sm object-contain border-2 border-slate-800 rounded shadow"/>`).join('')}</div>`
-              : `<div class="border-2 border-dashed border-slate-400 rounded-xl p-12 text-slate-500 font-bold text-xl">Aucune photo Target intégrée</div>`
-            }
-          </div>
-        </div>
-        `,
-        // SLIDE 6 : I. SITUATION D - MODES D'ACTION ADVERSE
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">D — MODES D'ACTION ADVERSE</span></div>
-          <div class="slide-body justify-center space-y-5 text-lg">
-            <div class="p-3 bg-slate-100 border-l-4 border-red-700 editable-field" contenteditable="true"><strong>ME 1 :</strong> ${escapeHtml(state.me1 || 'Non renseigné')}</div>
-            <div class="p-3 bg-slate-100 border-l-4 border-red-700 editable-field" contenteditable="true"><strong>ME 2 :</strong> ${escapeHtml(state.me2 || 'Non renseigné')}</div>
-            <div class="p-3 bg-slate-100 border-l-4 border-red-700 editable-field" contenteditable="true"><strong>ME 3 :</strong> ${escapeHtml(state.me3 || 'Non renseigné')}</div>
-          </div>
-        </div>
-        `,
-        // SLIDE 7 : I. SITUATION E - AMIS
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">E — AMIS</span></div>
-          <div class="slide-body justify-center space-y-6 text-xl">
-            <div class="editable-field" contenteditable="true"><strong>• Unités PJ :</strong><br/><span class="ml-4">${escapeHtml(state.unitePJ || 'À préciser')}</span></div>
-            <div class="editable-field" contenteditable="true"><strong>• Soutien amis :</strong><br/><span class="ml-4">${escapeHtml(soutienFinal)}</span></div>
-          </div>
-        </div>
-        `,
-        // SLIDE 8 : I. SITUATION F - POPULATION / ÉLUS / MÉDIAS
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">F — POPULATION / ÉLUS / MÉDIAS</span></div>
-          <div class="slide-body justify-center space-y-6 text-xl">
-            <div class="editable-field" contenteditable="true">
-              <strong>• Population / Élus :</strong> ${escapeHtml(state.popContext)}
-              ${state.popContext === 'Défavorable' ? `<div class="ml-4 mt-1 text-red-700 font-semibold">${escapeHtml(state.popDetail)}</div>` : ''}
+        <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">H — CADRE LÉGAL</span></div>
+        <div class="slide-body justify-center space-y-4 text-lg">
+          <div class="editable-field" contenteditable="true"><strong>Cadre d'enquête :</strong> ${escapeHtml(state.cadreEnquete)}</div>
+          ${state.cadreEnquete === 'Enquête Préliminaire' ? `
+            <div class="ml-4 text-base font-semibold text-blue-900 editable-field" contenteditable="true">
+              ${state.art76 ? '☑ Article 76 CPP &nbsp;&nbsp;' : ''} ${state.art78 ? '☑ Article 78 CPP' : ''}
             </div>
-            <div class="editable-field" contenteditable="true"><strong>• Médias :</strong> ${escapeHtml(mediasFinal)}</div>
+          ` : ''}
+          <div class="editable-field" contenteditable="true"><strong>DE :</strong> ${escapeHtml(state.deInfo || 'Non renseigné')}</div>
+          <div class="editable-field" contenteditable="true"><strong>DO :</strong> ${escapeHtml(state.doInfo || 'Non renseigné')}</div>
+          <div class="editable-field font-bold ${state.effractionLegal === 'OUI' ? 'text-red-700' : 'text-slate-800'}" contenteditable="true">Effraction : ${escapeHtml(state.effractionLegal)}</div>
+        </div>
+        `,
+        `
+        <div class="slide-header"><span>II. MISSION</span><span class="slide-sub">OBJECTIF OPÉRATIONNEL</span></div>
+        <div class="slide-body items-center justify-center">
+          <div class="w-full p-6 border-2 border-black bg-slate-50 rounded-lg text-2xl font-bold text-center leading-relaxed editable-field" contenteditable="true">
+            ${escapeHtml(state.missionText || "INTERPELLER NOM Prénom (TARGET)...")}
           </div>
         </div>
         `,
-        // SLIDE 9 : I. SITUATION G - MÉTÉO
         `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">G — MÉTÉO</span></div>
-          <div class="slide-body justify-center space-y-6 text-xl">
-            <div class="editable-field" contenteditable="true"><strong>• Lever du jour :</strong> ${escapeHtml(state.leverJour || 'XXHXX')}</div>
-            <div class="editable-field" contenteditable="true">
-              <strong>• Conditions de luminosité :</strong> ${escapeHtml(state.jourNuit)}
-              ${state.jourNuit === 'Nuit' ? `<div class="ml-4 mt-2 font-bold ${state.eclairagePublic ? 'text-red-700' : 'text-slate-700'}">${state.eclairagePublic ? 'Présence éclairage public — MEF éclairage public' : 'Absence d’éclairage public'}</div>` : ''}
-            </div>
-          </div>
+        <div class="slide-header"><span>III. EXÉCUTION</span><span class="slide-sub">A — INTENTION</span></div>
+        <div class="slide-body justify-center space-y-4 text-lg">
+          <div class="font-extrabold uppercase underline">À CET EFFET :</div>
+          <div class="editable-field" contenteditable="true"><strong>T1 :</strong> ${escapeHtml(state.t1 || '...')}</div>
+          <div class="editable-field" contenteditable="true"><strong>T2 :</strong> ${escapeHtml(state.t2 || '...')}</div>
+          <div class="editable-field" contenteditable="true"><strong>T3 :</strong> ${escapeHtml(state.t3 || '...')}</div>
+          <div class="pt-3 font-extrabold text-blue-900 editable-field" contenteditable="true">EMD de ré-articuler le dispositif.</div>
         </div>
         `,
-        // SLIDE 10 : I. SITUATION H - CADRE LÉGAL
         `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">H — CADRE LÉGAL</span></div>
-          <div class="slide-body justify-center space-y-4 text-lg">
-            <div class="editable-field" contenteditable="true"><strong>Cadre d'enquête :</strong> ${escapeHtml(state.cadreEnquete)}</div>
-            ${state.cadreEnquete === 'Enquête Préliminaire' ? `
-              <div class="ml-4 text-base font-semibold text-blue-900 editable-field" contenteditable="true">
-                ${state.art76 ? '☑ Article 76 CPP &nbsp;&nbsp;' : ''} ${state.art78 ? '☑ Article 78 CPP' : ''}
-              </div>
-            ` : ''}
-            <div class="editable-field" contenteditable="true"><strong>DE :</strong> ${escapeHtml(state.deInfo || 'Non renseigné')}</div>
-            <div class="editable-field" contenteditable="true"><strong>DO :</strong> ${escapeHtml(state.doInfo || 'Non renseigné')}</div>
-            <div class="editable-field font-bold ${state.effractionLegal === 'OUI' ? 'text-red-700' : 'text-slate-800'}" contenteditable="true">Effraction : ${escapeHtml(state.effractionLegal)}</div>
-          </div>
-        </div>
-        `,
-        // SLIDE 11 : II. MISSION
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>II. MISSION</span><span class="slide-sub">OBJECTIF OPÉRATIONNEL</span></div>
-          <div class="slide-body items-center justify-center">
-            <div class="w-full p-6 border-2 border-black bg-slate-50 rounded-lg text-2xl font-bold text-center leading-relaxed editable-field" contenteditable="true">
-              ${escapeHtml(state.missionText || "INTERPELLER NOM Prénom (TARGET)...")}
-            </div>
-          </div>
-        </div>
-        `,
-        // SLIDE 12 : III. EXÉCUTION A - INTENTION
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>III. EXÉCUTION</span><span class="slide-sub">A — INTENTION</span></div>
-          <div class="slide-body justify-center space-y-4 text-lg">
-            <div class="font-extrabold uppercase underline">À CET EFFET :</div>
-            <div class="editable-field" contenteditable="true"><strong>T1 :</strong> ${escapeHtml(state.t1 || '...')}</div>
-            <div class="editable-field" contenteditable="true"><strong>T2 :</strong> ${escapeHtml(state.t2 || '...')}</div>
-            <div class="editable-field" contenteditable="true"><strong>T3 :</strong> ${escapeHtml(state.t3 || '...')}</div>
-            <div class="pt-3 font-extrabold text-blue-900 editable-field" contenteditable="true">EMD de ré-articuler le dispositif.</div>
-          </div>
-        </div>
-        `,
-        // SLIDE 13 : III. EXÉCUTION B - ARTICULATION
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>III. EXÉCUTION</span><span class="slide-sub">B — ARTICULATION</span></div>
-          <div class="slide-body justify-start">
-            <table class="w-full border-collapse border border-slate-500 text-xs">
-              <thead>
-                <tr class="bg-slate-900 text-white uppercase">
-                  <th class="p-2 border border-slate-500">Cellule</th>
-                  <th class="p-2 border border-slate-500">Éléments (Trigrammes)</th>
-                  <th class="p-2 border border-slate-500">Fonction</th>
-                  <th class="p-2 border border-slate-500">Équipement</th>
-                  <th class="p-2 border border-slate-500">Moyen Radio</th>
+        <div class="slide-header"><span>III. EXÉCUTION</span><span class="slide-sub">B — ARTICULATION</span></div>
+        <div class="slide-body justify-between gap-3">
+          <table class="w-full border-collapse border border-slate-500 text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white uppercase">
+                <th class="p-2 border border-slate-500">Cellule</th>
+                <th class="p-2 border border-slate-500">Éléments (Trigrammes)</th>
+                <th class="p-2 border border-slate-500">Fonction</th>
+                <th class="p-2 border border-slate-500">Équipement</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.articulation.map(r => `
+                <tr>
+                  <td class="p-2 border border-slate-500 font-bold editable-field" contenteditable="true">${escapeHtml(r.cell)}</td>
+                  <td class="p-2 border border-slate-500">${r.trigs.split(/[\s,;]+/).filter(Boolean).map(renderTriBadgeHTML).join(' ')}</td>
+                  <td class="p-2 border border-slate-500 editable-field" contenteditable="true">${escapeHtml(r.func)}</td>
+                  <td class="p-2 border border-slate-500 editable-field" contenteditable="true">${escapeHtml(r.equip)}</td>
                 </tr>
-              </thead>
-              <tbody>
-                ${state.articulation.map(r => `
-                  <tr>
-                    <td class="p-2 border border-slate-500 font-bold editable-field" contenteditable="true">${escapeHtml(r.cell)}</td>
-                    <td class="p-2 border border-slate-500">${r.trigs.split(/[\s,;]+/).filter(Boolean).map(renderTriBadgeHTML).join(' ')}</td>
-                    <td class="p-2 border border-slate-500 editable-field" contenteditable="true">${escapeHtml(r.func)}</td>
-                    <td class="p-2 border border-slate-500 editable-field" contenteditable="true">${escapeHtml(r.equip)}</td>
-                    <td class="p-2 border border-slate-500 font-semibold editable-field" contenteditable="true">${escapeHtml(r.radio)}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-        `,
-        // SLIDES 14 à 19 : TERRAIN
-        `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">PLAN GÉNÉRAL / CADASTRE</span></div><div class="slide-body">${renderGraphicSlideBody('s14_plan')}</div></div>`,
-        `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">VUE AÉRIENNE — BAPTÊME TERRAIN</span></div><div class="slide-body">${renderGraphicSlideBody('s15_aerien')}</div></div>`,
-        `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE ALPHA</span></div><div class="slide-body">${renderGraphicSlideBody('s16_alpha')}</div></div>`,
-        `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE BRAVO</span></div><div class="slide-body">${renderGraphicSlideBody('s17_bravo')}</div></div>`,
-        `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE CHARLIE</span></div><div class="slide-body">${renderGraphicSlideBody('s18_charlie')}</div></div>`,
-        `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE DELTA</span></div><div class="slide-body">${renderGraphicSlideBody('s19_delta')}</div></div>`,
-        // SLIDE 20 : TRANSPORT
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header">
-            <span>TRANSPORT = ${escapeHtml(state.transportDist || 'X km')} (${escapeHtml(state.transportTime || "X'")})</span>
-            <span class="slide-sub">DEMOT : ${escapeHtml(state.demotAddr || 'À préciser')}</span>
-          </div>
-          <div class="slide-body">${renderGraphicSlideBody('s20_transport')}</div>
-        </div>
-        `,
-        // SLIDE 21 : DEMOT
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>DEMOT</span><span class="slide-sub">ITINÉRAIRE D'APPROCHE</span></div>
-          <div class="slide-body">${renderGraphicSlideBody('s21_demot', state.demotAddr)}</div>
-        </div>
-        `,
-        // SLIDE 22 : ORGANISATION VL / COLONNE
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header">
-            <span>ORGANISATION VL / COLONNE</span>
-            <span class="slide-sub">Bleu = INTER • Gris = EFFRAC • Vert = AO</span>
-          </div>
-          <div class="slide-body justify-between">
-            <div class="border-2 border-slate-800 rounded-xl p-3 bg-slate-50 text-center">
-              <div class="text-sm font-black uppercase tracking-wider mb-2 text-slate-900">⬆ ORDRE COLONNE DÉBARQUÉE ⬆</div>
-              <div class="flex flex-wrap items-center justify-center gap-2 editable-field" contenteditable="true">${allDebarqueBadges || '<span class="text-slate-400">Aucun élément</span>'}</div>
-            </div>
+              `).join('')}
+            </tbody>
+          </table>
 
-            <div class="grid grid-cols-3 gap-4 mt-3">
-              <div class="border-2 border-black rounded-xl p-3 bg-slate-100 text-center">
-                <div class="bg-black text-white font-black py-1 rounded mb-2">VL 1</div>
-                <div class="flex flex-wrap justify-center gap-1.5 editable-field" contenteditable="true">${vl1Badges || '-'}</div>
-              </div>
-              <div class="border-2 border-black rounded-xl p-3 bg-slate-100 text-center">
-                <div class="bg-black text-white font-black py-1 rounded mb-2">VL 2</div>
-                <div class="flex flex-wrap justify-center gap-1.5 editable-field" contenteditable="true">${vl2Badges || '-'}</div>
-              </div>
-              <div class="border-2 border-black rounded-xl p-3 bg-slate-100 text-center">
-                <div class="bg-black text-white font-black py-1 rounded mb-2">VL 3</div>
-                <div class="flex flex-wrap justify-center gap-1.5 editable-field" contenteditable="true">${vl3Badges || '-'}</div>
-              </div>
+          <div class="p-3 bg-slate-100 border-l-4 border-black rounded text-sm font-bold text-slate-900 editable-field" contenteditable="true">
+            Moyen radio : ${escapeHtml(radioLine)}
+          </div>
+        </div>
+        `,
+        `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">PLAN GÉNÉRAL / CADASTRE</span></div><div class="slide-body">${renderGraphicSlideBody('s14_plan')}</div>`,
+        `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">VUE AÉRIENNE — BAPTÊME TERRAIN</span></div><div class="slide-body">${renderGraphicSlideBody('s15_aerien')}</div>`,
+        `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE ALPHA</span></div><div class="slide-body">${renderGraphicSlideBody('s16_alpha')}</div>`,
+        `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE BRAVO</span></div><div class="slide-body">${renderGraphicSlideBody('s17_bravo')}</div>`,
+        `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE CHARLIE</span></div><div class="slide-body">${renderGraphicSlideBody('s18_charlie')}</div>`,
+        `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE DELTA</span></div><div class="slide-body">${renderGraphicSlideBody('s19_delta')}</div>`,
+        `
+        <div class="slide-header">
+          <span>TRANSPORT = ${escapeHtml(state.transportDist || 'X km')} (${escapeHtml(state.transportTime || "X'")})</span>
+          <span class="slide-sub">DEMOT : ${escapeHtml(state.demotAddr || 'À préciser')}</span>
+        </div>
+        <div class="slide-body">${renderGraphicSlideBody('s20_transport')}</div>
+        `,
+        `
+        <div class="slide-header"><span>DEMOT</span><span class="slide-sub">ITINÉRAIRE D'APPROCHE</span></div>
+        <div class="slide-body">${renderGraphicSlideBody('s21_demot', state.demotAddr)}</div>
+        `,
+        `
+        <div class="slide-header">
+          <span>ORGANISATION VL / COLONNE</span>
+          <span class="slide-sub">Bleu = INTER • Gris = EFFRAC • Vert = AO</span>
+        </div>
+        <div class="slide-body justify-between">
+          <div class="border-2 border-slate-800 rounded-xl p-3 bg-slate-50 text-center">
+            <div class="text-sm font-black uppercase tracking-wider mb-2 text-slate-900">⬆ ORDRE COLONNE DÉBARQUÉE ⬆</div>
+            <div class="flex flex-wrap items-center justify-center gap-2 editable-field" contenteditable="true">${allDebarqueBadges || '<span class="text-slate-400">Aucun élément</span>'}</div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 mt-3">
+            <div class="border-2 border-black rounded-xl p-3 bg-slate-100 text-center">
+              <div class="bg-black text-white font-black py-1 rounded mb-2">VL 1</div>
+              <div class="flex flex-wrap justify-center gap-1.5 editable-field" contenteditable="true">${vl1Badges || '-'}</div>
+            </div>
+            <div class="border-2 border-black rounded-xl p-3 bg-slate-100 text-center">
+              <div class="bg-black text-white font-black py-1 rounded mb-2">VL 2</div>
+              <div class="flex flex-wrap justify-center gap-1.5 editable-field" contenteditable="true">${vl2Badges || '-'}</div>
+            </div>
+            <div class="border-2 border-black rounded-xl p-3 bg-slate-100 text-center">
+              <div class="bg-black text-white font-black py-1 rounded mb-2">VL 3</div>
+              <div class="flex flex-wrap justify-center gap-1.5 editable-field" contenteditable="true">${vl3Badges || '-'}</div>
             </div>
           </div>
         </div>
         `,
-        // SLIDE 23 : AO
         `
-        <div class="slide-wrapper">
-          <div class="slide-header">
-            <span>APPUI / OBSERVATION (AO)</span>
-            <span class="slide-sub flex items-center gap-1">Éléments AO : ${aoBadges || 'Néant'}</span>
-          </div>
-          <div class="slide-body">${renderGraphicSlideBody('s23_ao')}</div>
+        <div class="slide-header">
+          <span>APPUI / OBSERVATION (AO)</span>
+          <span class="slide-sub flex items-center gap-1">Éléments AO : ${aoBadges || 'Néant'}</span>
+        </div>
+        <div class="slide-body">${renderGraphicSlideBody('s23_ao')}</div>
+        `,
+        `
+        <div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">HYPOTHÈSES D'OUVERTURE</span></div>
+        <div class="slide-body justify-center space-y-6 text-xl">
+          <div class="p-4 bg-slate-100 border-l-4 border-slate-800 editable-field" contenteditable="true"><strong>H1 :</strong> ${escapeHtml(state.effracH1 || 'Ouverture à préciser — Moyen utilisé')}</div>
+          <div class="p-4 bg-slate-100 border-l-4 border-slate-600 editable-field" contenteditable="true"><strong>H2 :</strong> ${escapeHtml(state.effracH2 || 'Ouverture à préciser — Moyen utilisé')}</div>
         </div>
         `,
-        // SLIDE 24 : EFFRACTION H1 / H2
         `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">HYPOTHÈSES D'OUVERTURE</span></div>
-          <div class="slide-body justify-center space-y-6 text-xl">
-            <div class="p-4 bg-slate-100 border-l-4 border-slate-800 editable-field" contenteditable="true"><strong>H1 :</strong> ${escapeHtml(state.effracH1 || 'Ouverture à préciser — Moyen utilisé')}</div>
-            <div class="p-4 bg-slate-100 border-l-4 border-slate-600 editable-field" contenteditable="true"><strong>H2 :</strong> ${escapeHtml(state.effracH2 || 'Ouverture à préciser — Moyen utilisé')}</div>
+        <div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">ORGANISATION & ANNONCE</span></div>
+        <div class="slide-body justify-center space-y-5 text-lg">
+          <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Organisation :</strong><br/>${escapeHtml(state.effracOrga || 'Préciser la manière d’opérer...')}</div>
+          <div class="p-4 bg-amber-100 border-2 border-amber-500 rounded-lg font-black text-center text-xl text-black editable-field" contenteditable="true">
+            Dès ouverture, annoncer « OUVERT / LIBRE » puis « GENDARMERIE »
           </div>
+          <div class="editable-field" contenteditable="true"><strong>Sortie Effrac :</strong> ${escapeHtml(state.effracSortie || 'À préciser')}</div>
         </div>
         `,
-        // SLIDE 25 : EFFRACTION ORGANISATION
+        `<div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">RECONNAISSANCE PORTES & OUVRANTS</span></div><div class="slide-body">${renderGraphicSlideBody('s26_portes')}</div>`,
         `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">ORGANISATION & ANNONCE</span></div>
-          <div class="slide-body justify-center space-y-5 text-lg">
-            <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Organisation :</strong><br/>${escapeHtml(state.effracOrga || 'Préciser la manière d’opérer...')}</div>
-            <div class="p-4 bg-amber-100 border-2 border-amber-500 rounded-lg font-black text-center text-xl text-black editable-field" contenteditable="true">
-              Dès ouverture, annoncer « OUVERT / LIBRE » puis « GENDARMERIE »
-            </div>
-            <div class="editable-field" contenteditable="true"><strong>Sortie Effrac :</strong> ${escapeHtml(state.effracSortie || 'À préciser')}</div>
-          </div>
-        </div>
-        `,
-        // SLIDE 26 : EFFRACTION PHOTOS PORTES
-        `<div class="slide-wrapper"><div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">RECONNAISSANCE PORTES & OUVRANTS</span></div><div class="slide-body">${renderGraphicSlideBody('s26_portes')}</div></div>`,
-        // SLIDE 27 : ASSAUT CONSIGNES
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>ASSAUT</span><span class="slide-sub">EXÉCUTION & PLACE DES CADRES</span></div>
-          <div class="slide-body justify-center space-y-3 text-base">
-            <div class="editable-field" contenteditable="true"><strong>Mission / Objectif :</strong> ${escapeHtml(state.assautMission || '...')}</div>
-            <div class="editable-field" contenteditable="true"><strong>Itinéraire :</strong> ${escapeHtml(state.assautItineraire || '...')}</div>
-            <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>CAT :</strong> ${escapeHtml(state.assautCAT || '...')}</div>
-            <div class="grid grid-cols-2 gap-4 pt-2">
-              <div class="p-2.5 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDG :</strong> ${escapeHtml(state.placeCDG || '...')}</div>
-              <div class="p-2.5 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDM :</strong> ${escapeHtml(state.placeCDM || '...')}</div>
-            </div>
+        <div class="slide-header"><span>ASSAUT</span><span class="slide-sub">EXÉCUTION & PLACE DES CADRES</span></div>
+        <div class="slide-body justify-center space-y-3 text-base">
+          <div class="editable-field" contenteditable="true"><strong>Mission / Objectif :</strong> ${escapeHtml(state.assautMission || '...')}</div>
+          <div class="editable-field" contenteditable="true"><strong>Itinéraire :</strong> ${escapeHtml(state.assautItineraire || '...')}</div>
+          <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>CAT :</strong> ${escapeHtml(state.assautCAT || '...')}</div>
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="p-2.5 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDG :</strong> ${escapeHtml(state.placeCDG || '...')}</div>
+            <div class="p-2.5 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDM :</strong> ${escapeHtml(state.placeCDM || '...')}</div>
           </div>
         </div>
         `,
-        // SLIDE 28 : ASSAUT SCHÉMA
-        `<div class="slide-wrapper"><div class="slide-header"><span>ASSAUT</span><span class="slide-sub">SCHÉMA DE PROGRESSION / VUE AÉRIENNE</span></div><div class="slide-body">${renderGraphicSlideBody('s28_assaut')}</div></div>`,
-        // SLIDE 29 : CAT GÉNÉRALES
+        `<div class="slide-header"><span>ASSAUT</span><span class="slide-sub">SCHÉMA DE PROGRESSION / VUE AÉRIENNE</span></div><div class="slide-body">${renderGraphicSlideBody('s28_assaut')}</div>`,
         `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>CAT GÉNÉRALES</span><span class="slide-sub">CONSIGNES PERMANENTES</span></div>
-          <div class="slide-body justify-center">
-            <ul class="list-disc pl-6 space-y-3 text-lg font-medium">
-              ${state.catList.map(item => `<li class="editable-field" contenteditable="true">${escapeHtml(item)}</li>`).join('')}
+        <div class="slide-header"><span>CAT GÉNÉRALES</span><span class="slide-sub">CONSIGNES PERMANENTES</span></div>
+        <div class="slide-body justify-center">
+          <ul class="list-disc pl-6 space-y-3 text-lg font-medium">
+            ${state.catList.map(item => `<li class="editable-field" contenteditable="true">${escapeHtml(item)}</li>`).join('')}
+          </ul>
+        </div>
+        `,
+        `
+        <div class="slide-header"><span>CONDUITE À TENIR EN CAS DE (CNC)</span><span class="slide-sub">CAS NON CONFORMES</span></div>
+        <div class="slide-body justify-center">
+          <ul class="list-disc pl-6 space-y-4 text-lg font-medium">
+            ${state.cncList.map(item => `<li class="editable-field" contenteditable="true">${escapeHtml(item)}</li>`).join('')}
+          </ul>
+        </div>
+        `,
+        `
+        <div class="slide-header"><span>LOGISTIQUE</span><span class="slide-sub">SOUTIEN SANITAIRE & MATÉRIEL</span></div>
+        <div class="slide-body justify-center space-y-5 text-lg">
+          <div>
+            <div class="font-extrabold text-red-700 uppercase mb-2">Sanitaire :</div>
+            <ul class="list-disc pl-6 space-y-2">
+              <li class="editable-field font-semibold" contenteditable="true">SAN Individuel (trousse IFAK / garrot tourniquet sur chaque personnel)</li>
+              <li class="editable-field" contenteditable="true">${escapeHtml(state.logistiqueSan)}</li>
             </ul>
           </div>
-        </div>
-        `,
-        // SLIDE 30 : CNC
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>CONDUITE À TENIR EN CAS DE (CNC)</span><span class="slide-sub">CAS NON CONFORMES</span></div>
-          <div class="slide-body justify-center">
-            <ul class="list-disc pl-6 space-y-4 text-lg font-medium">
-              ${state.cncList.map(item => `<li class="editable-field" contenteditable="true">${escapeHtml(item)}</li>`).join('')}
-            </ul>
-          </div>
-        </div>
-        `,
-        // SLIDE 31 : LOGISTIQUE
-        `
-        <div class="slide-wrapper">
-          <div class="slide-header"><span>LOGISTIQUE</span><span class="slide-sub">SOUTIEN SANITAIRE & MATÉRIEL</span></div>
-          <div class="slide-body justify-center space-y-5 text-lg">
-            <div>
-              <div class="font-extrabold text-red-700 uppercase mb-2">Sanitaire :</div>
-              <ul class="list-disc pl-6 space-y-2">
-                <li class="editable-field font-semibold" contenteditable="true">SAN Individuel (trousse IFAK / garrot tourniquet sur chaque personnel)</li>
-                <li class="editable-field" contenteditable="true">${escapeHtml(state.logistiqueSan)}</li>
-              </ul>
-            </div>
-            ${state.logistiqueComp ? `<div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Matériel & Dotation :</strong><br/>${escapeHtml(state.logistiqueComp)}</div>` : ''}
-          </div>
+          ${state.logistiqueComp ? `<div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Matériel & Dotation :</strong><br/>${escapeHtml(state.logistiqueComp)}</div>` : ''}
         </div>
         `
       ];
 
-      container.innerHTML = slidesHTML.join('');
+      container.innerHTML = rawSlides
+        .map((inner, idx) => `<div class="slide-wrapper">${inner}<span class="slide-num-badge">${idx + 1} / 31</span></div>`)
+        .join('');
 
-      // Rendu des 11 canvas graphiques dans leurs diapositives respectives
       document.querySelectorAll('canvas[data-slide-canvas]').forEach(cvs => {
         const key = cvs.getAttribute('data-slide-canvas');
         const ctx = cvs.getContext('2d');
         renderShapesToCtx(ctx, 960, 540, state.canvases[key]);
       });
+
+      populateJumpSelect();
     }
 
     // =========================================================================
@@ -2070,7 +2217,7 @@
       const preview = document.getElementById('preview-section');
       if (preview.classList.contains('hidden')) {
         switchMode('preview');
-        setTimeout(() => window.print(), 350);
+        setTimeout(() => window.print(), 450);
       } else {
         window.print();
       }
@@ -2094,20 +2241,29 @@
       reader.onload = ev => {
         try {
           const loaded = JSON.parse(ev.target.result);
-          Object.assign(state, loaded);
-          bindInputs();
-          renderArticulationTable();
-          renderListsEditor();
-          updateTerrainExtraFields();
-          redrawCanvas('terrain');
-          redrawCanvas('tactique');
-          document.getElementById('header-crest-preview').innerHTML = `<img src="${state.crestImg}" class="w-full h-full object-contain"/>`;
+          state = Object.assign(createInitialState(), loaded);
+          if (loaded.blindSides) state.blindSides = Object.assign(createInitialState().blindSides, loaded.blindSides);
+          if (loaded.canvases) state.canvases = Object.assign(createInitialState().canvases, loaded.canvases);
+          refreshAllUI();
+          saveDraftToStorage();
           alert("Dossier SMEPP chargé avec succès.");
         } catch (err) {
           alert("Erreur lors de la lecture du fichier JSON.");
         }
       };
       reader.readAsText(file);
+    }
+
+    function refreshAllUI() {
+      bindInputs();
+      renderArticulationTable();
+      bindRadioControls();
+      renderListsEditor();
+      updateTerrainExtraFields();
+      buildToolbar('terrain');
+      buildToolbar('tactique');
+      redrawCanvas('terrain');
+      redrawCanvas('tactique');
     }
 
     function escapeHtml(str) {
@@ -2121,19 +2277,12 @@
       return String(str || '').replace(/"/g, '&quot;');
     }
 
-    // Initialisation au chargement
     window.addEventListener('DOMContentLoaded', () => {
-      bindInputs();
-      renderArticulationTable();
-      renderListsEditor();
-      buildToolbar('terrain');
-      buildToolbar('tactique');
-      updateTerrainExtraFields();
+      loadDraftFromStorage();
+      refreshAllUI();
       setupCropInteractions();
       setupCanvasInteractions('terrain');
       setupCanvasInteractions('tactique');
-      redrawCanvas('terrain');
-      redrawCanvas('tactique');
     });
   </script>
 </body>
