@@ -161,7 +161,7 @@
         margin: 0 !important;
         padding: 0 !important;
       }
-      #top-header, #sticky-nav, #editor-section, .no-print {
+      #top-header, #sticky-nav, #editor-section, #crop-modal, .no-print {
         display: none !important;
       }
       #preview-section {
@@ -270,12 +270,12 @@
   </nav>
 
   <!-- ZONE 1 : FORMULAIRE DE SAISIE & ATELIER GRAPHIQUE -->
-  <main id="editor-section" class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6 space-y-6">
+  <main id="editor-section" class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-6 space-y-6">
 
     <!-- ONGLET 0 : GARDE & SITUATION (SLIDES 1-10) -->
     <section class="tab-panel space-y-6">
       <!-- Page de garde & Écusson -->
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-4">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Page de Garde (Slide 1)</h2>
@@ -311,7 +311,7 @@
       </div>
 
       <!-- I. SITUATION A & B -->
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">I. Situation — Générale & Particulière (Slides 2-3)</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
@@ -326,7 +326,7 @@
       </div>
 
       <!-- I. SITUATION C : ADVERSAIRE (TARGET) -->
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">I. Situation C — Adversaire / Target (Slides 4-5)</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
@@ -405,7 +405,7 @@
       </div>
 
       <!-- I. SITUATION D, E, F, G, H -->
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-5">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-5">
         <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">I. Modes d'Action, Amis, Environnement, Météo & Cadre Légal (Slides 6-10)</h2>
 
         <!-- D - Modes d'action adverse -->
@@ -428,12 +428,12 @@
 
           <div class="space-y-2">
             <h3 class="text-xs font-bold text-amber-400 uppercase">F — Population / Élus / Médias (Slide 8)</h3>
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2">
               <select data-bind="popContext" onchange="toggleConditional('pop-detail-box', this.value === 'Défavorable')" class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white">
                 <option value="Favorable">Population : Favorable</option>
                 <option value="Défavorable">Population : Défavorable</option>
               </select>
-              <input type="text" id="pop-detail-box" data-bind="popDetail" placeholder="Précision contexte défavorable..." class="hidden flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white" />
+              <input type="text" id="pop-detail-box" data-bind="popDetail" placeholder="Précision contexte défavorable..." class="hidden flex-1 min-w-[200px] bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white" />
             </div>
             <input type="text" data-bind="medias" placeholder="Médias (laisser vide = Néant) — MEF prise de vue ajouté auto" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white" />
           </div>
@@ -482,11 +482,19 @@
           </div>
         </div>
       </div>
+
+      <!-- Barre de navigation bas de page -->
+      <div class="flex items-center justify-between pt-2 pb-4 border-t border-slate-800">
+        <div></div>
+        <button onclick="showTab(1)" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs sm:text-sm font-bold text-white shadow transition">
+          Étape suivante : Mission & Articulation →
+        </button>
+      </div>
     </section>
 
     <!-- ONGLET 1 : MISSION & ARTICULATION (SLIDES 11-13) -->
     <section class="tab-panel hidden space-y-6">
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">II. Mission & III.A Intention (Slides 11-12)</h2>
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">II. Mission (Verbe missionnel à l'infinitif + cible + précisions)</label>
@@ -509,7 +517,7 @@
       </div>
 
       <!-- Tableau d'articulation dynamique -->
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">III.B Articulation des Cellules (Slide 13 → alimente Slides 22 & 23)</h2>
@@ -538,26 +546,38 @@
           </table>
         </div>
       </div>
+
+      <!-- Barre de navigation bas de page -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-4 border-t border-slate-800">
+        <button onclick="showTab(0)" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-200 transition">
+          ← Étape précédente
+        </button>
+        <button onclick="showTab(2)" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs sm:text-sm font-bold text-white shadow transition">
+          Étape suivante : Terrain & Itinéraires →
+        </button>
+      </div>
     </section>
 
     <!-- ONGLET 2 : TERRAIN & ITINÉRAIRES (SLIDES 14-21) -->
     <section class="tab-panel hidden space-y-5">
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-3">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col gap-3 border-b border-slate-700 pb-3">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Atelier Graphique : Terrain & Itinéraires (Slides 14 à 21)</h2>
-            <p class="text-xs text-slate-400">Importez une image (ou collez via Ctrl+V), tracez un plan à la levée sur grille et ajoutez des formes tactiques.</p>
+            <p class="text-xs text-slate-400">Importez et recadrez une image (ou collez via Ctrl+V), tracez un plan à la levée sur grille et ajoutez des formes tactiques.</p>
           </div>
-          <select id="select-canvas-terrain" onchange="selectCanvasKey('terrain', this.value)" class="bg-slate-900 border border-blue-500 rounded-lg px-3 py-2 text-sm font-bold text-white">
-            <option value="s14_plan">Slide 14 — TERRAIN : Plan général / Cadastre</option>
-            <option value="s15_aerien">Slide 15 — TERRAIN : Vue aérienne (Baptême terrain)</option>
-            <option value="s16_alpha">Slide 16 — TERRAIN : Façade ALPHA</option>
-            <option value="s17_bravo">Slide 17 — TERRAIN : Façade BRAVO</option>
-            <option value="s18_charlie">Slide 18 — TERRAIN : Façade CHARLIE</option>
-            <option value="s19_delta">Slide 19 — TERRAIN : Façade DELTA</option>
-            <option value="s20_transport">Slide 20 — TRANSPORT : Itinéraire</option>
-            <option value="s21_demot">Slide 21 — DEMOT : Itinéraire</option>
-          </select>
+          <div class="w-full">
+            <select id="select-canvas-terrain" onchange="selectCanvasKey('terrain', this.value)" class="w-full max-w-full truncate bg-slate-900 border border-blue-500 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none">
+              <option value="s14_plan">Slide 14 — TERRAIN : Plan général / Cadastre</option>
+              <option value="s15_aerien">Slide 15 — TERRAIN : Vue aérienne (Baptême terrain)</option>
+              <option value="s16_alpha">Slide 16 — TERRAIN : Façade ALPHA</option>
+              <option value="s17_bravo">Slide 17 — TERRAIN : Façade BRAVO</option>
+              <option value="s18_charlie">Slide 18 — TERRAIN : Façade CHARLIE</option>
+              <option value="s19_delta">Slide 19 — TERRAIN : Façade DELTA</option>
+              <option value="s20_transport">Slide 20 — TRANSPORT : Itinéraire</option>
+              <option value="s21_demot">Slide 21 — DEMOT : Itinéraire</option>
+            </select>
+          </div>
         </div>
 
         <!-- Champs complémentaires selon la slide sélectionnée -->
@@ -571,12 +591,22 @@
           <canvas id="canvas-terrain" class="w-full h-full block"></canvas>
         </div>
       </div>
+
+      <!-- Barre de navigation bas de page -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-4 border-t border-slate-800">
+        <button onclick="showTab(1)" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-200 transition">
+          ← Étape précédente
+        </button>
+        <button onclick="showTab(3)" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs sm:text-sm font-bold text-white shadow transition">
+          Étape suivante : VL, AO, Effrac & Assaut →
+        </button>
+      </div>
     </section>
 
     <!-- ONGLET 3 : VL, AO, EFFRACTION & ASSAUT (SLIDES 22-28) -->
     <section class="tab-panel hidden space-y-6">
       <!-- Slide 22 : Organisation VL / Colonne -->
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Organisation VL / Colonne Débarquée (Slide 22)</h2>
@@ -603,7 +633,7 @@
       </div>
 
       <!-- Effraction & Assaut Textes (Slides 24, 25, 27) -->
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">Effraction & Assaut — Consignes (Slides 24, 25, 27)</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-2">
@@ -628,17 +658,19 @@
       </div>
 
       <!-- Atelier Graphique : AO (23), Portes Effrac (26), Schéma Assaut (28) -->
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-3">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col gap-3 border-b border-slate-700 pb-3">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Atelier Graphique : AO, Portes Effraction & Schéma Assaut (Slides 23, 26, 28)</h2>
             <p class="text-xs text-slate-400">Sur la slide 23 (AO), cliquez sur « Placer pions AO » pour positionner directement les trigrammes verts sur la vue aérienne.</p>
           </div>
-          <select id="select-canvas-tactique" onchange="selectCanvasKey('tactique', this.value)" class="bg-slate-900 border border-blue-500 rounded-lg px-3 py-2 text-sm font-bold text-white">
-            <option value="s23_ao">Slide 23 — AO : Placement sur photo aérienne</option>
-            <option value="s26_portes">Slide 26 — EFFRACTION : Photos portes & annotations</option>
-            <option value="s28_assaut">Slide 28 — ASSAUT : Photo aérienne / Schéma à la levée</option>
-          </select>
+          <div class="w-full">
+            <select id="select-canvas-tactique" onchange="selectCanvasKey('tactique', this.value)" class="w-full max-w-full truncate bg-slate-900 border border-blue-500 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none">
+              <option value="s23_ao">Slide 23 — AO : Placement sur photo aérienne</option>
+              <option value="s26_portes">Slide 26 — EFFRACTION : Photos portes & annotations</option>
+              <option value="s28_assaut">Slide 28 — ASSAUT : Photo aérienne / Schéma à la levée</option>
+            </select>
+          </div>
         </div>
 
         <div id="toolbar-tactique"></div>
@@ -647,11 +679,21 @@
           <canvas id="canvas-tactique" class="w-full h-full block"></canvas>
         </div>
       </div>
+
+      <!-- Barre de navigation bas de page -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-4 border-t border-slate-800">
+        <button onclick="showTab(2)" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-200 transition">
+          ← Étape précédente
+        </button>
+        <button onclick="showTab(4)" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs sm:text-sm font-bold text-white shadow transition">
+          Étape suivante : CAT, CNC & Logistique →
+        </button>
+      </div>
     </section>
 
     <!-- ONGLET 4 : CAT GÉNÉRALES, CNC & LOGISTIQUE (SLIDES 29-31) -->
     <section class="tab-panel hidden space-y-6">
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-700 pb-2">
           <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">CAT Générales (Slide 29)</h2>
           <button onclick="addListItem('catList')" class="px-3 py-1 bg-blue-600 hover:bg-blue-500 rounded text-xs font-bold text-white">+ Ajouter ligne</button>
@@ -659,7 +701,7 @@
         <div id="cat-list-editor" class="space-y-2"></div>
       </div>
 
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-700 pb-2">
           <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Conduite à Tenir en Cas de — CNC (Slide 30)</h2>
           <button onclick="addListItem('cncList')" class="px-3 py-1 bg-blue-600 hover:bg-blue-500 rounded text-xs font-bold text-white">+ Ajouter ligne</button>
@@ -667,7 +709,7 @@
         <div id="cnc-list-editor" class="space-y-2"></div>
       </div>
 
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-3">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-3">
         <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">Logistique & Sanitaire (Slide 31)</h2>
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Soutien Sanitaire (Centre hospitalier / Centre de secours le plus proche)</label>
@@ -678,9 +720,50 @@
           <textarea rows="2" data-bind="logistiqueComp" placeholder="Dotation collective PSIG Sabre, lot effraction, trousse trauma..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white"></textarea>
         </div>
       </div>
+
+      <!-- Barre de navigation bas de page -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-4 border-t border-slate-800">
+        <button onclick="showTab(3)" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-200 transition">
+          ← Étape précédente
+        </button>
+        <button onclick="switchMode('preview')" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-bold text-white shadow transition">
+          Générer et prévisualiser les 31 slides →
+        </button>
+      </div>
     </section>
 
   </main>
+
+  <!-- MODALE DE RECADRAGE D'IMAGE (CROP) -->
+  <div id="crop-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-3xl w-full p-4 space-y-3 shadow-2xl flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-white uppercase">Recadrer l'image</h3>
+          <p class="text-[11px] text-slate-400">Glissez à l'intérieur du cadre pour le déplacer, ou tirez les poignées blanches pour ajuster la zone.</p>
+        </div>
+        <button onclick="closeCropModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <div class="flex-1 flex items-center justify-center bg-slate-950 rounded-lg p-2 overflow-hidden min-h-[240px]">
+        <canvas id="crop-canvas" class="max-w-full max-h-[58vh] touch-none cursor-move border border-slate-600"></canvas>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-700">
+        <button onclick="useFullUncroppedImage()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-200">
+          Utiliser l'image entière
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="closeCropModal()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">
+            Annuler
+          </button>
+          <button onclick="confirmCropImage()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow">
+            ✔ Valider le recadrage
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ZONE 2 : APERÇU 31 SLIDES 16:9, RETOUCHES DIRECTES & EXPORT PDF -->
   <section id="preview-section" class="hidden flex-1 w-full bg-slate-950 py-6 px-3">
@@ -1036,7 +1119,218 @@
     }
 
     // =========================================================================
-    // 6. ATELIER GRAPHIQUE (ANNOTATIONS TACTIQUES & PLAN À LA LEVÉE)
+    // 6. MODULE DE RECADRAGE D'IMAGE (CROP MODAL)
+    // =========================================================================
+    const cropState = {
+      group: null,
+      img: null,
+      box: { x: 0, y: 0, w: 0, h: 0 },
+      dragMode: null, // 'move', 'nw', 'ne', 'sw', 'se'
+      startX: 0,
+      startY: 0,
+      startBox: null
+    };
+
+    function openCropModal(group, dataUrl) {
+      const img = new Image();
+      img.onload = () => {
+        cropState.group = group;
+        cropState.img = img;
+        const canvas = document.getElementById('crop-canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+
+        // Cadre initial centré au ratio 16:9
+        const targetRatio = 16 / 9;
+        let cw = img.width * 0.85;
+        let ch = cw / targetRatio;
+        if (ch > img.height * 0.85) {
+          ch = img.height * 0.85;
+          cw = ch * targetRatio;
+        }
+        cropState.box = {
+          x: (img.width - cw) / 2,
+          y: (img.height - ch) / 2,
+          w: cw,
+          h: ch
+        };
+
+        document.getElementById('crop-modal').classList.remove('hidden');
+        drawCropCanvas();
+      };
+      img.src = dataUrl;
+    }
+
+    function closeCropModal() {
+      document.getElementById('crop-modal').classList.add('hidden');
+      cropState.img = null;
+    }
+
+    function drawCropCanvas() {
+      if (!cropState.img) return;
+      const canvas = document.getElementById('crop-canvas');
+      const ctx = canvas.getContext('2d');
+      const { img, box } = cropState;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+
+      // Assombrissement hors sélection
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+      ctx.fillRect(0, 0, canvas.width, box.y);
+      ctx.fillRect(0, box.y + box.h, canvas.width, canvas.height - (box.y + box.h));
+      ctx.fillRect(0, box.y, box.x, box.h);
+      ctx.fillRect(box.x + box.w, box.y, canvas.width - (box.x + box.w), box.h);
+
+      // Bordure de sélection et règle des tiers
+      const lw = Math.max(2, Math.round(canvas.width / 350));
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = lw;
+      ctx.strokeRect(box.x, box.y, box.w, box.h);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.lineWidth = Math.max(1, lw / 2);
+      ctx.beginPath();
+      ctx.moveTo(box.x + box.w / 3, box.y);
+      ctx.lineTo(box.x + box.w / 3, box.y + box.h);
+      ctx.moveTo(box.x + (2 * box.w) / 3, box.y);
+      ctx.lineTo(box.x + (2 * box.w) / 3, box.y + box.h);
+      ctx.moveTo(box.x, box.y + box.h / 3);
+      ctx.lineTo(box.x + box.w, box.y + box.h / 3);
+      ctx.moveTo(box.x, box.y + (2 * box.h) / 3);
+      ctx.lineTo(box.x + box.w, box.y + (2 * box.h) / 3);
+      ctx.stroke();
+
+      // Poignées des 4 coins
+      const hs = Math.max(14, Math.round(canvas.width / 45));
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#1d4ed8';
+      ctx.lineWidth = lw;
+      const corners = [
+        [box.x, box.y],
+        [box.x + box.w, box.y],
+        [box.x, box.y + box.h],
+        [box.x + box.w, box.y + box.h]
+      ];
+      corners.forEach(([cx, cy]) => {
+        ctx.fillRect(cx - hs / 2, cy - hs / 2, hs, hs);
+        ctx.strokeRect(cx - hs / 2, cy - hs / 2, hs, hs);
+      });
+    }
+
+    function setupCropInteractions() {
+      const canvas = document.getElementById('crop-canvas');
+
+      function getPos(evt) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      const onDown = (evt) => {
+        if (!cropState.img) return;
+        evt.preventDefault();
+        const pos = getPos(evt);
+        const { box } = cropState;
+        const tol = Math.max(26, canvas.width / 25);
+
+        const near = (x1, y1) => Math.hypot(pos.x - x1, pos.y - y1) <= tol;
+
+        if (near(box.x, box.y)) cropState.dragMode = 'nw';
+        else if (near(box.x + box.w, box.y)) cropState.dragMode = 'ne';
+        else if (near(box.x, box.y + box.h)) cropState.dragMode = 'sw';
+        else if (near(box.x + box.w, box.y + box.h)) cropState.dragMode = 'se';
+        else if (pos.x >= box.x && pos.x <= box.x + box.w && pos.y >= box.y && pos.y <= box.y + box.h) {
+          cropState.dragMode = 'move';
+        } else {
+          cropState.dragMode = null;
+          return;
+        }
+        cropState.startX = pos.x;
+        cropState.startY = pos.y;
+        cropState.startBox = { ...box };
+      };
+
+      const onMove = (evt) => {
+        if (!cropState.dragMode || !cropState.img) return;
+        evt.preventDefault();
+        const pos = getPos(evt);
+        const dx = pos.x - cropState.startX;
+        const dy = pos.y - cropState.startY;
+        const sb = cropState.startBox;
+        const minSize = Math.max(40, canvas.width / 15);
+        let { x, y, w, h } = sb;
+
+        if (cropState.dragMode === 'move') {
+          x = Math.max(0, Math.min(canvas.width - w, sb.x + dx));
+          y = Math.max(0, Math.min(canvas.height - h, sb.y + dy));
+        } else if (cropState.dragMode === 'se') {
+          w = Math.max(minSize, Math.min(canvas.width - sb.x, sb.w + dx));
+          h = Math.max(minSize, Math.min(canvas.height - sb.y, sb.h + dy));
+        } else if (cropState.dragMode === 'sw') {
+          const newX = Math.max(0, Math.min(sb.x + sb.w - minSize, sb.x + dx));
+          w = sb.w + (sb.x - newX);
+          x = newX;
+          h = Math.max(minSize, Math.min(canvas.height - sb.y, sb.h + dy));
+        } else if (cropState.dragMode === 'ne') {
+          w = Math.max(minSize, Math.min(canvas.width - sb.x, sb.w + dx));
+          const newY = Math.max(0, Math.min(sb.y + sb.h - minSize, sb.y + dy));
+          h = sb.h + (sb.y - newY);
+          y = newY;
+        } else if (cropState.dragMode === 'nw') {
+          const newX = Math.max(0, Math.min(sb.x + sb.w - minSize, sb.x + dx));
+          const newY = Math.max(0, Math.min(sb.y + sb.h - minSize, sb.y + dy));
+          w = sb.w + (sb.x - newX);
+          h = sb.h + (sb.y - newY);
+          x = newX;
+          y = newY;
+        }
+
+        cropState.box = { x, y, w, h };
+        drawCropCanvas();
+      };
+
+      const onUp = () => {
+        cropState.dragMode = null;
+      };
+
+      canvas.addEventListener('mousedown', onDown);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      canvas.addEventListener('touchstart', onDown, { passive: false });
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onUp);
+    }
+
+    function confirmCropImage() {
+      if (!cropState.img) return;
+      const { img, box, group } = cropState;
+      const out = document.createElement('canvas');
+      out.width = Math.round(box.w);
+      out.height = Math.round(box.h);
+      const ctx = out.getContext('2d');
+      ctx.drawImage(img, box.x, box.y, box.w, box.h, 0, 0, out.width, out.height);
+      const key = editors[group].currentKey;
+      state.canvases[key].bg = out.toDataURL('image/jpeg', 0.92);
+      closeCropModal();
+      redrawCanvas(group);
+    }
+
+    function useFullUncroppedImage() {
+      if (!cropState.img) return;
+      const { img, group } = cropState;
+      const key = editors[group].currentKey;
+      state.canvases[key].bg = img.src;
+      closeCropModal();
+      redrawCanvas(group);
+    }
+
+    // =========================================================================
+    // 7. ATELIER GRAPHIQUE (ANNOTATIONS TACTIQUES & PLAN À LA LEVÉE)
     // =========================================================================
     const editors = {
       terrain: { currentKey: 's14_plan', tool: 'arrow', color: '#ef4444', lineWidth: 4, fontSize: 18, drawing: false, startX: 0, startY: 0, tempShape: null },
@@ -1055,7 +1349,7 @@
           </label>
           <span class="text-slate-400 hidden sm:inline">(ou Ctrl+V sur la zone)</span>
 
-          <div class="h-5 w-px bg-slate-700 mx-1"></div>
+          <div class="h-5 w-px bg-slate-700 mx-0.5 hidden sm:block"></div>
 
           <button onclick="setTool('${group}','arrow')" class="px-2.5 py-1.5 rounded font-semibold ${ed.tool==='arrow'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">↗ Flèche</button>
           <button onclick="setTool('${group}','line')" class="px-2.5 py-1.5 rounded font-semibold ${ed.tool==='line'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">╱ Trait / Mur</button>
@@ -1064,7 +1358,7 @@
           <button onclick="setTool('${group}','text')" class="px-2.5 py-1.5 rounded font-semibold ${ed.tool==='text'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">T Texte</button>
           ${isAO ? `<button onclick="placeAOPinsOnCanvas()" class="px-2.5 py-1.5 rounded font-bold bg-emerald-600 hover:bg-emerald-500 text-white">📍 Placer pions AO</button>` : ''}
 
-          <div class="h-5 w-px bg-slate-700 mx-1"></div>
+          <div class="h-5 w-px bg-slate-700 mx-0.5 hidden sm:block"></div>
 
           <input type="color" value="${ed.color}" onchange="editors['${group}'].color = this.value" title="Couleur" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
           <select onchange="editors['${group}'].fontSize = parseInt(this.value)" class="bg-slate-800 border border-slate-600 rounded px-1.5 py-1 text-white" title="Taille texte">
@@ -1134,17 +1428,16 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
-        const key = editors[group].currentKey;
-        state.canvases[key].bg = ev.target.result;
-        redrawCanvas(group);
+        openCropModal(group, ev.target.result);
       };
       reader.readAsDataURL(file);
+      e.target.value = '';
     }
 
     function placeAOPinsOnCanvas() {
       const trigs = getAOTrigrams();
       if (!trigs.length) {
-        alert("Aucun trigramme de type AO (Vert) défini dans l'onglet 2 (Articulation).");
+        alert("Aucun trigramme de type AO (Vert) défini dans l'étape 2 (Articulation).");
         return;
       }
       const cData = state.canvases['s23_ao'];
@@ -1246,7 +1539,7 @@
       window.addEventListener('touchend', endDraw);
     }
 
-    // Collage direct d'image depuis le presse-papier (Ctrl+V)
+    // Collage direct d'image depuis le presse-papier (Ctrl+V) -> ouvre le recadrage
     window.addEventListener('paste', (e) => {
       const items = (e.clipboardData || e.originalEvent.clipboardData).items;
       for (const item of items) {
@@ -1256,9 +1549,7 @@
           reader.onload = ev => {
             const activeTabIdx = Array.from(document.querySelectorAll('.tab-panel')).findIndex(p => !p.classList.contains('hidden'));
             const group = activeTabIdx === 3 ? 'tactique' : 'terrain';
-            const key = editors[group].currentKey;
-            state.canvases[key].bg = ev.target.result;
-            redrawCanvas(group);
+            openCropModal(group, ev.target.result);
           };
           reader.readAsDataURL(blob);
         }
@@ -1351,27 +1642,8 @@
       renderShapesToCtx(ctx, 960, 540, state.canvases[key], extraShape);
     }
 
-    function getCanvasDataURL(key) {
-      const cData = state.canvases[key];
-      if (!cData.bg && (!cData.shapes || cData.shapes.length === 0)) return null;
-      const off = document.createElement('canvas');
-      off.width = 960;
-      off.height = 540;
-      const ctx = off.getContext('2d');
-      if (!cData.bg) {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, 960, 540);
-      }
-      // Rendu synchrone des formes si pas d'image asynchrone
-      if (!cData.bg) {
-        renderShapesToCtx(ctx, 960, 540, cData);
-        return off.toDataURL('image/png');
-      }
-      return null; // Géré par chargement asynchrone dans la slide
-    }
-
     // =========================================================================
-    // 7. GÉNÉRATION DES 31 DIAPOSITIVES 16:9
+    // 8. GÉNÉRATION DES 31 DIAPOSITIVES 16:9
     // =========================================================================
     function renderTriBadgeHTML(tri) {
       const t = getTrigramType(tri);
@@ -1750,21 +2022,24 @@
     }
 
     // =========================================================================
-    // 8. NAVIGATION ONGLETS, MODES & EXPORT JSON / PDF
+    // 9. NAVIGATION ONGLETS, MODES & EXPORT JSON / PDF
     // =========================================================================
     function showTab(index) {
       document.querySelectorAll('.tab-panel').forEach((panel, i) => {
         panel.classList.toggle('hidden', i !== index);
       });
-      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      const btns = document.querySelectorAll('.tab-btn');
+      btns.forEach((btn, i) => {
         if (i === index) {
           btn.className = "tab-btn active-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-blue-400 border border-blue-500/50 whitespace-nowrap";
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         } else {
           btn.className = "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 whitespace-nowrap";
         }
       });
       if (index === 2) redrawCanvas('terrain');
       if (index === 3) redrawCanvas('tactique');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function switchMode(mode) {
@@ -1854,6 +2129,7 @@
       buildToolbar('terrain');
       buildToolbar('tactique');
       updateTerrainExtraFields();
+      setupCropInteractions();
       setupCanvasInteractions('terrain');
       setupCanvasInteractions('tactique');
       redrawCanvas('terrain');
