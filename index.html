@@ -113,7 +113,7 @@
 
     .slide-body {
       flex: 1;
-      padding: 20px 30px;
+      padding: 18px 28px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -295,10 +295,13 @@
           3. Terrain & Itinéraires
         </button>
         <button onclick="showTab(3)" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 whitespace-nowrap">
-          4. VL, AO, Effrac & Assaut
+          4. Rame VL, AO, Effrac & Assaut
         </button>
         <button onclick="showTab(4)" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 whitespace-nowrap">
           5. Conduites à tenir & Logistique
+        </button>
+        <button onclick="showTab(5)" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 whitespace-nowrap">
+          6. Paramètres
         </button>
       </div>
 
@@ -314,24 +317,20 @@
     <!-- ONGLET 0 : GARDE & SITUATION (A à E) -->
     <section class="tab-panel space-y-6">
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700 pb-3">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Page de Garde</h2>
             <p class="text-xs text-slate-400">Identification de l'unité, date et objectif principal</p>
           </div>
-          <div class="flex items-center gap-3">
-            <label class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-semibold cursor-pointer border border-slate-500">
-              🖼️ Changer l'écusson (PNG/JPG)
-              <input type="file" accept="image/*" class="hidden" onchange="handleCrestUpload(event)" />
-            </label>
-            <button onclick="resetCrest()" class="text-xs text-slate-400 hover:text-white underline">Rondache défaut</button>
-          </div>
+          <button onclick="showTab(5)" class="text-xs text-blue-400 hover:underline self-start sm:self-auto">
+            ⚙️ Modifier l'unité ou la rondache dans Paramètres
+          </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Unité / Échelon</label>
-            <input type="text" data-bind="uniteHeader" value="PSIG SABRE — LA ROCHE-SUR-YON" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" />
+            <input type="text" data-bind="uniteHeader" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Type d'intervention</label>
@@ -348,16 +347,26 @@
         </div>
       </div>
 
-      <!-- I. SITUATION A & B -->
+      <!-- I. SITUATION A & B (AVEC DICTÉE VOCALE) -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
-        <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">I. Situation — A. Générale & B. Particulière (même slide, zones séparées)</h2>
+        <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">I. Situation — A. Générale & B. Particulière</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">A - Situation Générale</label>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-semibold text-slate-300">A - Situation Générale</label>
+              <button type="button" data-dictate-btn="sitGen" onclick="toggleDictation('sitGen', this)" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 border border-slate-500 text-[11px] font-bold text-amber-300 transition">
+                🎤 Dicter
+              </button>
+            </div>
             <textarea rows="4" data-bind="sitGen" placeholder="Contexte global de l'enquête, faits reprochés..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"></textarea>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">B - Situation Particulière</label>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-semibold text-slate-300">B - Situation Particulière</label>
+              <button type="button" data-dictate-btn="sitPart" onclick="toggleDictation('sitPart', this)" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 border border-slate-500 text-[11px] font-bold text-amber-300 transition">
+                🎤 Dicter
+              </button>
+            </div>
             <textarea rows="4" data-bind="sitPart" placeholder="Renseignements spécifiques récents, environnement immédiat..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"></textarea>
           </div>
         </div>
@@ -379,9 +388,9 @@
             <label class="block text-xs font-semibold text-slate-300 mb-1">Alias</label>
             <div class="flex items-center gap-2">
               <input type="checkbox" id="chk-alias" data-bind-chk="hasAlias" onchange="toggleConditional('alias-box', this.checked); saveDraftToStorage();" class="w-4 h-4 accent-blue-600" />
-              <span class="text-xs text-slate-300">Connu sous un alias</span>
+              <span class="text-xs text-slate-300">Alias (si coché, préciser)</span>
             </div>
-            <input type="text" id="alias-box" data-bind="targetAlias" placeholder="Surnom / Alias" class="hidden mt-1.5 w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-sm text-white" />
+            <input type="text" id="alias-box" data-bind="targetAlias" placeholder="Préciser l'alias / surnom..." class="hidden mt-1.5 w-full bg-slate-900 border border-amber-500/70 rounded-lg px-3 py-1.5 text-sm text-white" />
           </div>
 
           <div>
@@ -511,36 +520,60 @@
       </div>
     </section>
 
-    <!-- ONGLET 1 : MISSION, VÉHICULES & ARTICULATION -->
+    <!-- ONGLET 1 : MISSION, VÉHICULES & ARTICULATION (AVEC DICTÉE VOCALE) -->
     <section class="tab-panel hidden space-y-6">
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">II. Mission & III.A Intention</h2>
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">II. Mission (Verbe missionnel à l'infinitif + cible + précisions)</label>
-          <textarea rows="2" data-bind="missionText" placeholder="Ex: INTERPELLER à son domicile le nommé DUPONT Jean, en vue de le remettre à l'OPJ territorialement compétent." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white"></textarea>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-semibold text-slate-300">II. Mission (Verbe missionnel à l'infinitif + cible + précisions)</label>
+            <button type="button" data-dictate-btn="missionText" onclick="toggleDictation('missionText', this)" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 border border-slate-500 text-[11px] font-bold text-amber-300 transition">
+              🎤 Dicter
+            </button>
+          </div>
+          <textarea rows="2" data-bind="missionText" placeholder="Ex: Interpeller à son domicile le nommé DUPONT Jean, en vue de le remettre à l'OPJ territorialement compétent." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white"></textarea>
         </div>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">III.A Intention — Temps 1 (T1)</label>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-semibold text-slate-300">III.A Intention — Temps 1 (T1)</label>
+              <button type="button" data-dictate-btn="t1" onclick="toggleDictation('t1', this)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 border border-slate-500 text-[11px] font-bold text-amber-300 transition">
+                🎤 Dicter
+              </button>
+            </div>
             <textarea rows="3" data-bind="t1" placeholder="Mise en place discrète, bouclage..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white"></textarea>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Temps 2 (T2)</label>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-semibold text-slate-300">Temps 2 (T2)</label>
+              <button type="button" data-dictate-btn="t2" onclick="toggleDictation('t2', this)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 border border-slate-500 text-[11px] font-bold text-amber-300 transition">
+                🎤 Dicter
+              </button>
+            </div>
             <textarea rows="3" data-bind="t2" placeholder="Effraction / Pénétration / Interpellation..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white"></textarea>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Temps 3 (T3)</label>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-semibold text-slate-300">Temps 3 (T3)</label>
+              <button type="button" data-dictate-btn="t3" onclick="toggleDictation('t3', this)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 border border-slate-500 text-[11px] font-bold text-amber-300 transition">
+                🎤 Dicter
+              </button>
+            </div>
             <textarea rows="3" data-bind="t3" placeholder="Figer les lieux, remise OPJ, désengagement..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white"></textarea>
           </div>
         </div>
       </div>
 
-      <!-- Tableau Véhicules (Modèle uniquement) -->
+      <!-- Tableau Véhicules (Modèle uniquement + flèches d'ordre) -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Définition des Véhicules</h2>
-            <p class="text-xs text-slate-400">Indiquer le modèle de chaque véhicule (ex. 5008)</p>
+            <p class="text-xs text-slate-400">Indiquer le modèle de chaque véhicule (ex. 5008) et ajuster l'ordre avec les flèches</p>
           </div>
           <button onclick="addVehicleRow()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white">
             + Ajouter un véhicule
@@ -553,7 +586,8 @@
               <tr class="bg-slate-900 text-slate-300 uppercase">
                 <th class="p-2.5 border border-slate-700 w-36">Véhicule</th>
                 <th class="p-2.5 border border-slate-700">Modèle (ex. 5008)</th>
-                <th class="p-2.5 border border-slate-700 text-center w-20">Suppr.</th>
+                <th class="p-2.5 border border-slate-700 text-center w-24">Ordre</th>
+                <th class="p-2.5 border border-slate-700 text-center w-16">Suppr.</th>
               </tr>
             </thead>
             <tbody id="vehicles-tbody"></tbody>
@@ -561,15 +595,15 @@
         </div>
       </div>
 
-      <!-- Tableau Articulation & Moyen Radio CONF X - DIR X -->
+      <!-- Tableau Articulation : 1 ligne par personnel (trigramme), groupé par cellule, véhicule + conducteur -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
           <div>
-            <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">III.B Articulation des Cellules</h2>
-            <p class="text-xs text-slate-400">Les trigrammes saisis ici génèrent automatiquement la colonne VL et les pions EFFRAC / ASSAUT / AO.</p>
+            <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">III.B Articulation des Cellules (1 ligne par personnel)</h2>
+            <p class="text-xs text-slate-400">Identifiez chaque personnel par son trigramme et sa cellule : ils seront regroupés par cellule dans la slide, et la rame VL se construira automatiquement selon le véhicule et le conducteur.</p>
           </div>
           <button onclick="addArticulationRow()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white">
-            + Ajouter une cellule
+            + Ajouter un personnel
           </button>
         </div>
 
@@ -577,12 +611,14 @@
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="bg-slate-900 text-slate-300 uppercase">
-                <th class="p-2.5 border border-slate-700">Cellule (Nom)</th>
-                <th class="p-2.5 border border-slate-700">Type / Couleur</th>
-                <th class="p-2.5 border border-slate-700">Trigrammes (séparés par espace/virgule)</th>
-                <th class="p-2.5 border border-slate-700">Fonction / Mission</th>
+                <th class="p-2.5 border border-slate-700">Trigramme</th>
+                <th class="p-2.5 border border-slate-700">Cellule</th>
+                <th class="p-2.5 border border-slate-700">Couleur</th>
+                <th class="p-2.5 border border-slate-700">Fonction / Rôle</th>
                 <th class="p-2.5 border border-slate-700">Équipement</th>
-                <th class="p-2.5 border border-slate-700">VL</th>
+                <th class="p-2.5 border border-slate-700">Véhicule</th>
+                <th class="p-2.5 border border-slate-700 text-center">Conducteur</th>
+                <th class="p-2.5 border border-slate-700 text-center">Ordre</th>
                 <th class="p-2.5 border border-slate-700 text-center">Suppr.</th>
               </tr>
             </thead>
@@ -673,37 +709,25 @@
           ← Étape précédente
         </button>
         <button onclick="showTab(3)" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs sm:text-sm font-bold text-white shadow transition">
-          Étape suivante : VL, AO, Effrac & Assaut →
+          Étape suivante : Rame VL, AO, Effrac & Assaut →
         </button>
       </div>
     </section>
 
-    <!-- ONGLET 3 : VL, AO, EFFRACTION & ASSAUT -->
+    <!-- ONGLET 3 : RAME VL, AO, EFFRACTION & ASSAUT -->
     <section class="tab-panel hidden space-y-6">
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
+      <!-- Aperçu de la rame véhicule alimentée par l'articulation -->
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <div>
-            <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Organisation VL / Colonne Débarquée</h2>
-            <p class="text-xs text-slate-400">Synchronisé avec l'articulation (Bleu=INTER/ASSAUT, Gris=EFFRAC, Vert=AO). Regroupé sur la slide Articulation.</p>
+            <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Rame Véhicule (alimentée par l'Articulation)</h2>
+            <p class="text-xs text-slate-400">Chaque véhicule affiche ses personnels et signale le conducteur <span class="text-amber-300 font-bold">(COND)</span>.</p>
           </div>
-          <button onclick="syncVLFromArticulation()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">
-            🔄 Resynchroniser depuis l'Articulation
+          <button onclick="showTab(1)" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold text-white">
+            ✎ Modifier affectations / conducteurs
           </button>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-slate-900 p-3 rounded-lg border border-slate-700">
-            <label class="block text-xs font-bold text-amber-400 mb-1">VL 1 (Trigrammes séparés par espace)</label>
-            <input type="text" id="vl1-input" data-bind="vl1Text" class="w-full bg-slate-800 border border-slate-600 rounded px-2.5 py-1.5 text-sm text-white uppercase" />
-          </div>
-          <div class="bg-slate-900 p-3 rounded-lg border border-slate-700">
-            <label class="block text-xs font-bold text-amber-400 mb-1">VL 2 (Trigrammes séparés par espace)</label>
-            <input type="text" id="vl2-input" data-bind="vl2Text" class="w-full bg-slate-800 border border-slate-600 rounded px-2.5 py-1.5 text-sm text-white uppercase" />
-          </div>
-          <div class="bg-slate-900 p-3 rounded-lg border border-slate-700">
-            <label class="block text-xs font-bold text-amber-400 mb-1">VL 3 (Trigrammes séparés par espace)</label>
-            <input type="text" id="vl3-input" data-bind="vl3Text" class="w-full bg-slate-800 border border-slate-600 rounded px-2.5 py-1.5 text-sm text-white uppercase" />
-          </div>
-        </div>
+        <div id="rame-live-preview" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </div>
 
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
@@ -802,6 +826,49 @@
       </div>
     </section>
 
+    <!-- ONGLET 5 : PARAMÈTRES (UNITÉ PRÉ-REMPLIE & RONDACHE) -->
+    <section class="tab-panel hidden space-y-6">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-5">
+        <div class="border-b border-slate-700 pb-3">
+          <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Paramètres d'Unité</h2>
+          <p class="text-xs text-slate-400">Définissez l'unité pré-remplie et la rondache de votre unité. Ces paramètres sont conservés localement.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div class="space-y-3 bg-slate-900/70 border border-slate-700 rounded-xl p-4">
+            <label class="block text-xs font-bold text-slate-200 uppercase">Unité / Échelon pré-rempli</label>
+            <input type="text" id="settings-unit-input" oninput="updateDefaultUnit(this.value)" placeholder="Ex: PSIG SABRE — LA ROCHE-SUR-YON" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-400">Met à jour automatiquement le champ Unité sur la page de garde et les nouveaux dossiers.</p>
+          </div>
+
+          <div class="space-y-3 bg-slate-900/70 border border-slate-700 rounded-xl p-4">
+            <label class="block text-xs font-bold text-slate-200 uppercase">Rondache de l'unité</label>
+            <div class="flex items-center gap-4">
+              <div id="settings-crest-box" class="w-20 h-20 rounded-full bg-white flex items-center justify-center overflow-hidden border-2 border-slate-500 shrink-0"></div>
+              <div class="space-y-2">
+                <label class="inline-block px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white cursor-pointer">
+                  🖼️ Importer rondache (PNG/JPG)
+                  <input type="file" accept="image/*" class="hidden" onchange="handleCrestUpload(event)" />
+                </label>
+                <div>
+                  <button onclick="resetCrest()" class="text-xs text-slate-400 hover:text-white underline">Restaurer rondache par défaut</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-4 border-t border-slate-800">
+        <button onclick="showTab(0)" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-200 transition">
+          ← Retour Garde & Situation
+        </button>
+        <button onclick="switchMode('preview')" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-bold text-white shadow transition">
+          Générer et prévisualiser les slides →
+        </button>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODALE DE RECADRAGE D'IMAGE (CROP) -->
@@ -866,7 +933,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v5';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v6';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE AU DÉFILEMENT
@@ -900,9 +967,11 @@
     `);
 
     function createInitialState() {
+      const defaultUnit = "PSIG SABRE — LA ROCHE-SUR-YON";
       return {
+        defaultUnit,
         crestImg: DEFAULT_CREST_SVG,
-        uniteHeader: "PSIG SABRE — LA ROCHE-SUR-YON",
+        uniteHeader: defaultUnit,
         typeInter: "",
         dateOp: "",
         adresseTO: "",
@@ -946,17 +1015,17 @@
           { indicatif: "VL 2", modele: "5008" },
           { indicatif: "VL 3", modele: "508" }
         ],
-        articulation: [
-          { cell: "INTER / ASSAUT", type: "INTER", trigs: "CDG DUF BER", func: "Assaut / Interpellation", equip: "Bouc. + LBD + Dot. ind.", vl: "VL1" },
-          { cell: "EFFRAC", type: "EFFRAC", trigs: "MAR LEB", func: "Ouverture portes H1/H2", equip: "Bélier + Halligan + Masse", vl: "VL2" },
-          { cell: "AO", type: "AO", trigs: "PET MOR", func: "Appui / Observation extérieur", equip: "Jumelles + Dot. ind.", vl: "VL3" }
+        // 1 ligne par personnel (trigramme), regroupée par cellule, véhicule + conducteur
+        personnelArticulation: [
+          { trig: "CDG", cell: "INTER / ASSAUT", type: "INTER", func: "Chef de groupe / Assaut", equip: "Bouc. + Dot. ind.", vl: "VL 1", driver: true },
+          { trig: "DUF", cell: "INTER / ASSAUT", type: "INTER", func: "Assaut / Interpellation", equip: "LBD + Dot. ind.", vl: "VL 1", driver: false },
+          { trig: "MAR", cell: "EFFRAC", type: "EFFRAC", func: "Chef effraction", equip: "Bélier + Halligan", vl: "VL 2", driver: true },
+          { trig: "LEB", cell: "EFFRAC", type: "EFFRAC", func: "Effraction / Appui", equip: "Masse + Dot. ind.", vl: "VL 2", driver: false },
+          { trig: "PET", cell: "AO", type: "AO", func: "Observation / Appui", equip: "Jumelles + Dot. ind.", vl: "VL 3", driver: true }
         ],
         radioX: "85",
         radioSpareType: "Conférence téléphonique",
         radioSpareVal: "00000",
-        vl1Text: "CDG DUF BER",
-        vl2Text: "MAR LEB",
-        vl3Text: "PET MOR",
         transportDist: "",
         transportTime: "",
         demotAddr: "",
@@ -1026,18 +1095,140 @@
         if (parsed.blindSides) state.blindSides = Object.assign(createInitialState().blindSides, parsed.blindSides);
         if (parsed.canvases) state.canvases = Object.assign(createInitialState().canvases, parsed.canvases);
         if (!Array.isArray(state.vehicles)) state.vehicles = createInitialState().vehicles;
+        if (!Array.isArray(state.personnelArticulation)) state.personnelArticulation = createInitialState().personnelArticulation;
       } catch (e) {}
     }
 
     function resetAllData() {
-      if (!confirm("Réinitialiser tous les champs et dessins pour préparer un nouvel Ordre Initial ?")) return;
+      if (!confirm("Réinitialiser le dossier en conservant l'unité et la rondache des Paramètres ?")) return;
+      const savedUnit = state.defaultUnit || "PSIG SABRE — LA ROCHE-SUR-YON";
+      const savedCrest = state.crestImg || DEFAULT_CREST_SVG;
       localStorage.removeItem(STORAGE_KEY);
       state = createInitialState();
+      state.defaultUnit = savedUnit;
+      state.uniteHeader = savedUnit;
+      state.crestImg = savedCrest;
+      saveDraftToStorage();
       refreshAllUI();
     }
 
     // =========================================================================
-    // 3. LIAISON DES CHAMPS DE FORMULAIRE & LOGIQUE MÉTIER
+    // 3. DICTÉE VOCALE AVEC PONCTUATION & MAJUSCULES EN DÉBUT DE PHRASE
+    // =========================================================================
+    let activeRecognition = null;
+    let activeDictateKey = null;
+
+    function formatDictatedText(existingText, rawTranscript) {
+      let chunk = (rawTranscript || '').trim();
+      if (!chunk) return existingText;
+
+      // Remplacements oraux courants de ponctuation
+      chunk = chunk
+        .replace(/\bpoint final\b/gi, '.')
+        .replace(/\bpoint d'exclamation\b|\bpoint exclamation\b/gi, '!')
+        .replace(/\bpoint d'interrogation\b|\bpoint interrogation\b/gi, '?')
+        .replace(/\bpoint virgule\b/gi, ';')
+        .replace(/\bdeux points\b/gi, ' :')
+        .replace(/\bvirgule\b/gi, ',')
+        .replace(/\bpoint\b/gi, '.')
+        .replace(/\s+([.,!?;:])/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const current = (existingText || '');
+      const trimmedEnd = current.trimEnd();
+      const startsNewSentence =
+        trimmedEnd.length === 0 ||
+        /[.!?:\n]\s*$/.test(trimmedEnd);
+
+      if (startsNewSentence && chunk.length > 0) {
+        chunk = chunk.charAt(0).toUpperCase() + chunk.slice(1);
+      }
+
+      // Ajout automatique d'un point final si la dictée ne se termine pas par une ponctuation
+      if (chunk.length > 0 && !/[.!?:;,]$/.test(chunk)) {
+        chunk = chunk + '.';
+      }
+
+      if (!current.trim()) return chunk;
+      const sep = current.endsWith(' ') || current.endsWith('\n') ? '' : ' ';
+      return current + sep + chunk;
+    }
+
+    function stopDictation() {
+      if (activeRecognition) {
+        try { activeRecognition.stop(); } catch (e) {}
+        activeRecognition = null;
+      }
+      activeDictateKey = null;
+      document.querySelectorAll('[data-dictate-btn]').forEach(btn => {
+        btn.textContent = '🎤 Dicter';
+        btn.className = "px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 border border-slate-500 text-[11px] font-bold text-amber-300 transition";
+      });
+    }
+
+    function toggleDictation(fieldKey, btnEl) {
+      if (activeDictateKey === fieldKey) {
+        stopDictation();
+        return;
+      }
+
+      stopDictation();
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        alert("La dictée vocale n'est pas prise en charge par ce navigateur.");
+        return;
+      }
+
+      const inputEl = document.querySelector(`[data-bind="${fieldKey}"]`);
+      if (!inputEl) return;
+
+      const rec = new SpeechRec();
+      rec.lang = 'fr-FR';
+      rec.interimResults = false;
+      rec.continuous = true;
+
+      activeRecognition = rec;
+      activeDictateKey = fieldKey;
+
+      if (btnEl) {
+        btnEl.textContent = '⏹ Stop dictée';
+        btnEl.className = "px-2.5 py-1 rounded bg-red-600 hover:bg-red-500 border border-red-400 text-[11px] font-bold text-white animate-pulse transition";
+      }
+
+      rec.onresult = (event) => {
+        let combined = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            combined += ' ' + event.results[i][0].transcript;
+          }
+        }
+        if (combined.trim()) {
+          const updated = formatDictatedText(state[fieldKey] || '', combined);
+          state[fieldKey] = updated;
+          inputEl.value = updated;
+          saveDraftToStorage();
+        }
+      };
+
+      rec.onerror = () => {
+        stopDictation();
+      };
+
+      rec.onend = () => {
+        if (activeDictateKey === fieldKey) stopDictation();
+      };
+
+      try {
+        rec.start();
+      } catch (e) {
+        stopDictation();
+      }
+    }
+
+    // =========================================================================
+    // 4. LIAISON DES CHAMPS DE FORMULAIRE & LOGIQUE MÉTIER
     // =========================================================================
     function bindInputs() {
       document.querySelectorAll('[data-bind]').forEach(el => {
@@ -1058,11 +1249,30 @@
         };
       });
 
+      const unitSettingsInput = document.getElementById('settings-unit-input');
+      if (unitSettingsInput) unitSettingsInput.value = state.defaultUnit || state.uniteHeader || '';
+
       toggleConditional('alias-box', !!state.hasAlias);
       toggleConditional('pop-detail-box', state.popContext === 'Défavorable');
       toggleConditional('prelim-articles', state.cadreEnquete === 'Enquête Préliminaire');
       document.getElementById('target-photo-count').textContent = `${state.targetPhotos.length} photo(s)`;
-      document.getElementById('header-crest-preview').innerHTML = `<img src="${state.crestImg}" class="w-full h-full object-contain"/>`;
+      renderCrestPreviews();
+    }
+
+    function updateDefaultUnit(val) {
+      state.defaultUnit = val;
+      state.uniteHeader = val;
+      const headerInput = document.querySelector('[data-bind="uniteHeader"]');
+      if (headerInput) headerInput.value = val;
+      saveDraftToStorage();
+    }
+
+    function renderCrestPreviews() {
+      const imgHTML = `<img src="${state.crestImg}" class="w-full h-full object-contain"/>`;
+      const hBox = document.getElementById('header-crest-preview');
+      const sBox = document.getElementById('settings-crest-box');
+      if (hBox) hBox.innerHTML = imgHTML;
+      if (sBox) sBox.innerHTML = imgHTML;
     }
 
     function toggleConditional(id, show) {
@@ -1104,7 +1314,7 @@
       const reader = new FileReader();
       reader.onload = ev => {
         state.crestImg = ev.target.result;
-        document.getElementById('header-crest-preview').innerHTML = `<img src="${state.crestImg}" class="w-full h-full object-contain"/>`;
+        renderCrestPreviews();
         saveDraftToStorage();
       };
       reader.readAsDataURL(file);
@@ -1112,7 +1322,7 @@
 
     function resetCrest() {
       state.crestImg = DEFAULT_CREST_SVG;
-      document.getElementById('header-crest-preview').innerHTML = `<img src="${state.crestImg}" class="w-full h-full object-contain"/>`;
+      renderCrestPreviews();
       saveDraftToStorage();
     }
 
@@ -1136,8 +1346,16 @@
     }
 
     // =========================================================================
-    // 4. TABLEAU VÉHICULES (MODÈLE), ARTICULATION, MOYEN RADIO & TRIGRAMMES
+    // 5. VÉHICULES, ARTICULATION PAR PERSONNEL, RAME VL & FLÈCHES D'ORDRE
     // =========================================================================
+    function moveArrayItem(arr, index, delta) {
+      const targetIdx = index + delta;
+      if (targetIdx < 0 || targetIdx >= arr.length) return;
+      const temp = arr[index];
+      arr[index] = arr[targetIdx];
+      arr[targetIdx] = temp;
+    }
+
     function renderVehiclesTable() {
       const tbody = document.getElementById('vehicles-tbody');
       if (!tbody) return;
@@ -1148,6 +1366,10 @@
         tr.innerHTML = `
           <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(v.indicatif)}" onchange="updateVehicle(${idx}, 'indicatif', this.value)" class="w-full bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white font-bold"/></td>
           <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(v.modele)}" onchange="updateVehicle(${idx}, 'modele', this.value)" placeholder="Ex: 5008" class="w-full bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
+          <td class="p-1.5 border border-slate-700 text-center whitespace-nowrap">
+            <button onclick="moveVehicle(${idx}, -1)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Monter">▲</button>
+            <button onclick="moveVehicle(${idx}, 1)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Descendre">▼</button>
+          </td>
           <td class="p-1.5 border border-slate-700 text-center">
             <button onclick="removeVehicleRow(${idx})" class="text-red-400 hover:text-red-300 font-bold px-2">✕</button>
           </td>
@@ -1157,73 +1379,163 @@
     }
 
     function updateVehicle(idx, key, val) {
+      const oldName = state.vehicles[idx].indicatif;
       state.vehicles[idx][key] = val;
+      if (key === 'indicatif' && oldName !== val) {
+        state.personnelArticulation.forEach(p => {
+          if (p.vl === oldName) p.vl = val;
+        });
+      }
+      renderArticulationTable();
+      renderRameLivePreview();
+      saveDraftToStorage();
+    }
+
+    function moveVehicle(idx, delta) {
+      moveArrayItem(state.vehicles, idx, delta);
+      renderVehiclesTable();
+      renderRameLivePreview();
       saveDraftToStorage();
     }
 
     function addVehicleRow() {
       state.vehicles.push({ indicatif: `VL ${state.vehicles.length + 1}`, modele: "" });
       renderVehiclesTable();
+      renderArticulationTable();
+      renderRameLivePreview();
       saveDraftToStorage();
     }
 
     function removeVehicleRow(idx) {
       state.vehicles.splice(idx, 1);
       renderVehiclesTable();
+      renderArticulationTable();
+      renderRameLivePreview();
       saveDraftToStorage();
     }
 
     function renderArticulationTable() {
       const tbody = document.getElementById('articulation-tbody');
+      if (!tbody) return;
       tbody.innerHTML = '';
-      state.articulation.forEach((row, idx) => {
+
+      const vehicleNames = state.vehicles.map(v => v.indicatif).filter(Boolean);
+
+      state.personnelArticulation.forEach((p, idx) => {
         const tr = document.createElement('tr');
         tr.className = "border-b border-slate-700 bg-slate-900/50";
+        const vlOptions = vehicleNames.map(vn => `<option value="${escapeAttr(vn)}" ${p.vl === vn ? 'selected' : ''}>${escapeHtml(vn)}</option>`).join('');
+
         tr.innerHTML = `
-          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(row.cell)}" onchange="updateArt(${idx}, 'cell', this.value)" class="w-28 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white font-bold"/></td>
+          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(p.trig)}" onchange="updatePersonnel(${idx}, 'trig', this.value.toUpperCase())" placeholder="TRI" class="w-20 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white uppercase font-mono font-bold text-center"/></td>
+          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(p.cell)}" onchange="updatePersonnel(${idx}, 'cell', this.value)" placeholder="Ex: INTER / ASSAUT" class="w-32 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white font-semibold"/></td>
           <td class="p-1.5 border border-slate-700">
-            <select onchange="updateArt(${idx}, 'type', this.value)" class="bg-slate-800 border border-slate-600 rounded px-1.5 py-1 text-white">
-              <option value="INTER" ${row.type === 'INTER' ? 'selected' : ''}>INTER / ASSAUT (Bleu)</option>
-              <option value="EFFRAC" ${row.type === 'EFFRAC' ? 'selected' : ''}>EFFRAC (Gris)</option>
-              <option value="AO" ${row.type === 'AO' ? 'selected' : ''}>AO (Vert)</option>
-              <option value="AUTRE" ${row.type === 'AUTRE' ? 'selected' : ''}>AUTRE (Ambre)</option>
+            <select onchange="updatePersonnel(${idx}, 'type', this.value)" class="bg-slate-800 border border-slate-600 rounded px-1.5 py-1 text-white">
+              <option value="INTER" ${p.type === 'INTER' ? 'selected' : ''}>Bleu</option>
+              <option value="EFFRAC" ${p.type === 'EFFRAC' ? 'selected' : ''}>Gris</option>
+              <option value="AO" ${p.type === 'AO' ? 'selected' : ''}>Vert</option>
+              <option value="AUTRE" ${p.type === 'AUTRE' ? 'selected' : ''}>Ambre</option>
             </select>
           </td>
-          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(row.trigs)}" onchange="updateArt(${idx}, 'trigs', this.value)" class="w-32 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white uppercase font-mono"/></td>
-          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(row.func)}" onchange="updateArt(${idx}, 'func', this.value)" class="w-40 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
-          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(row.equip)}" onchange="updateArt(${idx}, 'equip', this.value)" class="w-40 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
+          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(p.func)}" onchange="updatePersonnel(${idx}, 'func', this.value)" placeholder="Fonction" class="w-36 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
+          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(p.equip)}" onchange="updatePersonnel(${idx}, 'equip', this.value)" placeholder="Équipement" class="w-36 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
           <td class="p-1.5 border border-slate-700">
-            <select onchange="updateArt(${idx}, 'vl', this.value)" class="bg-slate-800 border border-slate-600 rounded px-1.5 py-1 text-white">
-              <option value="VL1" ${row.vl === 'VL1' ? 'selected' : ''}>VL1</option>
-              <option value="VL2" ${row.vl === 'VL2' ? 'selected' : ''}>VL2</option>
-              <option value="VL3" ${row.vl === 'VL3' ? 'selected' : ''}>VL3</option>
+            <select onchange="updatePersonnel(${idx}, 'vl', this.value)" class="bg-slate-800 border border-slate-600 rounded px-1.5 py-1 text-white">
+              <option value="">—</option>
+              ${vlOptions}
             </select>
           </td>
           <td class="p-1.5 border border-slate-700 text-center">
-            <button onclick="removeArtRow(${idx})" class="text-red-400 hover:text-red-300 font-bold px-2">✕</button>
+            <input type="checkbox" ${p.driver ? 'checked' : ''} onchange="updatePersonnel(${idx}, 'driver', this.checked)" title="Conducteur" class="w-4 h-4 accent-amber-500 cursor-pointer"/>
+          </td>
+          <td class="p-1.5 border border-slate-700 text-center whitespace-nowrap">
+            <button onclick="movePersonnel(${idx}, -1)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Monter">▲</button>
+            <button onclick="movePersonnel(${idx}, 1)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Descendre">▼</button>
+          </td>
+          <td class="p-1.5 border border-slate-700 text-center">
+            <button onclick="removePersonnelRow(${idx})" class="text-red-400 hover:text-red-300 font-bold px-2">✕</button>
           </td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    function updateArt(idx, key, val) {
-      state.articulation[idx][key] = val;
-      syncVLFromArticulation();
+    function updatePersonnel(idx, key, val) {
+      state.personnelArticulation[idx][key] = val;
+      renderRameLivePreview();
+      saveDraftToStorage();
+    }
+
+    function movePersonnel(idx, delta) {
+      moveArrayItem(state.personnelArticulation, idx, delta);
+      renderArticulationTable();
+      renderRameLivePreview();
       saveDraftToStorage();
     }
 
     function addArticulationRow() {
-      state.articulation.push({ cell: "CELLULE", type: "INTER", trigs: "", func: "", equip: "", vl: "VL1" });
+      const defaultVL = state.vehicles[0] ? state.vehicles[0].indicatif : "VL 1";
+      state.personnelArticulation.push({ trig: "TRI", cell: "INTER / ASSAUT", type: "INTER", func: "", equip: "", vl: defaultVL, driver: false });
       renderArticulationTable();
+      renderRameLivePreview();
       saveDraftToStorage();
     }
 
-    function removeArtRow(idx) {
-      state.articulation.splice(idx, 1);
+    function removePersonnelRow(idx) {
+      state.personnelArticulation.splice(idx, 1);
       renderArticulationTable();
-      syncVLFromArticulation();
+      renderRameLivePreview();
       saveDraftToStorage();
+    }
+
+    function getGroupedCells() {
+      const groups = [];
+      const map = new Map();
+      state.personnelArticulation.forEach(p => {
+        const cellName = (p.cell || 'SANS CELLULE').trim();
+        if (!map.has(cellName)) {
+          const obj = { cell: cellName, members: [] };
+          map.set(cellName, obj);
+          groups.push(obj);
+        }
+        map.get(cellName).members.push(p);
+      });
+      return groups;
+    }
+
+    function getRameByVehicle() {
+      return state.vehicles.map(v => {
+        const members = state.personnelArticulation.filter(p => (p.vl || '').trim() === (v.indicatif || '').trim());
+        return {
+          indicatif: v.indicatif,
+          modele: v.modele,
+          members
+        };
+      });
+    }
+
+    function renderRameLivePreview() {
+      const container = document.getElementById('rame-live-preview');
+      if (!container) return;
+      const rame = getRameByVehicle();
+      container.innerHTML = rame.map(item => `
+        <div class="bg-slate-900 border border-slate-700 rounded-lg p-3 space-y-2">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+            <span class="text-xs font-extrabold text-amber-300 uppercase">${escapeHtml(item.indicatif || 'VL')}</span>
+            <span class="text-[11px] font-semibold text-slate-400">${escapeHtml(item.modele || '-')}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${item.members.length
+              ? item.members.map(m => `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold text-white ${m.type === 'INTER' ? 'bg-blue-700' : m.type === 'EFFRAC' ? 'bg-gray-600' : m.type === 'AO' ? 'bg-emerald-700' : 'bg-amber-700'}">
+                  ${escapeHtml(m.trig || 'TRI')}${m.driver ? ' <span class="text-amber-200 font-black">(COND)</span>' : ''}
+                </span>
+              `).join('')
+              : '<span class="text-xs text-slate-500 italic">Aucun personnel</span>'
+            }
+          </div>
+        </div>
+      `).join('');
     }
 
     function getFormattedRadioString() {
@@ -1273,51 +1585,30 @@
       if (el) el.textContent = getFormattedRadioString();
     }
 
-    function syncVLFromArticulation() {
-      const vls = { VL1: [], VL2: [], VL3: [] };
-      state.articulation.forEach(r => {
-        const list = r.trigs.split(/[\s,;]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
-        if (vls[r.vl]) vls[r.vl].push(...list);
-      });
-      state.vl1Text = vls.VL1.join(' ');
-      state.vl2Text = vls.VL2.join(' ');
-      state.vl3Text = vls.VL3.join(' ');
-      const i1 = document.getElementById('vl1-input');
-      const i2 = document.getElementById('vl2-input');
-      const i3 = document.getElementById('vl3-input');
-      if (i1) i1.value = state.vl1Text;
-      if (i2) i2.value = state.vl2Text;
-      if (i3) i3.value = state.vl3Text;
-      saveDraftToStorage();
-    }
-
     function getTrigramType(tri) {
-      const clean = tri.toUpperCase();
-      for (const r of state.articulation) {
-        const list = r.trigs.split(/[\s,;]+/).map(s => s.trim().toUpperCase());
-        if (list.includes(clean)) return r.type;
-      }
-      return 'INTER';
+      const clean = (tri || '').toUpperCase();
+      const found = state.personnelArticulation.find(p => (p.trig || '').toUpperCase() === clean);
+      return found ? found.type : 'INTER';
     }
 
     function getTrigramsByRole(role) {
       const list = [];
-      state.articulation.forEach(r => {
-        const cellUpper = (r.cell || '').toUpperCase();
-        const funcUpper = (r.func || '').toUpperCase();
+      state.personnelArticulation.forEach(p => {
+        const cellUpper = (p.cell || '').toUpperCase();
+        const funcUpper = (p.func || '').toUpperCase();
         let match = false;
-        if (role === 'AO') match = r.type === 'AO';
-        else if (role === 'EFFRAC') match = r.type === 'EFFRAC';
-        else if (role === 'ASSAUT') match = r.type === 'INTER' || cellUpper.includes('ASSAUT') || funcUpper.includes('ASSAUT');
-        if (match) {
-          list.push(...r.trigs.split(/[\s,;]+/).map(s => s.trim().toUpperCase()).filter(Boolean));
+        if (role === 'AO') match = p.type === 'AO' || cellUpper.includes('AO');
+        else if (role === 'EFFRAC') match = p.type === 'EFFRAC' || cellUpper.includes('EFFRAC');
+        else if (role === 'ASSAUT') match = p.type === 'INTER' || cellUpper.includes('ASSAUT') || funcUpper.includes('ASSAUT');
+        if (match && (p.trig || '').trim()) {
+          list.push(p.trig.trim().toUpperCase());
         }
       });
       return [...new Set(list)];
     }
 
     // =========================================================================
-    // 5. LISTES DYNAMIQUES CAT & CNC
+    // 6. LISTES DYNAMIQUES CAT & CNC (AVEC FLÈCHES D'ORDRE)
     // =========================================================================
     function renderListsEditor() {
       ['catList', 'cncList'].forEach(listKey => {
@@ -1325,14 +1616,22 @@
         container.innerHTML = '';
         state[listKey].forEach((item, i) => {
           const div = document.createElement('div');
-          div.className = 'flex items-center gap-2';
+          div.className = 'flex items-center gap-1.5';
           div.innerHTML = `
+            <button onclick="moveListItem('${listKey}', ${i}, -1)" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-xs font-bold text-slate-200" title="Monter">▲</button>
+            <button onclick="moveListItem('${listKey}', ${i}, 1)" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-xs font-bold text-slate-200" title="Descendre">▼</button>
             <input type="text" value="${escapeAttr(item)}" oninput="state['${listKey}'][${i}] = this.value; saveDraftToStorage();" class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-sm text-white"/>
             <button onclick="removeListItem('${listKey}', ${i})" class="px-2.5 py-1.5 bg-red-900/50 hover:bg-red-800 text-red-200 rounded-lg text-xs font-bold">✕</button>
           `;
           container.appendChild(div);
         });
       });
+    }
+
+    function moveListItem(listKey, idx, delta) {
+      moveArrayItem(state[listKey], idx, delta);
+      renderListsEditor();
+      saveDraftToStorage();
     }
 
     function addListItem(listKey) {
@@ -1348,7 +1647,7 @@
     }
 
     // =========================================================================
-    // 6. MODULE DE RECADRAGE D'IMAGE (CROP MODAL)
+    // 7. MODULE DE RECADRAGE D'IMAGE (CROP MODAL)
     // =========================================================================
     const cropState = {
       group: null,
@@ -1556,7 +1855,7 @@
     }
 
     // =========================================================================
-    // 7. ATELIER GRAPHIQUE (ANNOTATIONS, PIONS EFFRAC/ASSAUT/AO & LEVÉE)
+    // 8. ATELIER GRAPHIQUE (ANNOTATIONS, PIONS EFFRAC/ASSAUT/AO & LEVÉE)
     // =========================================================================
     const editors = {
       terrain: { currentKey: 's14_plan', tool: 'arrow', color: '#ef4444', lineWidth: 4, fontSize: 18, drawing: false, movingPinIdx: -1, startX: 0, startY: 0, tempShape: null },
@@ -1928,7 +2227,7 @@
     }
 
     // =========================================================================
-    // 8. VISUALISATION RESPONSIVE 16:9 & GÉNÉRATION DES DIAPOSITIVES
+    // 9. VISUALISATION RESPONSIVE 16:9 & GÉNÉRATION DES DIAPOSITIVES
     // =========================================================================
     const BASE_SLIDE_W = 1120;
     const BASE_SLIDE_H = 630;
@@ -1951,10 +2250,11 @@
       }
     });
 
-    function renderTriBadgeHTML(tri) {
-      const t = getTrigramType(tri);
+    function renderTriBadgeHTML(p) {
+      const t = p.type || 'INTER';
       const cls = t === 'INTER' ? 'tri-inter' : t === 'EFFRAC' ? 'tri-effrac' : t === 'AO' ? 'tri-ao' : 'tri-autre';
-      return `<span class="tri-badge ${cls}">${escapeHtml(tri)}</span>`;
+      const condSuffix = p.driver ? ' <span class="ml-1 text-amber-200 font-black">[COND]</span>' : '';
+      return `<span class="tri-badge ${cls}">${escapeHtml((p.trig || 'TRI').toUpperCase())}${condSuffix}</span>`;
     }
 
     function renderGraphicSlideBody(key, subtitle = "") {
@@ -2009,11 +2309,9 @@
       const soutienFinal = state.soutienAmis.trim() || "Néant";
       const radioLine = getFormattedRadioString();
 
-      const vl1Badges = state.vl1Text.split(/\s+/).filter(Boolean).map(renderTriBadgeHTML).join(' ');
-      const vl2Badges = state.vl2Text.split(/\s+/).filter(Boolean).map(renderTriBadgeHTML).join(' ');
-      const vl3Badges = state.vl3Text.split(/\s+/).filter(Boolean).map(renderTriBadgeHTML).join(' ');
-      const allDebarqueBadges = [vl1Badges, vl2Badges, vl3Badges].filter(Boolean).join(' &nbsp;|&nbsp; ');
-      const aoBadges = getTrigramsByRole('AO').map(renderTriBadgeHTML).join(' ');
+      const groupedCells = getGroupedCells();
+      const rameByVehicle = getRameByVehicle();
+      const aoBadges = getTrigramsByRole('AO').map(tri => `<span class="tri-badge tri-ao">${escapeHtml(tri)}</span>`).join(' ');
 
       const rawSlides = [
         // GARDE
@@ -2130,27 +2428,27 @@
           <div class="pt-3 font-extrabold text-blue-900 editable-field" contenteditable="true">EMD de ré-articuler le dispositif.</div>
         </div>
         `,
-        // III.B ARTICULATION + ORGANISATION VL / COLONNE
+        // III.B ARTICULATION (REGROUPÉE PAR CELLULE) + RAME VÉHICULE (AVEC CONDUCTEUR)
         `
-        <div class="slide-header"><span>III. EXÉCUTION</span><span class="slide-sub">B — ARTICULATION & ORGANISATION VL / COLONNE</span></div>
+        <div class="slide-header"><span>III. EXÉCUTION</span><span class="slide-sub">B — ARTICULATION & RAME VÉHICULE</span></div>
         <div class="slide-body justify-between gap-2">
           <div class="space-y-1.5">
-            <table class="w-full border-collapse border border-slate-500 text-xs">
+            <table class="w-full border-collapse border border-slate-500 text-[11px]">
               <thead>
                 <tr class="bg-slate-900 text-white uppercase">
                   <th class="p-1.5 border border-slate-500">Cellule</th>
-                  <th class="p-1.5 border border-slate-500">Éléments</th>
-                  <th class="p-1.5 border border-slate-500">Fonction</th>
-                  <th class="p-1.5 border border-slate-500">Équipement</th>
+                  <th class="p-1.5 border border-slate-500">Personnel (Trigrammes)</th>
+                  <th class="p-1.5 border border-slate-500">Fonctions</th>
+                  <th class="p-1.5 border border-slate-500">Équipements</th>
                 </tr>
               </thead>
               <tbody>
-                ${state.articulation.map(r => `
+                ${groupedCells.map(g => `
                   <tr>
-                    <td class="p-1.5 border border-slate-500 font-bold editable-field" contenteditable="true">${escapeHtml(r.cell)}</td>
-                    <td class="p-1.5 border border-slate-500">${r.trigs.split(/[\s,;]+/).filter(Boolean).map(renderTriBadgeHTML).join(' ')}</td>
-                    <td class="p-1.5 border border-slate-500 editable-field" contenteditable="true">${escapeHtml(r.func)}</td>
-                    <td class="p-1.5 border border-slate-500 editable-field" contenteditable="true">${escapeHtml(r.equip)}</td>
+                    <td class="p-1.5 border border-slate-500 font-bold editable-field" contenteditable="true">${escapeHtml(g.cell)}</td>
+                    <td class="p-1.5 border border-slate-500">${g.members.map(renderTriBadgeHTML).join(' ')}</td>
+                    <td class="p-1.5 border border-slate-500 editable-field" contenteditable="true">${escapeHtml(g.members.map(m => `${m.trig}: ${m.func || '-'}`).join(' • '))}</td>
+                    <td class="p-1.5 border border-slate-500 editable-field" contenteditable="true">${escapeHtml(g.members.map(m => m.equip).filter(Boolean).join(' / ') || '-')}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -2162,118 +2460,130 @@
           </div>
 
           <div class="border border-slate-800 rounded-lg p-2 bg-slate-50">
-            <div class="text-xs font-black uppercase tracking-wider text-center mb-1.5 text-slate-900">
-              ⬆ COLONNE DÉBARQUÉE : ${allDebarqueBadges || '-'} ⬆
+            <div class="text-[11px] font-black uppercase tracking-wider text-center mb-1.5 text-slate-900">
+              ⬆ RAME VÉHICULE ([COND] = Conducteur) ⬆
             </div>
             <div class="grid grid-cols-3 gap-2 text-xs">
-              <div class="border border-black rounded p-1.5 bg-slate-100 text-center">
-                <div class="bg-black text-white font-bold py-0.5 rounded mb-1 text-[11px]">VL 1</div>
-                <div class="flex flex-wrap justify-center gap-1 editable-field" contenteditable="true">${vl1Badges || '-'}</div>
-              </div>
-              <div class="border border-black rounded p-1.5 bg-slate-100 text-center">
-                <div class="bg-black text-white font-bold py-0.5 rounded mb-1 text-[11px]">VL 2</div>
-                <div class="flex flex-wrap justify-center gap-1 editable-field" contenteditable="true">${vl2Badges || '-'}</div>
-              </div>
-              <div class="border border-black rounded p-1.5 bg-slate-100 text-center">
-                <div class="bg-black text-white font-bold py-0.5 rounded mb-1 text-[11px]">VL 3</div>
-                <div class="flex flex-wrap justify-center gap-1 editable-field" contenteditable="true">${vl3Badges || '-'}</div>
-              </div>
+              ${rameByVehicle.map(item => `
+                <div class="border border-black rounded p-1.5 bg-slate-100 text-center">
+                  <div class="bg-black text-white font-bold py-0.5 rounded mb-1 text-[11px]">${escapeHtml(item.indicatif)} ${item.modele ? `(${escapeHtml(item.modele)})` : ''}</div>
+                  <div class="flex flex-wrap justify-center gap-1 editable-field" contenteditable="true">
+                    ${item.members.length ? item.members.map(renderTriBadgeHTML).join(' ') : '-'}
+                  </div>
+                </div>
+              `).join('')}
             </div>
           </div>
         </div>
         `,
         // SLIDES GRAPHIQUES CONDITIONNELLES
-        isGraphicSlideFilled('s14_plan') ? `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">PLAN GÉNÉRAL / CADASTRE</span></div><div class="slide-body">${renderGraphicSlideBody('s14_plan')}</div>` : '',
-        isGraphicSlideFilled('s15_aerien') ? `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">VUE AÉRIENNE — BAPTÊME TERRAIN</span></div><div class="slide-body">${renderGraphicSlideBody('s15_aerien')}</div>` : '',
-        isGraphicSlideFilled('s16_alpha') ? `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE ALPHA</span></div><div class="slide-body">${renderGraphicSlideBody('s16_alpha')}</div>` : '',
-        isGraphicSlideFilled('s17_bravo') ? `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE BRAVO</span></div><div class="slide-body">${renderGraphicSlideBody('s17_bravo')}</div>` : '',
-        isGraphicSlideFilled('s18_charlie') ? `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE CHARLIE</span></div><div class="slide-body">${renderGraphicSlideBody('s18_charlie')}</div>` : '',
-        isGraphicSlideFilled('s19_delta') ? `<div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE DELTA</span></div><div class="slide-body">${renderGraphicSlideBody('s19_delta')}</div>` : '',
+        isGraphicSlideFilled('s14_plan') ? `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">PLAN GÉNÉRAL / CADASTRE</span></div><div class="slide-body">${renderGraphicSlideBody('s14_plan')}</div></div>` : '',
+        isGraphicSlideFilled('s15_aerien') ? `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">VUE AÉRIENNE — BAPTÊME TERRAIN</span></div><div class="slide-body">${renderGraphicSlideBody('s15_aerien')}</div></div>` : '',
+        isGraphicSlideFilled('s16_alpha') ? `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE ALPHA</span></div><div class="slide-body">${renderGraphicSlideBody('s16_alpha')}</div></div>` : '',
+        isGraphicSlideFilled('s17_bravo') ? `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE BRAVO</span></div><div class="slide-body">${renderGraphicSlideBody('s17_bravo')}</div></div>` : '',
+        isGraphicSlideFilled('s18_charlie') ? `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE CHARLIE</span></div><div class="slide-body">${renderGraphicSlideBody('s18_charlie')}</div></div>` : '',
+        isGraphicSlideFilled('s19_delta') ? `<div class="slide-wrapper"><div class="slide-header"><span>TERRAIN</span><span class="slide-sub">FAÇADE DELTA</span></div><div class="slide-body">${renderGraphicSlideBody('s19_delta')}</div></div>` : '',
         isGraphicSlideFilled('s20_transport') ? `
-        <div class="slide-header">
-          <span>TRANSPORT = ${escapeHtml(state.transportDist || 'X km')} (${escapeHtml(state.transportTime || "X'")})</span>
-          <span class="slide-sub">DEMOT : ${escapeHtml(state.demotAddr || 'À préciser')}</span>
+        <div class="slide-wrapper">
+          <div class="slide-header">
+            <span>TRANSPORT = ${escapeHtml(state.transportDist || 'X km')} (${escapeHtml(state.transportTime || "X'")})</span>
+            <span class="slide-sub">DEMOT : ${escapeHtml(state.demotAddr || 'À préciser')}</span>
+          </div>
+          <div class="slide-body">${renderGraphicSlideBody('s20_transport')}</div>
         </div>
-        <div class="slide-body">${renderGraphicSlideBody('s20_transport')}</div>
         ` : '',
         isGraphicSlideFilled('s21_demot') ? `
-        <div class="slide-header"><span>DEMOT</span><span class="slide-sub">ITINÉRAIRE D'APPROCHE</span></div>
-        <div class="slide-body">${renderGraphicSlideBody('s21_demot', state.demotAddr)}</div>
+        <div class="slide-wrapper">
+          <div class="slide-header"><span>DEMOT</span><span class="slide-sub">ITINÉRAIRE D'APPROCHE</span></div>
+          <div class="slide-body">${renderGraphicSlideBody('s21_demot', state.demotAddr)}</div>
+        </div>
         ` : '',
         isGraphicSlideFilled('s23_ao') ? `
-        <div class="slide-header">
-          <span>APPUI / OBSERVATION (AO)</span>
-          <span class="slide-sub flex items-center gap-1">Éléments AO : ${aoBadges || 'Néant'}</span>
+        <div class="slide-wrapper">
+          <div class="slide-header">
+            <span>APPUI / OBSERVATION (AO)</span>
+            <span class="slide-sub flex items-center gap-1">Éléments AO : ${aoBadges || 'Néant'}</span>
+          </div>
+          <div class="slide-body">${renderGraphicSlideBody('s23_ao')}</div>
         </div>
-        <div class="slide-body">${renderGraphicSlideBody('s23_ao')}</div>
         ` : '',
         // EFFRACTION H1 / H2
         `
-        <div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">HYPOTHÈSES D'OUVERTURE</span></div>
-        <div class="slide-body justify-center space-y-6 text-xl">
-          <div class="p-4 bg-slate-100 border-l-4 border-slate-800 editable-field" contenteditable="true"><strong>H1 :</strong> ${escapeHtml(state.effracH1 || 'Ouverture à préciser — Moyen utilisé')}</div>
-          <div class="p-4 bg-slate-100 border-l-4 border-slate-600 editable-field" contenteditable="true"><strong>H2 :</strong> ${escapeHtml(state.effracH2 || 'Ouverture à préciser — Moyen utilisé')}</div>
+        <div class="slide-wrapper">
+          <div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">HYPOTHÈSES D'OUVERTURE</span></div>
+          <div class="slide-body justify-center space-y-6 text-xl">
+            <div class="p-4 bg-slate-100 border-l-4 border-slate-800 editable-field" contenteditable="true"><strong>H1 :</strong> ${escapeHtml(state.effracH1 || 'Ouverture à préciser — Moyen utilisé')}</div>
+            <div class="p-4 bg-slate-100 border-l-4 border-slate-600 editable-field" contenteditable="true"><strong>H2 :</strong> ${escapeHtml(state.effracH2 || 'Ouverture à préciser — Moyen utilisé')}</div>
+          </div>
         </div>
         `,
         // EFFRACTION ORGANISATION
         `
-        <div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">ORGANISATION & ANNONCE</span></div>
-        <div class="slide-body justify-center space-y-5 text-lg">
-          <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Organisation :</strong><br/>${escapeHtml(state.effracOrga || 'Préciser la manière d’opérer...')}</div>
-          <div class="p-4 bg-amber-100 border-2 border-amber-500 rounded-lg font-black text-center text-xl text-black editable-field" contenteditable="true">
-            Dès ouverture, annoncer « OUVERT / LIBRE » puis « GENDARMERIE »
+        <div class="slide-wrapper">
+          <div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">ORGANISATION & ANNONCE</span></div>
+          <div class="slide-body justify-center space-y-5 text-lg">
+            <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Organisation :</strong><br/>${escapeHtml(state.effracOrga || 'Préciser la manière d’opérer...')}</div>
+            <div class="p-4 bg-amber-100 border-2 border-amber-500 rounded-lg font-black text-center text-xl text-black editable-field" contenteditable="true">
+              Dès ouverture, annoncer « OUVERT / LIBRE » puis « GENDARMERIE »
+            </div>
+            <div class="editable-field" contenteditable="true"><strong>Sortie Effrac :</strong> ${escapeHtml(state.effracSortie || 'À préciser')}</div>
           </div>
-          <div class="editable-field" contenteditable="true"><strong>Sortie Effrac :</strong> ${escapeHtml(state.effracSortie || 'À préciser')}</div>
         </div>
         `,
         // PORTES EFFRACTION (CONDITIONNEL)
-        isGraphicSlideFilled('s26_portes') ? `<div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">RECONNAISSANCE PORTES & OUVRANTS</span></div><div class="slide-body">${renderGraphicSlideBody('s26_portes')}</div>` : '',
+        isGraphicSlideFilled('s26_portes') ? `<div class="slide-wrapper"><div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">RECONNAISSANCE PORTES & OUVRANTS</span></div><div class="slide-body">${renderGraphicSlideBody('s26_portes')}</div></div>` : '',
         // ASSAUT CONSIGNES
         `
-        <div class="slide-header"><span>ASSAUT</span><span class="slide-sub">EXÉCUTION & PLACE DES CADRES</span></div>
-        <div class="slide-body justify-center space-y-3 text-base">
-          <div class="editable-field" contenteditable="true"><strong>Mission / Objectif :</strong> ${escapeHtml(state.assautMission || '...')}</div>
-          <div class="editable-field" contenteditable="true"><strong>Itinéraire :</strong> ${escapeHtml(state.assautItineraire || '...')}</div>
-          <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>CAT :</strong> ${escapeHtml(state.assautCAT || '...')}</div>
-          <div class="grid grid-cols-2 gap-4 pt-2">
-            <div class="p-2.5 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDG :</strong> ${escapeHtml(state.placeCDG || '...')}</div>
-            <div class="p-2.5 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDM :</strong> ${escapeHtml(state.placeCDM || '...')}</div>
+        <div class="slide-wrapper">
+          <div class="slide-header"><span>ASSAUT</span><span class="slide-sub">EXÉCUTION & PLACE DES CADRES</span></div>
+          <div class="slide-body justify-center space-y-3 text-base">
+            <div class="editable-field" contenteditable="true"><strong>Mission / Objectif :</strong> ${escapeHtml(state.assautMission || '...')}</div>
+            <div class="editable-field" contenteditable="true"><strong>Itinéraire :</strong> ${escapeHtml(state.assautItineraire || '...')}</div>
+            <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>CAT :</strong> ${escapeHtml(state.assautCAT || '...')}</div>
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div class="p-2.5 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDG :</strong> ${escapeHtml(state.placeCDG || '...')}</div>
+              <div class="p-2.5 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDM :</strong> ${escapeHtml(state.placeCDM || '...')}</div>
+            </div>
           </div>
         </div>
         `,
         // SCHÉMA ASSAUT (CONDITIONNEL)
-        isGraphicSlideFilled('s28_assaut') ? `<div class="slide-header"><span>ASSAUT</span><span class="slide-sub">SCHÉMA DE PROGRESSION / VUE AÉRIENNE</span></div><div class="slide-body">${renderGraphicSlideBody('s28_assaut')}</div>` : '',
+        isGraphicSlideFilled('s28_assaut') ? `<div class="slide-wrapper"><div class="slide-header"><span>ASSAUT</span><span class="slide-sub">SCHÉMA DE PROGRESSION / VUE AÉRIENNE</span></div><div class="slide-body">${renderGraphicSlideBody('s28_assaut')}</div></div>` : '',
         // CONDUITES À TENIR (CAT GÉNÉRALES & CNC)
         `
-        <div class="slide-header"><span>CONDUITES À TENIR</span><span class="slide-sub">CAT GÉNÉRALES & CNC</span></div>
-        <div class="slide-body justify-between gap-3">
-          <div class="flex-1 p-3 bg-slate-50 border-l-4 border-blue-900 rounded overflow-hidden">
-            <div class="text-xs font-black uppercase tracking-wider text-blue-950 mb-1.5">CAT Générales</div>
-            <ul class="list-disc pl-5 space-y-1 text-sm font-medium">
-              ${state.catList.map(item => `<li class="editable-field" contenteditable="true">${escapeHtml(item)}</li>`).join('')}
-            </ul>
-          </div>
+        <div class="slide-wrapper">
+          <div class="slide-header"><span>CONDUITES À TENIR</span><span class="slide-sub">CAT GÉNÉRALES & CNC</span></div>
+          <div class="slide-body justify-between gap-3">
+            <div class="flex-1 p-3 bg-slate-50 border-l-4 border-blue-900 rounded overflow-hidden">
+              <div class="text-xs font-black uppercase tracking-wider text-blue-950 mb-1.5">CAT Générales</div>
+              <ul class="list-disc pl-5 space-y-1 text-sm font-medium">
+                ${state.catList.map(item => `<li class="editable-field" contenteditable="true">${escapeHtml(item)}</li>`).join('')}
+              </ul>
+            </div>
 
-          <div class="flex-1 p-3 bg-amber-50/70 border-l-4 border-amber-600 rounded overflow-hidden">
-            <div class="text-xs font-black uppercase tracking-wider text-amber-900 mb-1.5">Conduite à Tenir en Cas de (CNC)</div>
-            <ul class="list-disc pl-5 space-y-1.5 text-sm font-medium">
-              ${state.cncList.map(item => `<li class="editable-field" contenteditable="true">${escapeHtml(item)}</li>`).join('')}
-            </ul>
+            <div class="flex-1 p-3 bg-amber-50/70 border-l-4 border-amber-600 rounded overflow-hidden">
+              <div class="text-xs font-black uppercase tracking-wider text-amber-900 mb-1.5">Conduite à Tenir en Cas de (CNC)</div>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm font-medium">
+                ${state.cncList.map(item => `<li class="editable-field" contenteditable="true">${escapeHtml(item)}</li>`).join('')}
+              </ul>
+            </div>
           </div>
         </div>
         `,
         // LOGISTIQUE
         `
-        <div class="slide-header"><span>LOGISTIQUE</span><span class="slide-sub">SOUTIEN SANITAIRE & MATÉRIEL</span></div>
-        <div class="slide-body justify-center space-y-5 text-lg">
-          <div>
-            <div class="font-extrabold text-red-700 uppercase mb-2">Sanitaire :</div>
-            <ul class="list-disc pl-6 space-y-2">
-              <li class="editable-field font-semibold" contenteditable="true">SAN Individuel (trousse IFAK / garrot tourniquet sur chaque personnel)</li>
-              <li class="editable-field" contenteditable="true">${escapeHtml(state.logistiqueSan)}</li>
-            </ul>
+        <div class="slide-wrapper">
+          <div class="slide-header"><span>LOGISTIQUE</span><span class="slide-sub">SOUTIEN SANITAIRE & MATÉRIEL</span></div>
+          <div class="slide-body justify-center space-y-5 text-lg">
+            <div>
+              <div class="font-extrabold text-red-700 uppercase mb-2">Sanitaire :</div>
+              <ul class="list-disc pl-6 space-y-2">
+                <li class="editable-field font-semibold" contenteditable="true">SAN Individuel (trousse IFAK / garrot tourniquet sur chaque personnel)</li>
+                <li class="editable-field" contenteditable="true">${escapeHtml(state.logistiqueSan)}</li>
+              </ul>
+            </div>
+            ${state.logistiqueComp ? `<div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Matériel & Dotation :</strong><br/>${escapeHtml(state.logistiqueComp)}</div>` : ''}
           </div>
-          ${state.logistiqueComp ? `<div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Matériel & Dotation :</strong><br/>${escapeHtml(state.logistiqueComp)}</div>` : ''}
         </div>
         `
       ].filter(Boolean);
@@ -2301,9 +2611,10 @@
     }
 
     // =========================================================================
-    // 9. NAVIGATION ONGLETS, MODES & EXPORT PDF
+    // 10. NAVIGATION ONGLETS, MODES & EXPORT PDF
     // =========================================================================
     function showTab(index) {
+      stopDictation();
       document.querySelectorAll('.tab-panel').forEach((panel, i) => {
         panel.classList.toggle('hidden', i !== index);
       });
@@ -2317,11 +2628,15 @@
         }
       });
       if (index === 2) redrawCanvas('terrain');
-      if (index === 3) redrawCanvas('tactique');
+      if (index === 3) {
+        renderRameLivePreview();
+        redrawCanvas('tactique');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function switchMode(mode) {
+      stopDictation();
       const editor = document.getElementById('editor-section');
       const preview = document.getElementById('preview-section');
       const nav = document.getElementById('sticky-nav');
@@ -2359,6 +2674,7 @@
       bindInputs();
       renderVehiclesTable();
       renderArticulationTable();
+      renderRameLivePreview();
       bindRadioControls();
       renderListsEditor();
       updateTerrainExtraFields();
