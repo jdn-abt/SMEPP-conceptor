@@ -794,7 +794,7 @@
 
         <div class="bg-slate-900/75 border border-slate-700 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div id="prev-aop1" class="w-24 h-16 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500 border border-slate-800 shrink-0">Aucune photo</div>
+            <div id="prev-aop1" class="w-24 h-16 bg-white rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500 border border-slate-800 shrink-0">Aucune photo</div>
             <div>
               <div class="text-xs font-bold text-amber-400 uppercase">Photo Slide AO (1 photo annotable)</div>
               <p class="text-[11px] text-slate-400">Ajoutez du texte, des formes et les positions des personnels sur la photo dans l'atelier ci-dessous.</p>
@@ -841,7 +841,7 @@
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="text-[11px] font-bold text-blue-300 uppercase">Photo H1 (1 photo)</div>
               <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700 flex items-center justify-between gap-3">
-                <div id="prev-h1p1" class="w-24 h-16 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500 shrink-0">Photo H1</div>
+                <div id="prev-h1p1" class="w-24 h-16 bg-white rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500 shrink-0">Photo H1</div>
                 <div class="flex flex-wrap items-center gap-1.5">
                   <label class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[11px] font-bold text-white cursor-pointer">
                     📷 Choisir
@@ -877,7 +877,7 @@
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="text-[11px] font-bold text-blue-300 uppercase">Photo H2 (1 photo)</div>
               <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700 flex items-center justify-between gap-3">
-                <div id="prev-h2p1" class="w-24 h-16 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500 shrink-0">Photo H2</div>
+                <div id="prev-h2p1" class="w-24 h-16 bg-white rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500 shrink-0">Photo H2</div>
                 <div class="flex flex-wrap items-center gap-1.5">
                   <label class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[11px] font-bold text-white cursor-pointer">
                     📷 Choisir
@@ -913,7 +913,7 @@
 
           <div class="bg-slate-900/75 border border-slate-700 rounded-xl p-3 space-y-2 flex flex-col justify-between">
             <div class="text-xs font-bold text-amber-400 uppercase">Photo Slide ASSAUT (1 photo annotable)</div>
-            <div id="prev-assautp1" class="h-32 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-xs text-slate-500 border border-slate-800">Aucune photo</div>
+            <div id="prev-assautp1" class="h-32 bg-white rounded flex items-center justify-center overflow-hidden text-xs text-slate-500 border border-slate-800">Aucune photo</div>
             <div class="flex items-center gap-2">
               <label class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white cursor-pointer">
                 📷 Choisir / Recadrer
@@ -938,7 +938,7 @@
 
             <div class="bg-slate-900/75 border border-slate-700 rounded-xl p-3 space-y-2 flex flex-col justify-between">
               <div class="text-xs font-bold text-amber-400 uppercase">Photo Slide ASSAUT BIS</div>
-              <div id="prev-assautbisp1" class="h-32 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-xs text-slate-500 border border-slate-800">Aucune photo</div>
+              <div id="prev-assautbisp1" class="h-32 bg-white rounded flex items-center justify-center overflow-hidden text-xs text-slate-500 border border-slate-800">Aucune photo</div>
               <div class="flex items-center gap-2">
                 <label class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white cursor-pointer">
                   📷 Choisir / Recadrer
@@ -951,7 +951,7 @@
         </div>
       </div>
 
-      <!-- ATELIER GRAPHIQUE TACTIQUE (SANS ENCART GALERIE PAR CATÉGORIE) -->
+      <!-- ATELIER GRAPHIQUE TACTIQUE -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 sm:p-5 space-y-4">
         <div class="flex flex-col gap-3 border-b border-slate-700 pb-3">
           <div>
@@ -1142,7 +1142,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v23';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v24';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
@@ -1341,23 +1341,29 @@
       return null;
     }
 
-    function drawImageWithoutBlackBars(ctx, img, w, h) {
+    // Affiche l'image en entier sans rognage ni bandes noires sur fond blanc #FFFFFF
+    function drawFullImageOnWhite(ctx, img, w, h) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
       const natW = img.naturalWidth || img.width || w;
       const natH = img.naturalHeight || img.height || h;
       const imgRatio = natW / natH;
       const canvasRatio = w / h;
+
       let drawW = w;
       let drawH = h;
       let offsetX = 0;
       let offsetY = 0;
 
       if (imgRatio > canvasRatio) {
-        drawW = h * imgRatio;
-        offsetX = (w - drawW) / 2;
-      } else {
         drawH = w / imgRatio;
         offsetY = (h - drawH) / 2;
+      } else {
+        drawW = h * imgRatio;
+        offsetX = (w - drawW) / 2;
       }
+
       ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
     }
 
@@ -1871,7 +1877,7 @@
         const el = document.getElementById(item.id);
         if (!el) return;
         if (item.src) {
-          el.innerHTML = `<img src="${item.src}" class="w-full h-full object-cover"/>`;
+          el.innerHTML = `<img src="${item.src}" class="w-full h-full object-contain bg-white"/>`;
         } else {
           el.innerHTML = `<span>${item.label}</span>`;
         }
@@ -2255,7 +2261,7 @@
     }
 
     // =========================================================================
-    // 7. MODULE DE RECADRAGE D'IMAGE (CROP MODAL)
+    // 7. MODULE DE RECADRAGE D'IMAGE (CROP MODAL SANS BANDES NOIRES)
     // =========================================================================
     const cropState = {
       target: null,
@@ -2276,18 +2282,12 @@
         canvas.width = img.width;
         canvas.height = img.height;
 
-        const targetRatio = 16 / 9;
-        let cw = img.width * 0.85;
-        let ch = cw / targetRatio;
-        if (ch > img.height * 0.85) {
-          ch = img.height * 0.85;
-          cw = ch * targetRatio;
-        }
+        // Cadre initial couvrant 100 % de l'image sans rognage automatique
         cropState.box = {
-          x: (img.width - cw) / 2,
-          y: (img.height - ch) / 2,
-          w: cw,
-          h: ch
+          x: 0,
+          y: 0,
+          w: img.width,
+          h: img.height
         };
 
         document.getElementById('crop-modal').classList.remove('hidden');
@@ -2307,10 +2307,11 @@
       const ctx = canvas.getContext('2d');
       const { img, box } = cropState;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
       ctx.fillRect(0, 0, canvas.width, box.y);
       ctx.fillRect(0, box.y + box.h, canvas.width, canvas.height - (box.y + box.h));
       ctx.fillRect(0, box.y, box.x, box.h);
@@ -2457,6 +2458,8 @@
       out.width = Math.round(box.w);
       out.height = Math.round(box.h);
       const ctx = out.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, out.width, out.height);
       ctx.drawImage(img, box.x, box.y, box.w, box.h, 0, 0, out.width, out.height);
       applyCroppedDataUrl(out.toDataURL('image/jpeg', 0.92));
     }
@@ -2981,7 +2984,8 @@
 
     function renderShapesToCtx(ctx, w, h, cData, extraShape = null, selectedIdx = -1, applyTransform = true) {
       ctx.save();
-      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
 
       if (applyTransform) {
         const z = cData.viewZoom || 1;
@@ -3001,7 +3005,7 @@
           });
         });
         if (cachedImg) {
-          drawImageWithoutBlackBars(ctx, cachedImg, w, h);
+          drawFullImageOnWhite(ctx, cachedImg, w, h);
         }
       }
 
@@ -3389,8 +3393,8 @@
         `;
       }
       return `
-        <div class="flex-1 flex flex-col items-center justify-center overflow-hidden">
-          <canvas data-slide-canvas="${key}" width="960" height="540" class="preview-media-item w-full h-full object-cover rounded bg-white"></canvas>
+        <div class="flex-1 flex flex-col items-center justify-center overflow-hidden bg-white">
+          <canvas data-slide-canvas="${key}" width="960" height="540" class="preview-media-item w-full h-full object-contain bg-white rounded"></canvas>
           ${subtitle ? `<p class="text-xs font-bold text-slate-700 mt-1 editable-field" contenteditable="true">${escapeHtml(subtitle)}</p>` : ''}
         </div>
       `;
@@ -3399,7 +3403,7 @@
     function renderHypothesisSlide(label, hypText, orgaText, annonceText, sortieText, photos) {
       const singlePhoto = (photos && photos[0]) ? photos[0] : null;
       const photoHTML = singlePhoto
-        ? `<img src="${singlePhoto}" class="preview-media-item w-full h-full object-cover rounded bg-white"/>`
+        ? `<img src="${singlePhoto}" class="preview-media-item w-full h-full object-contain bg-white rounded"/>`
         : `<div class="border border-dashed border-slate-300 rounded-lg w-full h-full flex items-center justify-center text-xs text-slate-400 font-semibold">Photo ${label}</div>`;
 
       return `
@@ -3546,7 +3550,7 @@
         <div class="slide-header"><span>I. SITUATION — C. ADVERSAIRE</span><span class="slide-sub">${escapeHtml(fullTarget)}</span></div>
         <div class="slide-body items-center justify-center">
           ${state.targetPhotos.length
-            ? `<div class="flex flex-wrap items-center justify-center gap-4 h-full">${state.targetPhotos.map(src => `<img src="${src}" class="preview-media-item max-h-96 max-w-sm object-cover border-2 border-slate-800 rounded shadow"/>`).join('')}</div>`
+            ? `<div class="flex flex-wrap items-center justify-center gap-4 h-full">${state.targetPhotos.map(src => `<img src="${src}" class="preview-media-item max-h-96 max-w-sm object-contain bg-white border-2 border-slate-800 rounded shadow"/>`).join('')}</div>`
             : `<div class="border-2 border-dashed border-slate-400 rounded-xl p-12 text-slate-500 font-bold text-xl">Aucune photo Target intégrée</div>`
           }
         </div>
@@ -3680,7 +3684,7 @@
               </div>
 
               <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1 bg-white overflow-hidden">
-                <canvas data-slide-canvas="s23_ao" width="960" height="540" class="preview-media-item w-full h-full object-cover rounded bg-white"></canvas>
+                <canvas data-slide-canvas="s23_ao" width="960" height="540" class="preview-media-item w-full h-full object-contain bg-white rounded"></canvas>
               </div>
             </div>
           </div>
@@ -3711,7 +3715,7 @@
               </div>
 
               <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1 bg-white overflow-hidden">
-                <canvas data-slide-canvas="s28_assaut" width="960" height="540" class="preview-media-item w-full h-full object-cover rounded bg-white"></canvas>
+                <canvas data-slide-canvas="s28_assaut" width="960" height="540" class="preview-media-item w-full h-full object-contain bg-white rounded"></canvas>
               </div>
             </div>
           </div>
@@ -3736,7 +3740,7 @@
               </div>
 
               <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1 bg-white overflow-hidden">
-                <canvas data-slide-canvas="s28_assaut_bis" width="960" height="540" class="preview-media-item w-full h-full object-cover rounded bg-white"></canvas>
+                <canvas data-slide-canvas="s28_assaut_bis" width="960" height="540" class="preview-media-item w-full h-full object-contain bg-white rounded"></canvas>
               </div>
             </div>
           </div>
