@@ -1050,7 +1050,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v9';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v10';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE AU DÉFILEMENT
@@ -2613,11 +2613,11 @@
           <div class="p-3 bg-slate-100 border-l-4 border-red-700 editable-field" contenteditable="true"><strong>ME 3 :</strong> ${escapeHtml(state.me3 || 'Non renseigné')}</div>
         </div>
         `,
-        // I. SITUATION E (3 ENCARTS RAPPROCHÉS AVEC LÉGER ESPACEMENT)
+        // I. SITUATION E (3 ENCARTS CENTRÉS VERTICALEMENT & ESPACÉS COMME LA SLIDE D)
         `
         <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">E — CADRE LÉGAL • AMIS • POPULATION / MÉDIAS</span></div>
-        <div class="slide-body justify-start gap-2.5 text-sm">
-          <div class="p-2.5 bg-slate-100 border-l-4 border-blue-900 rounded space-y-1">
+        <div class="slide-body justify-center space-y-4 text-sm">
+          <div class="p-3 bg-slate-100 border-l-4 border-blue-900 rounded space-y-1">
             <div class="font-black uppercase text-xs text-blue-950">Cadre Légal</div>
             <div class="editable-field" contenteditable="true">
               <strong>Enquête :</strong> ${escapeHtml(state.cadreEnquete)}
@@ -2627,13 +2627,13 @@
             <div class="editable-field" contenteditable="true"><strong>DE :</strong> ${escapeHtml(state.deInfo || 'Non renseigné')} &nbsp;|&nbsp; <strong>DO :</strong> ${escapeHtml(state.doInfo || 'Non renseigné')}</div>
           </div>
 
-          <div class="p-2.5 bg-slate-100 border-l-4 border-slate-800 rounded space-y-1">
+          <div class="p-3 bg-slate-100 border-l-4 border-slate-800 rounded space-y-1">
             <div class="font-black uppercase text-xs text-slate-900">Amis</div>
             <div class="editable-field" contenteditable="true"><strong>Unités PJ :</strong> ${escapeHtml(state.unitePJ || 'À préciser')}</div>
             <div class="editable-field" contenteditable="true"><strong>Soutien amis :</strong> ${escapeHtml(soutienFinal)}</div>
           </div>
 
-          <div class="p-2.5 bg-slate-100 border-l-4 border-amber-600 rounded space-y-1">
+          <div class="p-3 bg-slate-100 border-l-4 border-amber-600 rounded space-y-1">
             <div class="font-black uppercase text-xs text-amber-900">Population / Médias</div>
             <div class="editable-field" contenteditable="true">
               <strong>Population :</strong> ${escapeHtml(state.popContext)}
