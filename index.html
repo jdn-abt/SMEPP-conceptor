@@ -286,7 +286,7 @@
     </div>
   </header>
 
-  <!-- BARRE DE NAVIGATION COLLANTE DES SECTIONS -->
+  <!-- BARRE DE NAVIGATION COLLANTE DES SECTIONS (SANS ONGLET PARAMÈTRES) -->
   <nav id="sticky-nav" class="px-3 py-2">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
       <div id="section-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
@@ -304,9 +304,6 @@
         </button>
         <button onclick="showTab(4)" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 whitespace-nowrap">
           5. Conduites à tenir & Logistique
-        </button>
-        <button onclick="showTab(5)" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 whitespace-nowrap">
-          6. Paramètres
         </button>
       </div>
 
@@ -991,7 +988,7 @@
       </div>
     </section>
 
-    <!-- ONGLET 5 : PARAMÈTRES (UNITÉ PRÉ-REMPLIE & RONDACHE) -->
+    <!-- PAGE PARAMÈTRES (VUE DÉDIÉE OUVERTE DEPUIS L'EN-TÊTE) -->
     <section class="tab-panel hidden space-y-6">
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-5">
         <div class="border-b border-slate-700 pb-3">
@@ -1024,12 +1021,9 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-4 border-t border-slate-800">
-        <button onclick="showTab(0)" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-200 transition">
-          ← Retour Garde & Situation
-        </button>
-        <button onclick="switchMode('preview')" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-bold text-white shadow transition">
-          Générer et prévisualiser les slides →
+      <div class="flex justify-end pt-2 pb-4 border-t border-slate-800">
+        <button onclick="saveAndCloseSettings()" class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-bold text-white shadow transition">
+          Enregistrer
         </button>
       </div>
     </section>
@@ -1098,7 +1092,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v19';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v20';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
@@ -1460,6 +1454,12 @@
     function openSettingsTab() {
       switchMode('edit');
       showTab(5);
+    }
+
+    function saveAndCloseSettings() {
+      saveDraftToStorage();
+      bindInputs();
+      showTab(0);
     }
 
     // =========================================================================
@@ -2909,7 +2909,7 @@
       canvas.addEventListener('mousemove', moveDraw);
       window.addEventListener('mouseup', endDraw);
       canvas.addEventListener('touchstart', startDraw, { passive: false });
-      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchmove', moveDraw, { passive: false });
       window.addEventListener('touchend', endDraw);
     }
 
