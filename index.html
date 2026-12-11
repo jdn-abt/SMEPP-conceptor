@@ -142,8 +142,8 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.85rem;
-      padding: 3px 9px;
+      font-size: 0.82rem;
+      padding: 2px 7px;
       border-radius: 4px;
       color: #ffffff;
       letter-spacing: 0.05em;
@@ -593,7 +593,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">III.B Articulation des Cellules (1 ligne par personnel)</h2>
-            <p class="text-xs text-slate-400">Identifiez chaque personnel par son trigramme et sa cellule : ils seront regroupés par cellule dans la slide, et la rame VL se construira automatiquement selon le véhicule et le conducteur.</p>
+            <p class="text-xs text-slate-400">Identifiez chaque personnel par son trigramme et sa cellule : les cellules sont fusionnées sur la slide tout en gardant chaque ligne indépendante.</p>
           </div>
           <button onclick="addArticulationRow()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white">
             + Ajouter un personnel
@@ -619,7 +619,7 @@
           </table>
         </div>
 
-        <!-- Moyen Radio : Choix Principal (DIR X ou Conférence téléphonique X) + Secondaire (Spare) -->
+        <!-- Moyen Radio -->
         <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Moyen radio (Principal & Secondaire / Spare)</h3>
@@ -709,19 +709,62 @@
       </div>
     </section>
 
-    <!-- ONGLET 3 : RAME VL, AO, EFFRACTION (SLIDES H1 & H2 + 1-2 PHOTOS) & ASSAUT (1-2 PHOTOS) -->
+    <!-- ONGLET 3 : RAME VL, CELLULE AO (AVANT EFFRACTION), EFFRACTION & ASSAUT -->
     <section class="tab-panel hidden space-y-6">
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Rame Véhicule (alimentée par l'Articulation)</h2>
-            <p class="text-xs text-slate-400">Chaque véhicule affiche ses personnels et signale le conducteur <span class="text-amber-300 font-bold">(COND)</span>.</p>
+            <p class="text-xs text-slate-400">Chaque véhicule affiche ses personnels et signale le conducteur <span class="text-amber-300 font-bold">[COND]</span>.</p>
           </div>
           <button onclick="showTab(1)" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold text-white">
             ✎ Modifier affectations / conducteurs
           </button>
         </div>
         <div id="rame-live-preview" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- CELLULE AO (PLACÉE AVANT L'EFFRACTION) -->
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
+        <h2 class="text-base font-bold text-emerald-400 uppercase tracking-wider border-b border-slate-700 pb-2">Cellule AO</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <input type="text" data-bind="aoMission" placeholder="Mission :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
+            <input type="text" data-bind="aoSecteur" placeholder="Secteur de surveillance :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
+            <input type="text" data-bind="aoPointsParticuliers" placeholder="Points particuliers :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
+            <textarea rows="2" data-bind="aoCAT" placeholder="Conduite à tenir :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white"></textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" data-bind="aoPlaceCDG" placeholder="Place du CDG :" class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
+              <input type="text" data-bind="aoPlaceCDM" placeholder="Place du CDM :" class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
+            </div>
+          </div>
+
+          <div class="bg-slate-900/75 border border-slate-700 rounded-xl p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-400 uppercase">Photos AO (1 ou 2 photos)</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-slate-800 p-2 rounded-lg border border-slate-700 text-center space-y-1.5">
+                <div id="prev-aop1" class="h-24 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500">Photo AO 1</div>
+                <div class="flex items-center justify-center gap-1.5">
+                  <label class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[11px] font-bold text-white cursor-pointer">
+                    📷 Photo 1
+                    <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('aoPhotos', 0, event)" />
+                  </label>
+                  <button onclick="clearSlotPhoto('aoPhotos', 0)" class="px-1.5 py-1 bg-red-950 hover:bg-red-900 rounded text-[11px] text-red-300">✕</button>
+                </div>
+              </div>
+              <div class="bg-slate-800 p-2 rounded-lg border border-slate-700 text-center space-y-1.5">
+                <div id="prev-aop2" class="h-24 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500">Photo AO 2</div>
+                <div class="flex items-center justify-center gap-1.5">
+                  <label class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[11px] font-bold text-white cursor-pointer">
+                    📷 Photo 2
+                    <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('aoPhotos', 1, event)" />
+                  </label>
+                  <button onclick="clearSlotPhoto('aoPhotos', 1)" class="px-1.5 py-1 bg-red-950 hover:bg-red-900 rounded text-[11px] text-red-300">✕</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- EFFRACTION : 2 SLIDES DISTINCTES (H1 & H2) -->
@@ -1050,7 +1093,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v10';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v13';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE AU DÉFILEMENT
@@ -1148,6 +1191,16 @@
           s18_charlie: false,
           s19_delta: false
         },
+        // Cellule AO (avant Effraction)
+        aoMission: "",
+        aoSecteur: "",
+        aoPointsParticuliers: "",
+        aoCAT: "",
+        aoPlaceCDG: "",
+        aoPlaceCDM: "",
+        aoPhotos: [null, null],
+
+        // Effraction H1 & H2
         effracH1: "",
         effracOrgaH1: "",
         effracAnnonceH1: "Dès ouverture, annoncer « OUVERT / LIBRE » puis « GENDARMERIE »",
@@ -1160,6 +1213,7 @@
         effracSortieH2: "",
         effracH2Photos: [null, null],
 
+        // Assaut
         assautMission: "",
         assautItineraire: "",
         assautCAT: "",
@@ -1219,6 +1273,7 @@
         if (parsed.canvases) state.canvases = Object.assign(createInitialState().canvases, parsed.canvases);
         if (!Array.isArray(state.vehicles)) state.vehicles = createInitialState().vehicles;
         if (!Array.isArray(state.personnelArticulation)) state.personnelArticulation = createInitialState().personnelArticulation;
+        if (!Array.isArray(state.aoPhotos)) state.aoPhotos = [null, null];
         if (!Array.isArray(state.effracH1Photos)) state.effracH1Photos = [null, null];
         if (!Array.isArray(state.effracH2Photos)) state.effracH2Photos = [null, null];
         if (!Array.isArray(state.assautPhotos)) state.assautPhotos = [null, null];
@@ -1512,6 +1567,8 @@
 
     function renderSlotPhotoPreviews() {
       const map = [
+        { id: 'prev-aop1', src: state.aoPhotos[0], label: 'Photo AO 1' },
+        { id: 'prev-aop2', src: state.aoPhotos[1], label: 'Photo AO 2' },
         { id: 'prev-h1p1', src: state.effracH1Photos[0], label: 'Photo 1' },
         { id: 'prev-h1p2', src: state.effracH1Photos[1], label: 'Photo 2' },
         { id: 'prev-h2p1', src: state.effracH2Photos[0], label: 'Photo 1' },
@@ -1673,21 +1730,6 @@
       saveDraftToStorage();
     }
 
-    function getGroupedCells() {
-      const groups = [];
-      const map = new Map();
-      state.personnelArticulation.forEach(p => {
-        const cellName = (p.cell || 'SANS CELLULE').trim();
-        if (!map.has(cellName)) {
-          const obj = { cell: cellName, members: [] };
-          map.set(cellName, obj);
-          groups.push(obj);
-        }
-        map.get(cellName).members.push(p);
-      });
-      return groups;
-    }
-
     function getRameByVehicle() {
       return state.vehicles.map(v => {
         const members = state.personnelArticulation.filter(p => (p.vl || '').trim() === (v.indicatif || '').trim());
@@ -1713,7 +1755,7 @@
             ${item.members.length
               ? item.members.map(m => `
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold text-white ${m.type === 'INTER' ? 'bg-blue-700' : m.type === 'EFFRAC' ? 'bg-gray-600' : m.type === 'AO' ? 'bg-emerald-700' : 'bg-amber-700'}">
-                  ${escapeHtml(m.trig || 'TRI')}${m.driver ? ' <span class="text-amber-200 font-black">(COND)</span>' : ''}
+                  ${escapeHtml(m.trig || 'TRI')}${m.driver ? ' <span class="text-amber-200 font-black">[COND]</span>' : ''}
                 </span>
               `).join('')
               : '<span class="text-xs text-slate-500 italic">Aucun personnel</span>'
@@ -2438,11 +2480,61 @@
       }
     });
 
-    function renderTriBadgeHTML(p) {
+    function renderTriBadgeHTML(p, showDriver = false) {
       const t = p.type || 'INTER';
       const cls = t === 'INTER' ? 'tri-inter' : t === 'EFFRAC' ? 'tri-effrac' : t === 'AO' ? 'tri-ao' : 'tri-autre';
-      const condSuffix = p.driver ? ' <span class="ml-1 text-amber-200 font-black">[COND]</span>' : '';
+      const condSuffix = (showDriver && p.driver) ? ' <span class="ml-1 text-amber-200 font-black">[COND]</span>' : '';
       return `<span class="tri-badge ${cls}">${escapeHtml((p.trig || 'TRI').toUpperCase())}${condSuffix}</span>`;
+    }
+
+    function renderArticulationSlideTableHTML() {
+      const rows = state.personnelArticulation || [];
+      if (!rows.length) {
+        return `<div class="text-xs text-slate-500 italic">Aucun personnel renseigné</div>`;
+      }
+
+      const spanMap = new Array(rows.length).fill(0);
+      let i = 0;
+      while (i < rows.length) {
+        const currentCell = (rows[i].cell || 'SANS CELLULE').trim();
+        let j = i + 1;
+        while (j < rows.length && (rows[j].cell || 'SANS CELLULE').trim() === currentCell) {
+          j++;
+        }
+        spanMap[i] = j - i;
+        i = j;
+      }
+
+      const bodyRowsHTML = rows.map((p, idx) => {
+        const cellHtml = spanMap[idx] > 0
+          ? `<td class="p-1.5 border border-slate-500 font-bold bg-slate-100 align-middle editable-field" rowspan="${spanMap[idx]}" contenteditable="true">${escapeHtml((p.cell || 'SANS CELLULE').trim())}</td>`
+          : '';
+
+        return `
+          <tr>
+            ${cellHtml}
+            <td class="p-1.5 border border-slate-500 text-center w-24">${renderTriBadgeHTML(p, false)}</td>
+            <td class="p-1.5 border border-slate-500 w-1/4 editable-field" contenteditable="true">${escapeHtml(p.func || '-')}</td>
+            <td class="p-1.5 border border-slate-500 editable-field" contenteditable="true">${escapeHtml(p.equip || '-')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <table class="w-full border-collapse border border-slate-500 text-[11px] table-fixed">
+          <thead>
+            <tr class="bg-slate-900 text-white uppercase">
+              <th class="p-1.5 border border-slate-500 w-40 text-left">Cellule</th>
+              <th class="p-1.5 border border-slate-500 w-24 text-center">Personnel</th>
+              <th class="p-1.5 border border-slate-500 w-1/4 text-left">Fonctions</th>
+              <th class="p-1.5 border border-slate-500 text-left">Équipements</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyRowsHTML}
+          </tbody>
+        </table>
+      `;
     }
 
     function renderGraphicSlideBody(key, subtitle = "") {
@@ -2537,9 +2629,15 @@
       const soutienFinal = state.soutienAmis.trim() || "Néant";
       const radioLine = getFormattedRadioString();
 
-      const groupedCells = getGroupedCells();
       const rameByVehicle = getRameByVehicle();
       const aoBadges = getTrigramsByRole('AO').map(tri => `<span class="tri-badge tri-ao">${escapeHtml(tri)}</span>`).join(' ');
+
+      const validAOPhotos = (state.aoPhotos || []).filter(Boolean);
+      const aoPhotosHTML = validAOPhotos.length
+        ? `<div class="grid ${validAOPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2 h-full w-full items-center justify-items-center">
+            ${validAOPhotos.map(src => `<img src="${src}" class="max-h-52 max-w-full object-contain border border-slate-700 rounded shadow-sm bg-slate-100"/>`).join('')}
+           </div>`
+        : `<div class="border border-dashed border-slate-300 rounded-lg h-full w-full flex items-center justify-center text-xs text-slate-400 font-semibold">Photos AO (1 ou 2)</div>`;
 
       const validAssautPhotos = (state.assautPhotos || []).filter(Boolean);
       const assautPhotosHTML = validAssautPhotos.length
@@ -2613,7 +2711,7 @@
           <div class="p-3 bg-slate-100 border-l-4 border-red-700 editable-field" contenteditable="true"><strong>ME 3 :</strong> ${escapeHtml(state.me3 || 'Non renseigné')}</div>
         </div>
         `,
-        // I. SITUATION E (3 ENCARTS CENTRÉS VERTICALEMENT & ESPACÉS COMME LA SLIDE D)
+        // I. SITUATION E
         `
         <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">E — CADRE LÉGAL • AMIS • POPULATION / MÉDIAS</span></div>
         <div class="slide-body justify-center space-y-4 text-sm">
@@ -2668,26 +2766,7 @@
         <div class="slide-header"><span>III. EXÉCUTION</span><span class="slide-sub">B — ARTICULATION & RAME VÉHICULE</span></div>
         <div class="slide-body justify-between gap-2">
           <div class="space-y-1.5">
-            <table class="w-full border-collapse border border-slate-500 text-[11px]">
-              <thead>
-                <tr class="bg-slate-900 text-white uppercase">
-                  <th class="p-1.5 border border-slate-500">Cellule</th>
-                  <th class="p-1.5 border border-slate-500">Personnel (Trigrammes)</th>
-                  <th class="p-1.5 border border-slate-500">Fonctions</th>
-                  <th class="p-1.5 border border-slate-500">Équipements</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${groupedCells.map(g => `
-                  <tr>
-                    <td class="p-1.5 border border-slate-500 font-bold editable-field" contenteditable="true">${escapeHtml(g.cell)}</td>
-                    <td class="p-1.5 border border-slate-500">${g.members.map(renderTriBadgeHTML).join(' ')}</td>
-                    <td class="p-1.5 border border-slate-500 editable-field" contenteditable="true">${escapeHtml(g.members.map(m => `${m.trig}: ${m.func || '-'}`).join(' • '))}</td>
-                    <td class="p-1.5 border border-slate-500 editable-field" contenteditable="true">${escapeHtml(g.members.map(m => m.equip).filter(Boolean).join(' / ') || '-')}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+            ${renderArticulationSlideTableHTML()}
 
             <div class="px-2.5 py-1.5 bg-slate-100 border-l-4 border-black rounded text-xs font-bold text-slate-900 editable-field" contenteditable="true">
               Moyen radio : ${escapeHtml(radioLine)}
@@ -2703,7 +2782,7 @@
                 <div class="border border-black rounded p-1.5 bg-slate-100 text-center">
                   <div class="bg-black text-white font-bold py-0.5 rounded mb-1 text-[11px]">${escapeHtml(item.indicatif)} ${item.modele ? `(${escapeHtml(item.modele)})` : ''}</div>
                   <div class="flex flex-wrap justify-center gap-1 editable-field" contenteditable="true">
-                    ${item.members.length ? item.members.map(renderTriBadgeHTML).join(' ') : '-'}
+                    ${item.members.length ? item.members.map(m => renderTriBadgeHTML(m, true)).join(' ') : '-'}
                   </div>
                 </div>
               `).join('')}
@@ -2742,6 +2821,30 @@
           <div class="slide-body">${renderGraphicSlideBody('s23_ao')}</div>
         </div>
         ` : '',
+        // CELLULE AO (AVANT EFFRACTION)
+        `
+        <div class="slide-wrapper">
+          <div class="slide-header"><span>CELLULE AO</span><span class="slide-sub">SURVEILLANCE, CADRES & PHOTOS</span></div>
+          <div class="slide-body justify-between gap-3">
+            <div class="grid grid-cols-12 gap-3 flex-1 min-h-0">
+              <div class="col-span-7 flex flex-col justify-center space-y-2 text-xs sm:text-sm">
+                <div class="editable-field" contenteditable="true"><strong>Mission :</strong> ${escapeHtml(state.aoMission || '...')}</div>
+                <div class="editable-field" contenteditable="true"><strong>Secteur de surveillance :</strong> ${escapeHtml(state.aoSecteur || '...')}</div>
+                <div class="editable-field" contenteditable="true"><strong>Points particuliers :</strong> ${escapeHtml(state.aoPointsParticuliers || '...')}</div>
+                <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Conduite à tenir :</strong> ${escapeHtml(state.aoCAT || '...')}</div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <div class="p-2 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDG :</strong> ${escapeHtml(state.aoPlaceCDG || '...')}</div>
+                  <div class="p-2 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDM :</strong> ${escapeHtml(state.aoPlaceCDM || '...')}</div>
+                </div>
+              </div>
+
+              <div class="col-span-5 flex items-center justify-center border border-slate-300 rounded-lg p-2 bg-slate-50 overflow-hidden">
+                ${aoPhotosHTML}
+              </div>
+            </div>
+          </div>
+        </div>
+        `,
         // EFFRACTION SLIDE H1
         renderHypothesisSlide('H1', state.effracH1, state.effracOrgaH1, state.effracAnnonceH1, state.effracSortieH1, state.effracH1Photos),
         // EFFRACTION SLIDE H2
