@@ -593,12 +593,12 @@
         </div>
       </div>
 
-      <!-- Tableau Articulation : Ordre tout à gauche, 1 ligne par personnel -->
+      <!-- Tableau Articulation : Ordre tout à gauche, 1 ligne par personnel, menu déroulant cellule + AUTRE modifiable -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">III.B Articulation des Cellules (1 ligne par personnel)</h2>
-            <p class="text-xs text-slate-400">Modifiez l'ordre à gauche, identifiez chaque personnel par son trigramme et sa cellule, et définissez véhicule + conducteur.</p>
+            <p class="text-xs text-slate-400">Choisissez la cellule dans le menu déroulant (<strong>INTER/ASSAUT</strong>, <strong>EFFRAC</strong>, <strong>AO</strong> ou <strong>AUTRE</strong> avec saisie libre).</p>
           </div>
           <div class="flex items-center gap-2">
             <span id="driver-warning-badge" class="hidden px-2.5 py-1 rounded bg-amber-950 border border-amber-500/60 text-[11px] font-bold text-amber-300">
@@ -1091,7 +1091,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v17';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v18';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
@@ -1192,11 +1192,11 @@
           { indicatif: "VL 3", modele: "508" }
         ],
         personnelArticulation: [
-          { trig: "CDG", cell: "INTER / ASSAUT", type: "INTER", func: "Chef de groupe / Assaut", equip: "Bouc. + Dot. ind.", vl: "VL 1", driver: true, secteur: "", pointsPart: "" },
-          { trig: "DUF", cell: "INTER / ASSAUT", type: "INTER", func: "Assaut / Interpellation", equip: "LBD + Dot. ind.", vl: "VL 1", driver: false, secteur: "", pointsPart: "" },
-          { trig: "MAR", cell: "EFFRAC", type: "EFFRAC", func: "Chef effraction", equip: "Bélier + Halligan", vl: "VL 2", driver: true, secteur: "", pointsPart: "" },
-          { trig: "LEB", cell: "EFFRAC", type: "EFFRAC", func: "Effraction / Appui", equip: "Masse + Dot. ind.", vl: "VL 2", driver: false, secteur: "", pointsPart: "" },
-          { trig: "PET", cell: "AO", type: "AO", func: "Observation / Appui", equip: "Jumelles + Dot. ind.", vl: "VL 3", driver: true, secteur: "", pointsPart: "" }
+          { trig: "CDG", cellMode: "INTER/ASSAUT", cell: "INTER/ASSAUT", type: "INTER", func: "Chef de groupe / Assaut", equip: "Bouc. + Dot. ind.", vl: "VL 1", driver: true, secteur: "", pointsPart: "" },
+          { trig: "DUF", cellMode: "INTER/ASSAUT", cell: "INTER/ASSAUT", type: "INTER", func: "Assaut / Interpellation", equip: "LBD + Dot. ind.", vl: "VL 1", driver: false, secteur: "", pointsPart: "" },
+          { trig: "MAR", cellMode: "EFFRAC", cell: "EFFRAC", type: "EFFRAC", func: "Chef effraction", equip: "Bélier + Halligan", vl: "VL 2", driver: true, secteur: "", pointsPart: "" },
+          { trig: "LEB", cellMode: "EFFRAC", cell: "EFFRAC", type: "EFFRAC", func: "Effraction / Appui", equip: "Masse + Dot. ind.", vl: "VL 2", driver: false, secteur: "", pointsPart: "" },
+          { trig: "PET", cellMode: "AO", cell: "AO", type: "AO", func: "Observation / Appui", equip: "Jumelles + Dot. ind.", vl: "VL 3", driver: true, secteur: "", pointsPart: "" }
         ],
         radioMainType: "DIR",
         radioX: "3323",
@@ -1361,6 +1361,13 @@
         state.personnelArticulation.forEach(p => {
           if (p.secteur === undefined) p.secteur = "";
           if (p.pointsPart === undefined) p.pointsPart = "";
+          if (!p.cellMode) {
+            const cUp = (p.cell || '').trim().toUpperCase();
+            if (cUp === 'INTER/ASSAUT' || cUp === 'INTER / ASSAUT') p.cellMode = 'INTER/ASSAUT';
+            else if (cUp === 'EFFRAC') p.cellMode = 'EFFRAC';
+            else if (cUp === 'AO') p.cellMode = 'AO';
+            else p.cellMode = 'AUTRE';
+          }
         });
         if (!Array.isArray(state.effracH1Photos)) state.effracH1Photos = [null, null];
         if (!Array.isArray(state.effracH2Photos)) state.effracH2Photos = [null, null];
@@ -1739,7 +1746,7 @@
     }
 
     // =========================================================================
-    // 5. VÉHICULES, ARTICULATION (ORDRE À GAUCHE), AO INDIVIDUEL & RAME VL
+    // 5. VÉHICULES, ARTICULATION (MENU CELLULE + AUTRE), AO INDIVIDUEL & RAME
     // =========================================================================
     function moveArrayItem(arr, index, delta) {
       const targetIdx = index + delta;
@@ -1823,6 +1830,30 @@
       saveDraftToStorage();
     }
 
+    function handleCellModeChange(idx, modeVal) {
+      const p = state.personnelArticulation[idx];
+      p.cellMode = modeVal;
+      if (modeVal === 'INTER/ASSAUT') {
+        p.cell = 'INTER/ASSAUT';
+        p.type = 'INTER';
+      } else if (modeVal === 'EFFRAC') {
+        p.cell = 'EFFRAC';
+        p.type = 'EFFRAC';
+      } else if (modeVal === 'AO') {
+        p.cell = 'AO';
+        p.type = 'AO';
+      } else {
+        if (!p.cell || ['INTER/ASSAUT', 'EFFRAC', 'AO', 'AUTRE'].includes(p.cell.toUpperCase())) {
+          p.cell = '';
+        }
+        p.type = 'AUTRE';
+      }
+      renderArticulationTable();
+      renderAOPersonnelEditor();
+      renderRameLivePreview();
+      saveDraftToStorage();
+    }
+
     function renderArticulationTable() {
       const tbody = document.getElementById('articulation-tbody');
       if (!tbody) return;
@@ -1831,6 +1862,8 @@
       const vehicleNames = state.vehicles.map(v => v.indicatif).filter(Boolean);
 
       state.personnelArticulation.forEach((p, idx) => {
+        const mode = p.cellMode || 'INTER/ASSAUT';
+        const isAutre = mode === 'AUTRE';
         const tr = document.createElement('tr');
         tr.className = "border-b border-slate-700 bg-slate-900/50";
         const vlOptions = vehicleNames.map(vn => `<option value="${escapeAttr(vn)}" ${p.vl === vn ? 'selected' : ''}>${escapeHtml(vn)}</option>`).join('');
@@ -1841,7 +1874,17 @@
             <button onclick="movePersonnel(${idx}, 1)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Descendre">▼</button>
           </td>
           <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(p.trig)}" onchange="updatePersonnel(${idx}, 'trig', this.value.toUpperCase())" placeholder="TRI" class="w-20 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white uppercase font-mono font-bold text-center"/></td>
-          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(p.cell)}" onchange="updatePersonnel(${idx}, 'cell', this.value)" placeholder="Ex: INTER / ASSAUT" class="w-32 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white font-semibold"/></td>
+          <td class="p-1.5 border border-slate-700">
+            <div class="flex flex-col gap-1 min-w-[140px]">
+              <select onchange="handleCellModeChange(${idx}, this.value)" class="bg-slate-800 border border-slate-600 rounded px-1.5 py-1 text-white font-semibold">
+                <option value="INTER/ASSAUT" ${mode === 'INTER/ASSAUT' ? 'selected' : ''}>INTER/ASSAUT</option>
+                <option value="EFFRAC" ${mode === 'EFFRAC' ? 'selected' : ''}>EFFRAC</option>
+                <option value="AO" ${mode === 'AO' ? 'selected' : ''}>AO</option>
+                <option value="AUTRE" ${mode === 'AUTRE' ? 'selected' : ''}>AUTRE</option>
+              </select>
+              ${isAutre ? `<input type="text" value="${escapeAttr(p.cell || '')}" oninput="updatePersonnel(${idx}, 'cell', this.value)" placeholder="Nom de la cellule..." class="w-full bg-slate-950 border border-amber-500/70 rounded px-2 py-1 text-amber-200 font-semibold focus:outline-none"/>` : ''}
+            </div>
+          </td>
           <td class="p-1.5 border border-slate-700">
             <select onchange="updatePersonnel(${idx}, 'type', this.value)" class="bg-slate-800 border border-slate-600 rounded px-1.5 py-1 text-white">
               <option value="INTER" ${p.type === 'INTER' ? 'selected' : ''}>Bleu</option>
@@ -1888,7 +1931,7 @@
 
     function addArticulationRow() {
       const defaultVL = state.vehicles[0] ? state.vehicles[0].indicatif : "VL 1";
-      state.personnelArticulation.push({ trig: "TRI", cell: "INTER / ASSAUT", type: "INTER", func: "", equip: "", vl: defaultVL, driver: false, secteur: "", pointsPart: "" });
+      state.personnelArticulation.push({ trig: "TRI", cellMode: "INTER/ASSAUT", cell: "INTER/ASSAUT", type: "INTER", func: "", equip: "", vl: defaultVL, driver: false, secteur: "", pointsPart: "" });
       renderArticulationTable();
       renderRameLivePreview();
       saveDraftToStorage();
@@ -1905,7 +1948,7 @@
       const indices = [];
       state.personnelArticulation.forEach((p, idx) => {
         const cUp = (p.cell || '').toUpperCase();
-        if (p.type === 'AO' || cUp.includes('AO')) indices.push(idx);
+        if (p.type === 'AO' || p.cellMode === 'AO' || cUp.includes('AO')) indices.push(idx);
       });
       return indices;
     }
@@ -1915,7 +1958,7 @@
       if (!box) return;
       const aoIndices = getAOPersonnelIndices();
       if (!aoIndices.length) {
-        box.innerHTML = `<div class="text-xs text-slate-400 italic">Aucun personnel affecté à la cellule AO (type Vert ou cellule contenant AO).</div>`;
+        box.innerHTML = `<div class="text-xs text-slate-400 italic">Aucun personnel affecté à la cellule AO.</div>`;
         return;
       }
       box.innerHTML = aoIndices.map(idx => {
@@ -2980,9 +3023,9 @@
       const spanMap = new Array(rows.length).fill(0);
       let i = 0;
       while (i < rows.length) {
-        const currentCell = (rows[i].cell || 'SANS CELLULE').trim();
+        const currentCell = (rows[i].cell || 'AUTRE').trim();
         let j = i + 1;
-        while (j < rows.length && (rows[j].cell || 'SANS CELLULE').trim() === currentCell) {
+        while (j < rows.length && (rows[j].cell || 'AUTRE').trim() === currentCell) {
           j++;
         }
         spanMap[i] = j - i;
@@ -2990,8 +3033,9 @@
       }
 
       const bodyRowsHTML = rows.map((p, idx) => {
+        const cellLabel = (p.cell || (p.cellMode === 'AUTRE' ? 'AUTRE' : p.cellMode || 'AUTRE')).trim();
         const cellHtml = spanMap[idx] > 0
-          ? `<td class="p-1.5 border border-slate-500 font-bold bg-slate-100 align-middle editable-field" rowspan="${spanMap[idx]}" contenteditable="true">${escapeHtml((p.cell || 'SANS CELLULE').trim())}</td>`
+          ? `<td class="p-1.5 border border-slate-500 font-bold bg-slate-100 align-middle editable-field" rowspan="${spanMap[idx]}" contenteditable="true">${escapeHtml(cellLabel)}</td>`
           : '';
 
         return `
