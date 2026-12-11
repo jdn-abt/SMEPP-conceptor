@@ -155,14 +155,14 @@
     .tri-ao { background-color: #15803d; }
     .tri-autre { background-color: #b45309; }
 
-    /* Atelier Canvas */
+    /* Atelier Canvas élargi */
     .canvas-stage {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       background-color: #ffffff;
       border: 2px solid #475569;
-      border-radius: 6px;
+      border-radius: 8px;
       overflow: hidden;
       touch-action: none;
     }
@@ -305,7 +305,7 @@
   </nav>
 
   <!-- ZONE 1 : FORMULAIRE DE SAISIE & ATELIER GRAPHIQUE -->
-  <main id="editor-section" class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-6 space-y-6">
+  <main id="editor-section" class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5 space-y-6">
 
     <!-- ONGLET 0 : GARDE & SITUATION (A à E) -->
     <section class="tab-panel space-y-6">
@@ -577,9 +577,9 @@
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="bg-slate-900 text-slate-300 uppercase">
+                <th class="p-2.5 border border-slate-700 w-24 text-center">Ordre</th>
                 <th class="p-2.5 border border-slate-700 w-36">Véhicule</th>
                 <th class="p-2.5 border border-slate-700">Modèle (ex. 5008)</th>
-                <th class="p-2.5 border border-slate-700 text-center w-24">Ordre</th>
                 <th class="p-2.5 border border-slate-700 text-center w-16">Suppr.</th>
               </tr>
             </thead>
@@ -588,12 +588,12 @@
         </div>
       </div>
 
-      <!-- Tableau Articulation : 1 ligne par personnel -->
+      <!-- Tableau Articulation : Ordre tout à gauche, 1 ligne par personnel -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">III.B Articulation des Cellules (1 ligne par personnel)</h2>
-            <p class="text-xs text-slate-400">Identifiez chaque personnel par son trigramme et sa cellule : les cellules sont fusionnées sur la slide tout en gardant chaque ligne indépendante.</p>
+            <p class="text-xs text-slate-400">Modifiez l'ordre à gauche, identifiez chaque personnel par son trigramme et sa cellule, et définissez véhicule + conducteur.</p>
           </div>
           <button onclick="addArticulationRow()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white">
             + Ajouter un personnel
@@ -604,6 +604,7 @@
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="bg-slate-900 text-slate-300 uppercase">
+                <th class="p-2.5 border border-slate-700 text-center w-24">Ordre</th>
                 <th class="p-2.5 border border-slate-700">Trigramme</th>
                 <th class="p-2.5 border border-slate-700">Cellule</th>
                 <th class="p-2.5 border border-slate-700">Couleur</th>
@@ -611,7 +612,6 @@
                 <th class="p-2.5 border border-slate-700">Équipement</th>
                 <th class="p-2.5 border border-slate-700">Véhicule</th>
                 <th class="p-2.5 border border-slate-700 text-center">Conducteur</th>
-                <th class="p-2.5 border border-slate-700 text-center">Ordre</th>
                 <th class="p-2.5 border border-slate-700 text-center">Suppr.</th>
               </tr>
             </thead>
@@ -669,13 +669,13 @@
       </div>
     </section>
 
-    <!-- ONGLET 2 : TERRAIN & ITINÉRAIRES -->
+    <!-- ONGLET 2 : TERRAIN & ITINÉRAIRES (CADRE ÉLARGI + ZOOM/PAN + SÉLECTION/DÉPLACEMENT/ROTATION) -->
     <section class="tab-panel hidden space-y-5">
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 sm:p-5 space-y-4">
         <div class="flex flex-col gap-3 border-b border-slate-700 pb-3">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Atelier Graphique : Terrain & Itinéraires</h2>
-            <p class="text-xs text-slate-400">Les diapositives non remplies (sans image, ni tracé, ni « PAS DE VUE ») ne sont pas insérées dans le rendu final.</p>
+            <p class="text-xs text-slate-400">Importez/recadrez une image, zoomez ou déplacez la vue, et sélectionnez une forme ou un pion pour le déplacer ou le pivoter.</p>
           </div>
           <div class="w-full">
             <select id="select-canvas-terrain" onchange="selectCanvasKey('terrain', this.value)" class="w-full max-w-full truncate bg-slate-900 border border-blue-500 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none">
@@ -709,7 +709,7 @@
       </div>
     </section>
 
-    <!-- ONGLET 3 : RAME VL, CELLULE AO (AVANT EFFRACTION), EFFRACTION & ASSAUT -->
+    <!-- ONGLET 3 : RAME VL, CELLULE AO (CONSIGNES INDIVIDUELLES + CELLULE), EFFRACTION & ASSAUT -->
     <section class="tab-panel hidden space-y-6">
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
@@ -724,38 +724,57 @@
         <div id="rame-live-preview" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- CELLULE AO (PLACÉE AVANT L'EFFRACTION) -->
+      <!-- CELLULE AO : CONSIGNES INDIVIDUELLES PAR PERSONNEL AO + CONSIGNES CELLULE -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
-        <h2 class="text-base font-bold text-emerald-400 uppercase tracking-wider border-b border-slate-700 pb-2">Cellule AO</h2>
+        <div class="border-b border-slate-700 pb-2">
+          <h2 class="text-base font-bold text-emerald-400 uppercase tracking-wider">Cellule AO</h2>
+          <p class="text-xs text-slate-400"><strong>Secteur de surveillance</strong> et <strong>Points particuliers</strong> sont propres à chaque personnel AO ; les autres rubriques concernent la cellule entière.</p>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Consignes de la cellule entière -->
           <div class="space-y-2">
+            <div class="text-xs font-bold text-slate-300 uppercase">Consignes de la cellule AO</div>
             <input type="text" data-bind="aoMission" placeholder="Mission :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
-            <input type="text" data-bind="aoSecteur" placeholder="Secteur de surveillance :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
-            <input type="text" data-bind="aoPointsParticuliers" placeholder="Points particuliers :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
             <textarea rows="2" data-bind="aoCAT" placeholder="Conduite à tenir :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white"></textarea>
             <input type="text" data-bind="aoPlaceCDG" placeholder="Place du CDG :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
             <input type="text" data-bind="aoPlaceCDM" placeholder="Place du CDM :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
           </div>
 
-          <div class="bg-slate-900/75 border border-slate-700 rounded-xl p-3 space-y-2 flex flex-col justify-between">
-            <div class="text-xs font-bold text-amber-400 uppercase">Photo Slide AO (1 photo annotable ci-dessous)</div>
-            <div id="prev-aop1" class="h-32 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-xs text-slate-500 border border-slate-800">Aucune photo AO</div>
-            <div class="flex items-center gap-2">
-              <label class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white cursor-pointer">
-                📷 Choisir / Recadrer photo AO
-                <input type="file" accept="image/*" class="hidden" onchange="handleSingleSlidePhotoUpload('s23_ao', 'aoPhoto', event)" />
-              </label>
-              <button onclick="clearSingleSlidePhoto('s23_ao', 'aoPhoto')" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕ Retirer photo</button>
+          <!-- Consignes individuelles par personnel AO -->
+          <div class="bg-slate-900/75 border border-emerald-600/50 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-400 uppercase">Consignes individuelles (Secteur & Points particuliers)</span>
+              <button onclick="renderAOPersonnelEditor()" class="text-[11px] text-slate-400 hover:text-white underline">Actualiser</button>
             </div>
+            <div id="ao-personnel-editor" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Photo unique AO -->
+        <div class="bg-slate-900/75 border border-slate-700 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="prev-aop1" class="w-24 h-16 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500 border border-slate-800 shrink-0">Aucune photo</div>
+            <div>
+              <div class="text-xs font-bold text-amber-400 uppercase">Photo Slide AO (1 photo annotable)</div>
+              <p class="text-[11px] text-slate-400">Ajoutez du texte, des formes et les positions des personnels sur la photo dans l'atelier ci-dessous.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white cursor-pointer">
+              📷 Choisir / Recadrer
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleSlidePhotoUpload('s23_ao', event)" />
+            </label>
+            <button onclick="clearSingleSlidePhoto('s23_ao')" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕</button>
           </div>
         </div>
       </div>
 
-      <!-- EFFRACTION : 2 SLIDES DISTINCTES (H1 & H2) -->
+      <!-- EFFRACTION : 2 SLIDES DISTINCTES (H1 & H2) + MODIFICATION DANS L'ATELIER GRAPHIQUE -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-5">
         <div class="border-b border-slate-700 pb-2">
           <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Effraction — Slide H1 & Slide H2 (1 à 2 photos par hypothèse)</h2>
-          <p class="text-xs text-slate-400">Chaque hypothèse génère sa propre diapositive avec son organisation, l'encart « OUVERT / LIBRE » puis « GENDARMERIE », sa sortie et 1 ou 2 photos.</p>
+          <p class="text-xs text-slate-400">Chaque hypothèse génère sa propre diapositive ; vous pouvez également envoyer chaque photo vers l'Atelier Graphique pour la modifier/annoter.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -784,21 +803,23 @@
               <div class="grid grid-cols-2 gap-2">
                 <div class="bg-slate-800 p-2 rounded-lg border border-slate-700 text-center space-y-1.5">
                   <div id="prev-h1p1" class="h-20 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500">Photo 1</div>
-                  <div class="flex items-center justify-center gap-1.5">
+                  <div class="flex flex-wrap items-center justify-center gap-1">
                     <label class="px-2 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[10px] font-bold text-white cursor-pointer">
                       📷 1
                       <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('effracH1Photos', 0, event)" />
                     </label>
+                    <button onclick="sendPhotoToGraphicEditor('effracH1Photos', 0)" class="px-1.5 py-1 bg-amber-600 hover:bg-amber-500 rounded text-[10px] font-bold text-black" title="Modifier dans Atelier Graphique">🎨</button>
                     <button onclick="clearSlotPhoto('effracH1Photos', 0)" class="px-1.5 py-1 bg-red-950 hover:bg-red-900 rounded text-[10px] text-red-300">✕</button>
                   </div>
                 </div>
                 <div class="bg-slate-800 p-2 rounded-lg border border-slate-700 text-center space-y-1.5">
                   <div id="prev-h1p2" class="h-20 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500">Photo 2</div>
-                  <div class="flex items-center justify-center gap-1.5">
+                  <div class="flex flex-wrap items-center justify-center gap-1">
                     <label class="px-2 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[10px] font-bold text-white cursor-pointer">
                       📷 2
                       <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('effracH1Photos', 1, event)" />
                     </label>
+                    <button onclick="sendPhotoToGraphicEditor('effracH1Photos', 1)" class="px-1.5 py-1 bg-amber-600 hover:bg-amber-500 rounded text-[10px] font-bold text-black" title="Modifier dans Atelier Graphique">🎨</button>
                     <button onclick="clearSlotPhoto('effracH1Photos', 1)" class="px-1.5 py-1 bg-red-950 hover:bg-red-900 rounded text-[10px] text-red-300">✕</button>
                   </div>
                 </div>
@@ -831,21 +852,23 @@
               <div class="grid grid-cols-2 gap-2">
                 <div class="bg-slate-800 p-2 rounded-lg border border-slate-700 text-center space-y-1.5">
                   <div id="prev-h2p1" class="h-20 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500">Photo 1</div>
-                  <div class="flex items-center justify-center gap-1.5">
+                  <div class="flex flex-wrap items-center justify-center gap-1">
                     <label class="px-2 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[10px] font-bold text-white cursor-pointer">
                       📷 1
                       <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('effracH2Photos', 0, event)" />
                     </label>
+                    <button onclick="sendPhotoToGraphicEditor('effracH2Photos', 0)" class="px-1.5 py-1 bg-amber-600 hover:bg-amber-500 rounded text-[10px] font-bold text-black" title="Modifier dans Atelier Graphique">🎨</button>
                     <button onclick="clearSlotPhoto('effracH2Photos', 0)" class="px-1.5 py-1 bg-red-950 hover:bg-red-900 rounded text-[10px] text-red-300">✕</button>
                   </div>
                 </div>
                 <div class="bg-slate-800 p-2 rounded-lg border border-slate-700 text-center space-y-1.5">
                   <div id="prev-h2p2" class="h-20 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500">Photo 2</div>
-                  <div class="flex items-center justify-center gap-1.5">
+                  <div class="flex flex-wrap items-center justify-center gap-1">
                     <label class="px-2 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[10px] font-bold text-white cursor-pointer">
                       📷 2
                       <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('effracH2Photos', 1, event)" />
                     </label>
+                    <button onclick="sendPhotoToGraphicEditor('effracH2Photos', 1)" class="px-1.5 py-1 bg-amber-600 hover:bg-amber-500 rounded text-[10px] font-bold text-black" title="Modifier dans Atelier Graphique">🎨</button>
                     <button onclick="clearSlotPhoto('effracH2Photos', 1)" class="px-1.5 py-1 bg-red-950 hover:bg-red-900 rounded text-[10px] text-red-300">✕</button>
                   </div>
                 </div>
@@ -868,31 +891,31 @@
           </div>
 
           <div class="bg-slate-900/75 border border-slate-700 rounded-xl p-3 space-y-2 flex flex-col justify-between">
-            <div class="text-xs font-bold text-amber-400 uppercase">Photo Slide ASSAUT (1 photo annotable ci-dessous)</div>
-            <div id="prev-assautp1" class="h-32 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-xs text-slate-500 border border-slate-800">Aucune photo Assaut</div>
+            <div class="text-xs font-bold text-amber-400 uppercase">Photo Slide ASSAUT (1 photo annotable)</div>
+            <div id="prev-assautp1" class="h-32 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-xs text-slate-500 border border-slate-800">Aucune photo</div>
             <div class="flex items-center gap-2">
               <label class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white cursor-pointer">
-                📷 Choisir / Recadrer photo Assaut
-                <input type="file" accept="image/*" class="hidden" onchange="handleSingleSlidePhotoUpload('s28_assaut', 'assautPhoto', event)" />
+                📷 Choisir / Recadrer
+                <input type="file" accept="image/*" class="hidden" onchange="handleSingleSlidePhotoUpload('s28_assaut', event)" />
               </label>
-              <button onclick="clearSingleSlidePhoto('s28_assaut', 'assautPhoto')" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕ Retirer photo</button>
+              <button onclick="clearSingleSlidePhoto('s28_assaut')" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ATELIER GRAPHIQUE TACTIQUE (AO, PORTES, ASSAUT) -->
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
+      <!-- ATELIER GRAPHIQUE TACTIQUE (CADRE ÉLARGI + ZOOM/PAN + SÉLECTION/DÉPLACEMENT/ROTATION) -->
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 sm:p-5 space-y-4">
         <div class="flex flex-col gap-3 border-b border-slate-700 pb-3">
           <div>
-            <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Atelier Graphique : AO, Portes & Assaut</h2>
-            <p class="text-xs text-slate-400">Ajoutez des formes, du texte et les positions (trigrammes) des personnels directement sur la photo de la slide AO ou ASSAUT.</p>
+            <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Atelier Graphique : AO, Assaut & Effraction</h2>
+            <p class="text-xs text-slate-400">Zoomez/déplacez l'image, cliquez sur un tracé ou un pion pour le déplacer ou le pivoter, et placez les personnels EFFRAC, ASSAUT ou AO.</p>
           </div>
           <div class="w-full">
             <select id="select-canvas-tactique" onchange="selectCanvasKey('tactique', this.value)" class="w-full max-w-full truncate bg-slate-900 border border-blue-500 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none">
               <option value="s23_ao">AO : Photo & positions personnels</option>
               <option value="s28_assaut">ASSAUT : Photo & positions personnels</option>
-              <option value="s26_portes">EFFRACTION : Croquis / Plan portes</option>
+              <option value="s26_portes">EFFRACTION : Photo / Croquis à modifier</option>
             </select>
           </div>
         </div>
@@ -1061,10 +1084,10 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v14';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v15';
 
     // =========================================================================
-    // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE AU DÉFILEMENT
+    // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
     // =========================================================================
     let lastScrollY = window.scrollY;
     const topHeader = document.getElementById('top-header');
@@ -1078,6 +1101,28 @@
       }
       lastScrollY = currentScrollY;
     }, { passive: true });
+
+    let currentNavState = { mode: 'edit', tab: 0 };
+    let isHandlingPopstate = false;
+
+    function pushNavHistory(mode, tab) {
+      currentNavState = { mode, tab };
+      if (!isHandlingPopstate) {
+        try {
+          history.pushState({ mode, tab }, '', '');
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener('popstate', (event) => {
+      isHandlingPopstate = true;
+      const st = event.state || { mode: 'edit', tab: 0 };
+      applyModeInternal(st.mode || 'edit', false);
+      if ((st.mode || 'edit') === 'edit') {
+        applyTabInternal(st.tab || 0, false);
+      }
+      isHandlingPopstate = false;
+    });
 
     // =========================================================================
     // 2. ÉTAT GLOBAL DE L'APPLICATION & SAUVEGARDE AUTOMATIQUE
@@ -1140,11 +1185,11 @@
           { indicatif: "VL 3", modele: "508" }
         ],
         personnelArticulation: [
-          { trig: "CDG", cell: "INTER / ASSAUT", type: "INTER", func: "Chef de groupe / Assaut", equip: "Bouc. + Dot. ind.", vl: "VL 1", driver: true },
-          { trig: "DUF", cell: "INTER / ASSAUT", type: "INTER", func: "Assaut / Interpellation", equip: "LBD + Dot. ind.", vl: "VL 1", driver: false },
-          { trig: "MAR", cell: "EFFRAC", type: "EFFRAC", func: "Chef effraction", equip: "Bélier + Halligan", vl: "VL 2", driver: true },
-          { trig: "LEB", cell: "EFFRAC", type: "EFFRAC", func: "Effraction / Appui", equip: "Masse + Dot. ind.", vl: "VL 2", driver: false },
-          { trig: "PET", cell: "AO", type: "AO", func: "Observation / Appui", equip: "Jumelles + Dot. ind.", vl: "VL 3", driver: true }
+          { trig: "CDG", cell: "INTER / ASSAUT", type: "INTER", func: "Chef de groupe / Assaut", equip: "Bouc. + Dot. ind.", vl: "VL 1", driver: true, secteur: "", pointsPart: "" },
+          { trig: "DUF", cell: "INTER / ASSAUT", type: "INTER", func: "Assaut / Interpellation", equip: "LBD + Dot. ind.", vl: "VL 1", driver: false, secteur: "", pointsPart: "" },
+          { trig: "MAR", cell: "EFFRAC", type: "EFFRAC", func: "Chef effraction", equip: "Bélier + Halligan", vl: "VL 2", driver: true, secteur: "", pointsPart: "" },
+          { trig: "LEB", cell: "EFFRAC", type: "EFFRAC", func: "Effraction / Appui", equip: "Masse + Dot. ind.", vl: "VL 2", driver: false, secteur: "", pointsPart: "" },
+          { trig: "PET", cell: "AO", type: "AO", func: "Observation / Appui", equip: "Jumelles + Dot. ind.", vl: "VL 3", driver: true, secteur: "", pointsPart: "" }
         ],
         radioMainType: "DIR",
         radioX: "3323",
@@ -1161,8 +1206,6 @@
         },
         // Cellule AO (avant Effraction)
         aoMission: "",
-        aoSecteur: "",
-        aoPointsParticuliers: "",
         aoCAT: "",
         aoPlaceCDG: "",
         aoPlaceCDM: "",
@@ -1201,22 +1244,40 @@
         logistiqueSan: "CHD Vendée (La Roche-sur-Yon) à XX min / XX km — CIS La Roche-sur-Yon à XX min",
         logistiqueComp: "",
         canvases: {
-          s14_plan: { bg: null, shapes: [] },
-          s15_aerien: { bg: null, shapes: [] },
-          s16_alpha: { bg: null, shapes: [] },
-          s17_bravo: { bg: null, shapes: [] },
-          s18_charlie: { bg: null, shapes: [] },
-          s19_delta: { bg: null, shapes: [] },
-          s20_transport: { bg: null, shapes: [] },
-          s21_demot: { bg: null, shapes: [] },
-          s23_ao: { bg: null, shapes: [] },
-          s26_portes: { bg: null, shapes: [] },
-          s28_assaut: { bg: null, shapes: [] }
+          s14_plan: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s15_aerien: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s16_alpha: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s17_bravo: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s18_charlie: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s19_delta: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s20_transport: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s21_demot: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s23_ao: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s26_portes: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s28_assaut: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 }
         }
       };
     }
 
     let state = createInitialState();
+
+    // Cache d'images chargées pour éviter toute disparition pendant un tracé ou zoom
+    const loadedBgCache = {};
+    function getCachedBgImage(dataUrl, onLoadedCallback = null) {
+      if (!dataUrl) return null;
+      if (loadedBgCache[dataUrl]) {
+        const entry = loadedBgCache[dataUrl];
+        if (entry.complete && entry.naturalWidth > 0) return entry;
+      }
+      const img = new Image();
+      img.onload = () => {
+        loadedBgCache[dataUrl] = img;
+        if (typeof onLoadedCallback === 'function') onLoadedCallback();
+      };
+      img.src = dataUrl;
+      loadedBgCache[dataUrl] = img;
+      return null;
+    }
 
     function saveDraftToStorage() {
       try {
@@ -1236,9 +1297,18 @@
         const parsed = JSON.parse(raw);
         state = Object.assign(createInitialState(), parsed);
         if (parsed.blindSides) state.blindSides = Object.assign(createInitialState().blindSides, parsed.blindSides);
-        if (parsed.canvases) state.canvases = Object.assign(createInitialState().canvases, parsed.canvases);
+        if (parsed.canvases) {
+          const initC = createInitialState().canvases;
+          Object.keys(initC).forEach(k => {
+            state.canvases[k] = Object.assign(initC[k], parsed.canvases[k] || {});
+          });
+        }
         if (!Array.isArray(state.vehicles)) state.vehicles = createInitialState().vehicles;
         if (!Array.isArray(state.personnelArticulation)) state.personnelArticulation = createInitialState().personnelArticulation;
+        state.personnelArticulation.forEach(p => {
+          if (p.secteur === undefined) p.secteur = "";
+          if (p.pointsPart === undefined) p.pointsPart = "";
+        });
         if (!Array.isArray(state.effracH1Photos)) state.effracH1Photos = [null, null];
         if (!Array.isArray(state.effracH2Photos)) state.effracH2Photos = [null, null];
       } catch (e) {}
@@ -1512,18 +1582,18 @@
       saveDraftToStorage();
     }
 
-    function handleSingleSlidePhotoUpload(canvasKey, label, e) {
+    function handleSingleSlidePhotoUpload(canvasKey, e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
-        openCropModal({ canvasKey, label }, ev.target.result);
+        openCropModal({ canvasKey }, ev.target.result);
       };
       reader.readAsDataURL(file);
       e.target.value = '';
     }
 
-    function clearSingleSlidePhoto(canvasKey, label) {
+    function clearSingleSlidePhoto(canvasKey) {
       if (state.canvases[canvasKey]) state.canvases[canvasKey].bg = null;
       if (editors.tactique.currentKey === canvasKey) redrawCanvas('tactique');
       renderSlotPhotoPreviews();
@@ -1547,10 +1617,26 @@
       saveDraftToStorage();
     }
 
+    function sendPhotoToGraphicEditor(arrayKey, slotIdx) {
+      const src = state[arrayKey]?.[slotIdx];
+      if (!src) {
+        alert("Aucune photo présente sur cet emplacement.");
+        return;
+      }
+      state.canvases.s26_portes.bg = src;
+      editors.tactique.currentKey = 's26_portes';
+      const sel = document.getElementById('select-canvas-tactique');
+      if (sel) sel.value = 's26_portes';
+      buildToolbar('tactique');
+      redrawCanvas('tactique');
+      saveDraftToStorage();
+      document.getElementById('stage-tactique').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     function renderSlotPhotoPreviews() {
       const map = [
-        { id: 'prev-aop1', src: state.canvases.s23_ao?.bg, label: 'Aucune photo AO' },
-        { id: 'prev-assautp1', src: state.canvases.s28_assaut?.bg, label: 'Aucune photo Assaut' },
+        { id: 'prev-aop1', src: state.canvases.s23_ao?.bg, label: 'Aucune photo' },
+        { id: 'prev-assautp1', src: state.canvases.s28_assaut?.bg, label: 'Aucune photo' },
         { id: 'prev-h1p1', src: state.effracH1Photos[0], label: 'Photo 1' },
         { id: 'prev-h1p2', src: state.effracH1Photos[1], label: 'Photo 2' },
         { id: 'prev-h2p1', src: state.effracH2Photos[0], label: 'Photo 1' },
@@ -1568,7 +1654,7 @@
     }
 
     // =========================================================================
-    // 5. VÉHICULES, ARTICULATION PAR PERSONNEL, RAME VL & FLÈCHES D'ORDRE
+    // 5. VÉHICULES, ARTICULATION (ORDRE À GAUCHE), AO INDIVIDUEL & RAME VL
     // =========================================================================
     function moveArrayItem(arr, index, delta) {
       const targetIdx = index + delta;
@@ -1586,12 +1672,12 @@
         const tr = document.createElement('tr');
         tr.className = "border-b border-slate-700 bg-slate-900/50";
         tr.innerHTML = `
-          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(v.indicatif)}" onchange="updateVehicle(${idx}, 'indicatif', this.value)" class="w-full bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white font-bold"/></td>
-          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(v.modele)}" onchange="updateVehicle(${idx}, 'modele', this.value)" placeholder="Ex: 5008" class="w-full bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
           <td class="p-1.5 border border-slate-700 text-center whitespace-nowrap">
             <button onclick="moveVehicle(${idx}, -1)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Monter">▲</button>
             <button onclick="moveVehicle(${idx}, 1)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Descendre">▼</button>
           </td>
+          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(v.indicatif)}" onchange="updateVehicle(${idx}, 'indicatif', this.value)" class="w-full bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white font-bold"/></td>
+          <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(v.modele)}" onchange="updateVehicle(${idx}, 'modele', this.value)" placeholder="Ex: 5008" class="w-full bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white"/></td>
           <td class="p-1.5 border border-slate-700 text-center">
             <button onclick="removeVehicleRow(${idx})" class="text-red-400 hover:text-red-300 font-bold px-2">✕</button>
           </td>
@@ -1649,6 +1735,10 @@
         const vlOptions = vehicleNames.map(vn => `<option value="${escapeAttr(vn)}" ${p.vl === vn ? 'selected' : ''}>${escapeHtml(vn)}</option>`).join('');
 
         tr.innerHTML = `
+          <td class="p-1.5 border border-slate-700 text-center whitespace-nowrap">
+            <button onclick="movePersonnel(${idx}, -1)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Monter">▲</button>
+            <button onclick="movePersonnel(${idx}, 1)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Descendre">▼</button>
+          </td>
           <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(p.trig)}" onchange="updatePersonnel(${idx}, 'trig', this.value.toUpperCase())" placeholder="TRI" class="w-20 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white uppercase font-mono font-bold text-center"/></td>
           <td class="p-1.5 border border-slate-700"><input type="text" value="${escapeAttr(p.cell)}" onchange="updatePersonnel(${idx}, 'cell', this.value)" placeholder="Ex: INTER / ASSAUT" class="w-32 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white font-semibold"/></td>
           <td class="p-1.5 border border-slate-700">
@@ -1670,20 +1760,18 @@
           <td class="p-1.5 border border-slate-700 text-center">
             <input type="checkbox" ${p.driver ? 'checked' : ''} onchange="updatePersonnel(${idx}, 'driver', this.checked)" title="Conducteur" class="w-4 h-4 accent-amber-500 cursor-pointer"/>
           </td>
-          <td class="p-1.5 border border-slate-700 text-center whitespace-nowrap">
-            <button onclick="movePersonnel(${idx}, -1)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Monter">▲</button>
-            <button onclick="movePersonnel(${idx}, 1)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Descendre">▼</button>
-          </td>
           <td class="p-1.5 border border-slate-700 text-center">
             <button onclick="removePersonnelRow(${idx})" class="text-red-400 hover:text-red-300 font-bold px-2">✕</button>
           </td>
         `;
         tbody.appendChild(tr);
       });
+      renderAOPersonnelEditor();
     }
 
     function updatePersonnel(idx, key, val) {
       state.personnelArticulation[idx][key] = val;
+      if (key === 'cell' || key === 'type' || key === 'trig') renderAOPersonnelEditor();
       renderRameLivePreview();
       saveDraftToStorage();
     }
@@ -1697,7 +1785,7 @@
 
     function addArticulationRow() {
       const defaultVL = state.vehicles[0] ? state.vehicles[0].indicatif : "VL 1";
-      state.personnelArticulation.push({ trig: "TRI", cell: "INTER / ASSAUT", type: "INTER", func: "", equip: "", vl: defaultVL, driver: false });
+      state.personnelArticulation.push({ trig: "TRI", cell: "INTER / ASSAUT", type: "INTER", func: "", equip: "", vl: defaultVL, driver: false, secteur: "", pointsPart: "" });
       renderArticulationTable();
       renderRameLivePreview();
       saveDraftToStorage();
@@ -1708,6 +1796,38 @@
       renderArticulationTable();
       renderRameLivePreview();
       saveDraftToStorage();
+    }
+
+    function getAOPersonnelIndices() {
+      const indices = [];
+      state.personnelArticulation.forEach((p, idx) => {
+        const cUp = (p.cell || '').toUpperCase();
+        if (p.type === 'AO' || cUp.includes('AO')) indices.push(idx);
+      });
+      return indices;
+    }
+
+    function renderAOPersonnelEditor() {
+      const box = document.getElementById('ao-personnel-editor');
+      if (!box) return;
+      const aoIndices = getAOPersonnelIndices();
+      if (!aoIndices.length) {
+        box.innerHTML = `<div class="text-xs text-slate-400 italic">Aucun personnel affecté à la cellule AO (type Vert ou cellule contenant AO).</div>`;
+        return;
+      }
+      box.innerHTML = aoIndices.map(idx => {
+        const p = state.personnelArticulation[idx];
+        return `
+          <div class="bg-slate-800 border border-slate-700 rounded-lg p-2.5 space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="tri-badge tri-ao text-[11px]">${escapeHtml((p.trig || 'TRI').toUpperCase())}</span>
+              <span class="text-[11px] text-slate-300 font-semibold">${escapeHtml(p.func || 'Personnel AO')}</span>
+            </div>
+            <input type="text" value="${escapeAttr(p.secteur || '')}" oninput="updatePersonnel(${idx}, 'secteur', this.value)" placeholder="Secteur de surveillance :" class="w-full bg-slate-900 border border-slate-600 rounded px-2.5 py-1 text-xs text-white"/>
+            <input type="text" value="${escapeAttr(p.pointsPart || '')}" oninput="updatePersonnel(${idx}, 'pointsPart', this.value)" placeholder="Points particuliers :" class="w-full bg-slate-900 border border-slate-600 rounded px-2.5 py-1 text-xs text-white"/>
+          </div>
+        `;
+      }).join('');
     }
 
     function getRameByVehicle() {
@@ -1813,7 +1933,7 @@
     }
 
     // =========================================================================
-    // 6. LISTES DYNAMIQUES CAT & CNC (AVEC FLÈCHES D'ORDRE)
+    // 6. LISTES DYNAMIQUES CAT & CNC
     // =========================================================================
     function renderListsEditor() {
       ['catList', 'cncList'].forEach(listKey => {
@@ -2039,9 +2159,15 @@
       if (typeof target === 'string') {
         const key = editors[target].currentKey;
         state.canvases[key].bg = dataUrl;
+        state.canvases[key].viewZoom = 1;
+        state.canvases[key].viewPanX = 0;
+        state.canvases[key].viewPanY = 0;
         redrawCanvas(target);
       } else if (target && target.canvasKey) {
         state.canvases[target.canvasKey].bg = dataUrl;
+        state.canvases[target.canvasKey].viewZoom = 1;
+        state.canvases[target.canvasKey].viewPanX = 0;
+        state.canvases[target.canvasKey].viewPanY = 0;
         if (editors.tactique.currentKey === target.canvasKey) redrawCanvas('tactique');
         renderSlotPhotoPreviews();
       } else if (target && target.targetArray) {
@@ -2060,7 +2186,7 @@
       out.height = Math.round(box.h);
       const ctx = out.getContext('2d');
       ctx.drawImage(img, box.x, box.y, box.w, box.h, 0, 0, out.width, out.height);
-      applyCroppedDataUrl(out.toDataURL('image/jpeg', 0.9));
+      applyCroppedDataUrl(out.toDataURL('image/jpeg', 0.92));
     }
 
     function useFullUncroppedImage() {
@@ -2069,11 +2195,41 @@
     }
 
     // =========================================================================
-    // 8. ATELIER GRAPHIQUE (ANNOTATIONS, PIONS EFFRAC/ASSAUT/AO & LEVÉE)
+    // 8. ATELIER GRAPHIQUE (ZOOM/PAN, SÉLECTION/DÉPLACEMENT/ROTATION, PIONS)
     // =========================================================================
     const editors = {
-      terrain: { currentKey: 's14_plan', tool: 'arrow', color: '#ef4444', lineWidth: 4, fontSize: 18, drawing: false, movingPinIdx: -1, startX: 0, startY: 0, tempShape: null },
-      tactique: { currentKey: 's23_ao', tool: 'arrow', color: '#ef4444', lineWidth: 4, fontSize: 18, drawing: false, movingPinIdx: -1, startX: 0, startY: 0, tempShape: null }
+      terrain: {
+        currentKey: 's14_plan',
+        tool: 'select',
+        color: '#ef4444',
+        lineWidth: 4,
+        fontSize: 18,
+        drawing: false,
+        panning: false,
+        draggingShapeIdx: -1,
+        selectedShapeIdx: -1,
+        startX: 0,
+        startY: 0,
+        lastPanX: 0,
+        lastPanY: 0,
+        tempShape: null
+      },
+      tactique: {
+        currentKey: 's23_ao',
+        tool: 'select',
+        color: '#ef4444',
+        lineWidth: 4,
+        fontSize: 18,
+        drawing: false,
+        panning: false,
+        draggingShapeIdx: -1,
+        selectedShapeIdx: -1,
+        startX: 0,
+        startY: 0,
+        lastPanX: 0,
+        lastPanY: 0,
+        tempShape: null
+      }
     };
 
     function isGraphicSlideFilled(key) {
@@ -2085,11 +2241,48 @@
       return hasBg || hasShapes;
     }
 
+    function adjustZoom(group, delta) {
+      const key = editors[group].currentKey;
+      const cData = state.canvases[key];
+      const nextZ = Math.max(0.5, Math.min(3.5, Number(((cData.viewZoom || 1) + delta).toFixed(2))));
+      cData.viewZoom = nextZ;
+      redrawCanvas(group);
+      buildToolbar(group);
+      saveDraftToStorage();
+    }
+
+    function resetZoomPan(group) {
+      const key = editors[group].currentKey;
+      const cData = state.canvases[key];
+      cData.viewZoom = 1;
+      cData.viewPanX = 0;
+      cData.viewPanY = 0;
+      redrawCanvas(group);
+      buildToolbar(group);
+      saveDraftToStorage();
+    }
+
+    function rotateSelectedShape(group, degDelta) {
+      const ed = editors[group];
+      const key = ed.currentKey;
+      const shapes = state.canvases[key].shapes;
+      if (ed.selectedShapeIdx < 0 || ed.selectedShapeIdx >= shapes.length) {
+        alert("Cliquez d'abord sur une forme ou un pion pour le sélectionner.");
+        return;
+      }
+      const s = shapes[ed.selectedShapeIdx];
+      s.rotation = ((s.rotation || 0) + degDelta) % 360;
+      redrawCanvas(group);
+      saveDraftToStorage();
+    }
+
     function buildToolbar(group) {
       const ed = editors[group];
+      const key = ed.currentKey;
+      const zoomPct = Math.round((state.canvases[key]?.viewZoom || 1) * 100);
       const container = document.getElementById(`toolbar-${group}`);
       container.innerHTML = `
-        <div class="flex flex-wrap items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-700 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-900 p-2.5 rounded-lg border border-slate-700 text-xs">
           <label class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-500 rounded font-bold text-white cursor-pointer">
             🖼️ Importer Image
             <input type="file" accept="image/*" class="hidden" onchange="uploadCanvasBg('${group}', event)" />
@@ -2098,29 +2291,39 @@
 
           <div class="h-5 w-px bg-slate-700 mx-0.5 hidden sm:block"></div>
 
-          <button onclick="setTool('${group}','arrow')" class="px-2.5 py-1.5 rounded font-semibold ${ed.tool==='arrow'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">↗ Flèche</button>
-          <button onclick="setTool('${group}','line')" class="px-2.5 py-1.5 rounded font-semibold ${ed.tool==='line'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">╱ Trait / Mur</button>
-          <button onclick="setTool('${group}','rect')" class="px-2.5 py-1.5 rounded font-semibold ${ed.tool==='rect'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">▭ Rectangle</button>
-          <button onclick="setTool('${group}','circle')" class="px-2.5 py-1.5 rounded font-semibold ${ed.tool==='circle'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">◯ Cercle / Ovale</button>
-          <button onclick="setTool('${group}','text')" class="px-2.5 py-1.5 rounded font-semibold ${ed.tool==='text'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">T Texte</button>
+          <button onclick="setTool('${group}','select')" class="px-2 py-1.5 rounded font-semibold ${ed.tool==='select'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}" title="Sélectionner et déplacer">✋ Déplacer</button>
+          <button onclick="setTool('${group}','pan')" class="px-2 py-1.5 rounded font-semibold ${ed.tool==='pan'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}" title="Déplacer la vue">✥ Vue</button>
+          <button onclick="setTool('${group}','arrow')" class="px-2 py-1.5 rounded font-semibold ${ed.tool==='arrow'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">↗ Flèche</button>
+          <button onclick="setTool('${group}','line')" class="px-2 py-1.5 rounded font-semibold ${ed.tool==='line'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">╱ Trait</button>
+          <button onclick="setTool('${group}','rect')" class="px-2 py-1.5 rounded font-semibold ${ed.tool==='rect'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">▭ Rect.</button>
+          <button onclick="setTool('${group}','circle')" class="px-2 py-1.5 rounded font-semibold ${ed.tool==='circle'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">◯ Cercle</button>
+          <button onclick="setTool('${group}','text')" class="px-2 py-1.5 rounded font-semibold ${ed.tool==='text'?'bg-amber-500 text-black':'bg-slate-800 text-slate-200'}">T Texte</button>
 
           <div class="h-5 w-px bg-slate-700 mx-0.5 hidden sm:block"></div>
 
-          <button onclick="placeRolePinsOnCanvas('${group}', 'EFFRAC')" class="px-2.5 py-1.5 rounded font-bold bg-gray-600 hover:bg-gray-500 text-white">📍 EFFRAC</button>
-          <button onclick="placeRolePinsOnCanvas('${group}', 'ASSAUT')" class="px-2.5 py-1.5 rounded font-bold bg-blue-700 hover:bg-blue-600 text-white">📍 ASSAUT</button>
-          <button onclick="placeRolePinsOnCanvas('${group}', 'AO')" class="px-2.5 py-1.5 rounded font-bold bg-emerald-700 hover:bg-emerald-600 text-white">📍 AO</button>
+          <button onclick="placeRolePinsOnCanvas('${group}', 'EFFRAC')" class="px-2 py-1.5 rounded font-bold bg-gray-600 hover:bg-gray-500 text-white">📍 EFFRAC</button>
+          <button onclick="placeRolePinsOnCanvas('${group}', 'ASSAUT')" class="px-2 py-1.5 rounded font-bold bg-blue-700 hover:bg-blue-600 text-white">📍 ASSAUT</button>
+          <button onclick="placeRolePinsOnCanvas('${group}', 'AO')" class="px-2 py-1.5 rounded font-bold bg-emerald-700 hover:bg-emerald-600 text-white">📍 AO</button>
 
           <div class="h-5 w-px bg-slate-700 mx-0.5 hidden sm:block"></div>
+
+          <button onclick="rotateSelectedShape('${group}', -15)" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Pivoter -15°">↺</button>
+          <button onclick="rotateSelectedShape('${group}', 15)" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Pivoter +15°">↻</button>
+
+          <button onclick="adjustZoom('${group}', -0.2)" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Zoom arrière">−</button>
+          <span class="px-1.5 py-1 text-[11px] font-mono text-amber-300">${zoomPct}%</span>
+          <button onclick="adjustZoom('${group}', 0.2)" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Zoom avant">+</button>
+          <button onclick="resetZoomPan('${group}')" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 rounded text-[11px] text-slate-300" title="Réinitialiser zoom/vue">1:1</button>
 
           <input type="color" value="${ed.color}" onchange="editors['${group}'].color = this.value" title="Couleur" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
           <select onchange="editors['${group}'].fontSize = parseInt(this.value)" class="bg-slate-800 border border-slate-600 rounded px-1.5 py-1 text-white" title="Taille texte">
-            <option value="14" ${ed.fontSize===14?'selected':''}>Texte S</option>
-            <option value="18" ${ed.fontSize===18?'selected':''}>Texte M</option>
-            <option value="26" ${ed.fontSize===26?'selected':''}>Texte L</option>
+            <option value="14" ${ed.fontSize===14?'selected':''}>S</option>
+            <option value="18" ${ed.fontSize===18?'selected':''}>M</option>
+            <option value="26" ${ed.fontSize===26?'selected':''}>L</option>
           </select>
 
-          <button onclick="undoShape('${group}')" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200">↩ Annuler</button>
-          <button onclick="clearCanvasAll('${group}')" class="px-2.5 py-1.5 bg-red-900/60 hover:bg-red-800 rounded text-red-200">🗑️ Vider</button>
+          <button onclick="undoShape('${group}')" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200">↩</button>
+          <button onclick="clearCanvasAll('${group}')" class="px-2 py-1.5 bg-red-900/60 hover:bg-red-800 rounded text-red-200">🗑️</button>
         </div>
       `;
     }
@@ -2132,6 +2335,7 @@
 
     function selectCanvasKey(group, key) {
       editors[group].currentKey = key;
+      editors[group].selectedShapeIdx = -1;
       buildToolbar(group);
       updateTerrainExtraFields();
       redrawCanvas(group);
@@ -2171,7 +2375,7 @@
           </div>
         `;
       } else {
-        box.innerHTML = `<p class="text-xs text-slate-400 col-span-full">Astuce : Utilisez l'outil <strong>Trait / Mur</strong> et <strong>Rectangle</strong> sur la grille blanche pour dessiner un plan d'intérieur à la levée.</p>`;
+        box.innerHTML = `<p class="text-xs text-slate-400 col-span-full">Astuce : Utilisez <strong>Trait</strong> ou <strong>Rect.</strong> pour tracer, <strong>↺ / ↻</strong> pour pivoter la forme sélectionnée, et <strong>− / +</strong> pour zoomer.</p>`;
       }
     }
 
@@ -2206,9 +2410,11 @@
           pinColor,
           text: tri,
           x: 110 + idx * 92,
-          y: baseY
+          y: baseY,
+          rotation: 0
         });
       });
+      editors[group].selectedShapeIdx = cData.shapes.length - 1;
       redrawCanvas(group);
       saveDraftToStorage();
     }
@@ -2216,6 +2422,7 @@
     function undoShape(group) {
       const key = editors[group].currentKey;
       state.canvases[key].shapes.pop();
+      editors[group].selectedShapeIdx = -1;
       redrawCanvas(group);
       saveDraftToStorage();
     }
@@ -2224,101 +2431,192 @@
       const key = editors[group].currentKey;
       state.canvases[key].bg = null;
       state.canvases[key].shapes = [];
+      state.canvases[key].viewZoom = 1;
+      state.canvases[key].viewPanX = 0;
+      state.canvases[key].viewPanY = 0;
+      editors[group].selectedShapeIdx = -1;
       if (state.blindSides[key] !== undefined) state.blindSides[key] = false;
       updateTerrainExtraFields();
+      buildToolbar(group);
       redrawCanvas(group);
       renderSlotPhotoPreviews();
       saveDraftToStorage();
+    }
+
+    function getShapeCenter(s) {
+      if (s.type === 'role_pin' || s.type === 'ao_pin' || s.type === 'text') {
+        return { x: s.x, y: s.y };
+      }
+      return { x: ((s.x1 || 0) + (s.x2 || 0)) / 2, y: ((s.y1 || 0) + (s.y2 || 0)) / 2 };
+    }
+
+    function translateShape(s, dx, dy) {
+      if (s.type === 'role_pin' || s.type === 'ao_pin' || s.type === 'text') {
+        s.x = (s.x || 0) + dx;
+        s.y = (s.y || 0) + dy;
+      } else {
+        s.x1 = (s.x1 || 0) + dx;
+        s.y1 = (s.y1 || 0) + dy;
+        s.x2 = (s.x2 || 0) + dx;
+        s.y2 = (s.y2 || 0) + dy;
+      }
+    }
+
+    function hitTestShapes(shapes, worldPos) {
+      for (let i = shapes.length - 1; i >= 0; i--) {
+        const s = shapes[i];
+        const center = getShapeCenter(s);
+        const rad = ((s.rotation || 0) * Math.PI) / 180;
+        const cos = Math.cos(-rad);
+        const sin = Math.sin(-rad);
+        const rx = center.x + (worldPos.x - center.x) * cos - (worldPos.y - center.y) * sin;
+        const ry = center.y + (worldPos.x - center.x) * sin + (worldPos.y - center.y) * cos;
+
+        if (s.type === 'role_pin' || s.type === 'ao_pin') {
+          if (Math.abs(rx - s.x) <= 36 && Math.abs(ry - s.y) <= 22) return i;
+        } else if (s.type === 'text') {
+          if (Math.abs(rx - (s.x + 35)) <= 50 && Math.abs(ry - (s.y - 8)) <= 22) return i;
+        } else {
+          const minX = Math.min(s.x1, s.x2) - 14;
+          const maxX = Math.max(s.x1, s.x2) + 14;
+          const minY = Math.min(s.y1, s.y2) - 14;
+          const maxY = Math.max(s.y1, s.y2) + 14;
+          if (rx >= minX && rx <= maxX && ry >= minY && ry <= maxY) return i;
+        }
+      }
+      return -1;
     }
 
     function setupCanvasInteractions(group) {
       const canvas = document.getElementById(`canvas-${group}`);
       const ed = editors[group];
 
-      function getCoords(evt) {
+      function getScreenCoords(evt) {
         const rect = canvas.getBoundingClientRect();
         const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
         const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-        const scaleX = canvas.width / rect.width;
-        const scaleY = canvas.height / rect.height;
         return {
-          x: (clientX - rect.left) * scaleX,
-          y: (clientY - rect.top) * scaleY
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      function screenToWorld(screenPos, cData) {
+        const z = cData.viewZoom || 1;
+        const px = cData.viewPanX || 0;
+        const py = cData.viewPanY || 0;
+        return {
+          x: (screenPos.x - px) / z,
+          y: (screenPos.y - py) / z
         };
       }
 
       const startDraw = (evt) => {
         evt.preventDefault();
-        const pos = getCoords(evt);
         const key = ed.currentKey;
-        const shapes = state.canvases[key].shapes;
+        const cData = state.canvases[key];
+        const sPos = getScreenCoords(evt);
+        const wPos = screenToWorld(sPos, cData);
 
-        for (let i = shapes.length - 1; i >= 0; i--) {
-          const s = shapes[i];
-          if ((s.type === 'role_pin' || s.type === 'ao_pin') && Math.hypot(pos.x - s.x, pos.y - s.y) <= 34) {
-            ed.movingPinIdx = i;
-            return;
+        if (ed.tool === 'pan') {
+          ed.panning = true;
+          ed.startX = sPos.x;
+          ed.startY = sPos.y;
+          ed.lastPanX = cData.viewPanX || 0;
+          ed.lastPanY = cData.viewPanY || 0;
+          return;
+        }
+
+        if (ed.tool === 'select') {
+          const hitIdx = hitTestShapes(cData.shapes, wPos);
+          ed.selectedShapeIdx = hitIdx;
+          if (hitIdx >= 0) {
+            ed.draggingShapeIdx = hitIdx;
+            ed.startX = wPos.x;
+            ed.startY = wPos.y;
           }
-          if (s.type === 'text' && Math.hypot(pos.x - (s.x + 30), pos.y - (s.y - 8)) <= 36) {
-            ed.movingPinIdx = i;
-            return;
-          }
+          redrawCanvas(group);
+          return;
         }
 
         if (ed.tool === 'text') {
           const txt = prompt("Texte tactique à inscrire :");
           if (txt && txt.trim()) {
-            shapes.push({
+            cData.shapes.push({
               type: 'text',
               text: txt.trim(),
-              x: pos.x,
-              y: pos.y,
+              x: wPos.x,
+              y: wPos.y,
               color: ed.color,
-              fontSize: ed.fontSize
+              fontSize: ed.fontSize,
+              rotation: 0
             });
+            ed.selectedShapeIdx = cData.shapes.length - 1;
             redrawCanvas(group);
             saveDraftToStorage();
           }
           return;
         }
+
         ed.drawing = true;
-        ed.startX = pos.x;
-        ed.startY = pos.y;
+        ed.startX = wPos.x;
+        ed.startY = wPos.y;
         ed.tempShape = {
           type: ed.tool,
-          x1: pos.x,
-          y1: pos.y,
-          x2: pos.x,
-          y2: pos.y,
+          x1: wPos.x,
+          y1: wPos.y,
+          x2: wPos.x,
+          y2: wPos.y,
           color: ed.color,
-          lineWidth: ed.lineWidth
+          lineWidth: ed.lineWidth,
+          rotation: 0
         };
       };
 
       const moveDraw = (evt) => {
         const key = ed.currentKey;
-        if (ed.movingPinIdx >= 0) {
+        const cData = state.canvases[key];
+        const sPos = getScreenCoords(evt);
+
+        if (ed.panning) {
           evt.preventDefault();
-          const pos = getCoords(evt);
-          const item = state.canvases[key].shapes[ed.movingPinIdx];
-          if (item) {
-            item.x = pos.x;
-            item.y = pos.y;
+          cData.viewPanX = ed.lastPanX + (sPos.x - ed.startX);
+          cData.viewPanY = ed.lastPanY + (sPos.y - ed.startY);
+          redrawCanvas(group);
+          return;
+        }
+
+        const wPos = screenToWorld(sPos, cData);
+
+        if (ed.draggingShapeIdx >= 0) {
+          evt.preventDefault();
+          const dx = wPos.x - ed.startX;
+          const dy = wPos.y - ed.startY;
+          const shape = cData.shapes[ed.draggingShapeIdx];
+          if (shape) {
+            translateShape(shape, dx, dy);
+            ed.startX = wPos.x;
+            ed.startY = wPos.y;
             redrawCanvas(group);
           }
           return;
         }
+
         if (!ed.drawing || !ed.tempShape) return;
         evt.preventDefault();
-        const pos = getCoords(evt);
-        ed.tempShape.x2 = pos.x;
-        ed.tempShape.y2 = pos.y;
+        ed.tempShape.x2 = wPos.x;
+        ed.tempShape.y2 = wPos.y;
         redrawCanvas(group, ed.tempShape);
       };
 
       const endDraw = () => {
-        if (ed.movingPinIdx >= 0) {
-          ed.movingPinIdx = -1;
+        if (ed.panning) {
+          ed.panning = false;
+          saveDraftToStorage();
+          return;
+        }
+        if (ed.draggingShapeIdx >= 0) {
+          ed.draggingShapeIdx = -1;
           saveDraftToStorage();
           return;
         }
@@ -2326,6 +2624,7 @@
         ed.drawing = false;
         const key = ed.currentKey;
         state.canvases[key].shapes.push(ed.tempShape);
+        ed.selectedShapeIdx = state.canvases[key].shapes.length - 1;
         ed.tempShape = null;
         redrawCanvas(group);
         saveDraftToStorage();
@@ -2355,12 +2654,30 @@
       }
     });
 
-    function renderShapesToCtx(ctx, w, h, cData, extraShape = null) {
+    function renderShapesToCtx(ctx, w, h, cData, extraShape = null, selectedIdx = -1, applyTransform = true) {
+      ctx.save();
       ctx.clearRect(0, 0, w, h);
+
+      if (applyTransform) {
+        const z = cData.viewZoom || 1;
+        const px = cData.viewPanX || 0;
+        const py = cData.viewPanY || 0;
+        ctx.translate(px, py);
+        ctx.scale(z, z);
+      }
+
       const drawAll = () => {
         const list = extraShape ? [...cData.shapes, extraShape] : cData.shapes;
-        list.forEach(s => {
+        list.forEach((s, idx) => {
           ctx.save();
+          const center = getShapeCenter(s);
+          const rotRad = ((s.rotation || 0) * Math.PI) / 180;
+          if (rotRad) {
+            ctx.translate(center.x, center.y);
+            ctx.rotate(rotRad);
+            ctx.translate(-center.x, -center.y);
+          }
+
           ctx.strokeStyle = s.color || '#ef4444';
           ctx.fillStyle = s.color || '#ef4444';
           ctx.lineWidth = s.lineWidth || 4;
@@ -2397,7 +2714,7 @@
           } else if (s.type === 'text') {
             ctx.font = `bold ${s.fontSize || 18}px Arial, sans-serif`;
             const metrics = ctx.measureText(s.text);
-            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.fillStyle = 'rgba(255,255,255,0.88)';
             ctx.fillRect(s.x - 4, s.y - (s.fontSize || 18), metrics.width + 8, (s.fontSize || 18) + 6);
             ctx.fillStyle = s.color || '#ef4444';
             ctx.fillText(s.text, s.x, s.y);
@@ -2415,20 +2732,44 @@
             ctx.textBaseline = 'middle';
             ctx.fillText(s.text, s.x, s.y);
           }
+
+          // Repère visuel de sélection sur l'éditeur
+          if (applyTransform && idx === selectedIdx) {
+            ctx.strokeStyle = '#0ea5e9';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 4]);
+            if (s.type === 'role_pin' || s.type === 'ao_pin') {
+              ctx.strokeRect(s.x - 35, s.y - 19, 70, 38);
+            } else if (s.type === 'text') {
+              ctx.strokeRect(s.x - 6, s.y - (s.fontSize || 18) - 2, 110, (s.fontSize || 18) + 10);
+            } else {
+              const minX = Math.min(s.x1, s.x2) - 8;
+              const minY = Math.min(s.y1, s.y2) - 8;
+              ctx.strokeRect(minX, minY, Math.abs(s.x2 - s.x1) + 16, Math.abs(s.y2 - s.y1) + 16);
+            }
+            ctx.setLineDash([]);
+          }
+
           ctx.restore();
         });
       };
 
       if (cData.bg) {
-        const img = new Image();
-        img.onload = () => {
-          ctx.drawImage(img, 0, 0, w, h);
-          drawAll();
-        };
-        img.src = cData.bg;
-      } else {
-        drawAll();
+        const cachedImg = getCachedBgImage(cData.bg, () => {
+          redrawCanvas('terrain');
+          redrawCanvas('tactique');
+          document.querySelectorAll(`canvas[data-slide-canvas]`).forEach(cvs => {
+            const k = cvs.getAttribute('data-slide-canvas');
+            renderShapesToCtx(cvs.getContext('2d'), 960, 540, state.canvases[k], null, -1, true);
+          });
+        });
+        if (cachedImg) {
+          ctx.drawImage(cachedImg, 0, 0, w, h);
+        }
       }
+
+      drawAll();
+      ctx.restore();
     }
 
     function redrawCanvas(group, extraShape = null) {
@@ -2437,8 +2778,8 @@
       canvas.width = 960;
       canvas.height = 540;
       const ctx = canvas.getContext('2d');
-      const key = editors[group].currentKey;
-      renderShapesToCtx(ctx, 960, 540, state.canvases[key], extraShape);
+      const ed = editors[group];
+      renderShapesToCtx(ctx, 960, 540, state.canvases[ed.currentKey], extraShape, ed.selectedShapeIdx, true);
     }
 
     // =========================================================================
@@ -2615,6 +2956,19 @@
       const radioLine = getFormattedRadioString();
 
       const rameByVehicle = getRameByVehicle();
+      const aoIndices = getAOPersonnelIndices();
+      const aoIndivHTML = aoIndices.length
+        ? aoIndices.map(idx => {
+            const p = state.personnelArticulation[idx];
+            return `
+              <div class="p-1.5 bg-emerald-50 border border-emerald-300 rounded text-[11px] space-y-0.5">
+                <div class="font-black text-emerald-950">${escapeHtml((p.trig || 'TRI').toUpperCase())}</div>
+                <div class="editable-field" contenteditable="true"><strong>Secteur de surveillance :</strong> ${escapeHtml(p.secteur || '...')}</div>
+                <div class="editable-field" contenteditable="true"><strong>Points particuliers :</strong> ${escapeHtml(p.pointsPart || '...')}</div>
+              </div>
+            `;
+          }).join('')
+        : `<div class="text-[11px] text-slate-500 italic">Aucun personnel AO</div>`;
 
       const rawSlides = [
         // GARDE
@@ -2782,22 +3136,21 @@
           <div class="slide-body">${renderGraphicSlideBody('s21_demot', state.demotAddr)}</div>
         </div>
         ` : '',
-        // CELLULE AO (AVANT EFFRACTION : CDM SOUS CDG, CADRE PHOTO ÉLARGI, 1 PHOTO ANNOTÉE)
+        // CELLULE AO (AVANT EFFRACTION : CDM SOUS CDG, CONSIGNES INDIVIDUELLES + CELLULE, CADRE PHOTO ÉLARGI)
         `
         <div class="slide-wrapper">
           <div class="slide-header"><span>CELLULE AO</span><span class="slide-sub">SURVEILLANCE & DISPOSITIF</span></div>
           <div class="slide-body justify-between gap-3">
             <div class="grid grid-cols-12 gap-3 flex-1 min-h-0">
-              <div class="col-span-5 flex flex-col justify-between gap-2 text-xs">
-                <div class="space-y-1.5">
+              <div class="col-span-5 flex flex-col justify-between gap-1.5 text-[11px] overflow-y-auto">
+                <div class="space-y-1">
                   <div class="editable-field" contenteditable="true"><strong>Mission :</strong> ${escapeHtml(state.aoMission || '...')}</div>
-                  <div class="editable-field" contenteditable="true"><strong>Secteur de surveillance :</strong> ${escapeHtml(state.aoSecteur || '...')}</div>
-                  <div class="editable-field" contenteditable="true"><strong>Points particuliers :</strong> ${escapeHtml(state.aoPointsParticuliers || '...')}</div>
+                  <div class="space-y-1">${aoIndivHTML}</div>
                   <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Conduite à tenir :</strong> ${escapeHtml(state.aoCAT || '...')}</div>
                 </div>
-                <div class="space-y-1.5">
-                  <div class="p-2 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDG :</strong> ${escapeHtml(state.aoPlaceCDG || '...')}</div>
-                  <div class="p-2 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDM :</strong> ${escapeHtml(state.aoPlaceCDM || '...')}</div>
+                <div class="space-y-1 pt-1">
+                  <div class="p-1.5 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDG :</strong> ${escapeHtml(state.aoPlaceCDG || '...')}</div>
+                  <div class="p-1.5 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDM :</strong> ${escapeHtml(state.aoPlaceCDM || '...')}</div>
                 </div>
               </div>
 
@@ -2893,7 +3246,7 @@
       document.querySelectorAll('canvas[data-slide-canvas]').forEach(cvs => {
         const key = cvs.getAttribute('data-slide-canvas');
         const ctx = cvs.getContext('2d');
-        renderShapesToCtx(ctx, 960, 540, state.canvases[key]);
+        renderShapesToCtx(ctx, 960, 540, state.canvases[key], null, -1, true);
       });
 
       populateJumpSelect(totalCount);
@@ -2903,7 +3256,7 @@
     // =========================================================================
     // 10. NAVIGATION ONGLETS, MODES & EXPORT PDF
     // =========================================================================
-    function showTab(index) {
+    function applyTabInternal(index, recordHistory = true) {
       stopDictation();
       document.querySelectorAll('.tab-panel').forEach((panel, i) => {
         panel.classList.toggle('hidden', i !== index);
@@ -2919,14 +3272,20 @@
       });
       if (index === 2) redrawCanvas('terrain');
       if (index === 3) {
+        renderAOPersonnelEditor();
         renderRameLivePreview();
         renderSlotPhotoPreviews();
         redrawCanvas('tactique');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (recordHistory) pushNavHistory('edit', index);
     }
 
-    function switchMode(mode) {
+    function showTab(index) {
+      applyTabInternal(index, true);
+    }
+
+    function applyModeInternal(mode, recordHistory = true) {
       stopDictation();
       const editor = document.getElementById('editor-section');
       const preview = document.getElementById('preview-section');
@@ -2942,13 +3301,19 @@
         btnPrev.className = "flex-1 px-3 py-1.5 rounded-md text-xs font-bold bg-blue-600 text-white transition";
         btnEdit.className = "flex-1 px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition";
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (recordHistory) pushNavHistory('preview', currentNavState.tab);
       } else {
         preview.classList.add('hidden');
         editor.classList.remove('hidden');
         nav.classList.remove('hidden');
         btnEdit.className = "flex-1 px-3 py-1.5 rounded-md text-xs font-bold bg-blue-600 text-white transition";
         btnPrev.className = "flex-1 px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition";
+        if (recordHistory) pushNavHistory('edit', currentNavState.tab);
       }
+    }
+
+    function switchMode(mode) {
+      applyModeInternal(mode, true);
     }
 
     function triggerPrintPDF() {
@@ -2965,6 +3330,7 @@
       bindInputs();
       renderVehiclesTable();
       renderArticulationTable();
+      renderAOPersonnelEditor();
       renderRameLivePreview();
       bindRadioControls();
       renderListsEditor();
@@ -2992,6 +3358,9 @@
       setupCropInteractions();
       setupCanvasInteractions('terrain');
       setupCanvasInteractions('tactique');
+      try {
+        history.replaceState({ mode: 'edit', tab: 0 }, '', '');
+      } catch (e) {}
     });
   </script>
 </body>
