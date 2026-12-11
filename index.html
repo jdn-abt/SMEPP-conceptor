@@ -141,6 +141,26 @@
       outline: 2.5px solid #2563eb;
     }
 
+    .preview-move-mode .editable-field {
+      cursor: grab !important;
+      outline: 2px dashed #f59e0b !important;
+      background-color: rgba(245, 158, 11, 0.08);
+    }
+    .preview-move-mode .editable-field:active {
+      cursor: grabbing !important;
+    }
+
+    .preview-media-item {
+      cursor: pointer;
+      transition: outline 0.12s;
+    }
+    .preview-media-item:hover {
+      outline: 2px dashed #2563eb;
+    }
+    .preview-media-selected {
+      outline: 3px solid #ef4444 !important;
+    }
+
     /* Badges Trigrammes Tactiques */
     .tri-badge {
       display: inline-flex;
@@ -232,7 +252,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .editable-field:hover, .editable-field:focus {
+      .editable-field:hover, .editable-field:focus, .preview-media-item:hover, .preview-media-selected {
         outline: none !important;
         background: transparent !important;
       }
@@ -286,7 +306,7 @@
     </div>
   </header>
 
-  <!-- BARRE DE NAVIGATION COLLANTE DES SECTIONS (SANS ONGLET PARAMÈTRES) -->
+  <!-- BARRE DE NAVIGATION COLLANTE DES SECTIONS -->
   <nav id="sticky-nav" class="px-3 py-2">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
       <div id="section-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
@@ -597,7 +617,7 @@
         </div>
       </div>
 
-      <!-- Tableau Articulation : Ordre tout à gauche, 1 ligne par personnel, menu déroulant cellule + AUTRE modifiable -->
+      <!-- Tableau Articulation -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
           <div>
@@ -1036,13 +1056,13 @@
       <div class="flex items-center justify-between border-b border-slate-700 pb-2">
         <div>
           <h3 class="text-sm sm:text-base font-extrabold text-white uppercase">Recadrer l'image</h3>
-          <p class="text-[11px] text-slate-400">Glissez à l'intérieur du cadre pour le déplacer, ou tirez les poignées blanches pour ajuster la zone.</p>
+          <p class="text-[11px] text-slate-400">Glissez le cadre pour ajuster la zone, ou tirez les poignées blanches.</p>
         </div>
         <button onclick="closeCropModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
       </div>
 
-      <div class="flex-1 flex items-center justify-center bg-slate-950 rounded-lg p-2 overflow-hidden min-h-[240px]">
-        <canvas id="crop-canvas" class="max-w-full max-h-[58vh] touch-none cursor-move border border-slate-600"></canvas>
+      <div class="flex-1 flex items-center justify-center bg-white rounded-lg p-2 overflow-hidden min-h-[240px]">
+        <canvas id="crop-canvas" class="max-w-full max-h-[58vh] touch-none cursor-move border border-slate-300"></canvas>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-700">
@@ -1067,7 +1087,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-sm font-extrabold text-white uppercase tracking-wide">Visualisation & Retouches avant extraction</h2>
-          <p class="text-[11px] text-slate-400">Cliquez directement sur un texte de diapositive pour le corriger avant génération du PDF paysage.</p>
+          <p class="text-[11px] text-slate-400">Cliquez sur un texte pour le modifier, ou activez le déplacement de texte / retouche d'image.</p>
         </div>
         <div class="flex items-center gap-1.5">
           <button onclick="stepSlide(-1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200" title="Slide précédente">◀</button>
@@ -1076,6 +1096,20 @@
           </select>
           <button onclick="stepSlide(1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200" title="Slide suivante">▶</button>
         </div>
+      </div>
+
+      <!-- Barre d'outils de retouche sur les slides (Textes & Images) -->
+      <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800 text-xs">
+        <button id="btn-toggle-text-move" onclick="toggleTextMoveMode()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-amber-300">
+          ✥ Déplacer textes : OFF
+        </button>
+
+        <div class="h-5 w-px bg-slate-700 mx-0.5 hidden sm:block"></div>
+
+        <button onclick="adjustSelectedPreviewMediaScale(-0.1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-white" title="Rétrécir l'image sélectionnée">Image −</button>
+        <button onclick="adjustSelectedPreviewMediaScale(0.1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-white" title="Agrandir l'image sélectionnée">Image +</button>
+        <button onclick="cropSelectedPreviewMedia()" class="px-2.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 font-bold text-white" title="Rogner l'image sélectionnée">✂ Rogner image</button>
+        <button onclick="resetSelectedPreviewMedia()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300" title="Réinitialiser position, taille et rognage de l'image">↺ Reset image</button>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
@@ -1092,7 +1126,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v20';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v21';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
@@ -1283,7 +1317,8 @@
       return null;
     }
 
-    function drawImageProportionally(ctx, img, w, h) {
+    // Remplit le cadre sans bandes noires en conservant les proportions (cover)
+    function drawImageWithoutBlackBars(ctx, img, w, h) {
       const natW = img.naturalWidth || img.width || w;
       const natH = img.naturalHeight || img.height || h;
       const imgRatio = natW / natH;
@@ -1294,11 +1329,11 @@
       let offsetY = 0;
 
       if (imgRatio > canvasRatio) {
-        drawH = w / imgRatio;
-        offsetY = (h - drawH) / 2;
-      } else {
         drawW = h * imgRatio;
         offsetX = (w - drawW) / 2;
+      } else {
+        drawH = w / imgRatio;
+        offsetY = (h - drawH) / 2;
       }
       ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
     }
@@ -2192,7 +2227,7 @@
     }
 
     // =========================================================================
-    // 7. MODULE DE RECADRAGE D'IMAGE (CROP MODAL)
+    // 7. MODULE DE RECADRAGE D'IMAGE (CROP MODAL SANS BANDES NOIRES)
     // =========================================================================
     const cropState = {
       target: null,
@@ -2247,29 +2282,16 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
 
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
       ctx.fillRect(0, 0, canvas.width, box.y);
       ctx.fillRect(0, box.y + box.h, canvas.width, canvas.height - (box.y + box.h));
       ctx.fillRect(0, box.y, box.x, box.h);
       ctx.fillRect(box.x + box.w, box.y, canvas.width - (box.x + box.w), box.h);
 
       const lw = Math.max(2, Math.round(canvas.width / 350));
-      ctx.strokeStyle = '#3b82f6';
+      ctx.strokeStyle = '#2563eb';
       ctx.lineWidth = lw;
       ctx.strokeRect(box.x, box.y, box.w, box.h);
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-      ctx.lineWidth = Math.max(1, lw / 2);
-      ctx.beginPath();
-      ctx.moveTo(box.x + box.w / 3, box.y);
-      ctx.lineTo(box.x + box.w / 3, box.y + box.h);
-      ctx.moveTo(box.x + (2 * box.w) / 3, box.y);
-      ctx.lineTo(box.x + (2 * box.w) / 3, box.y + box.h);
-      ctx.moveTo(box.x, box.y + box.h / 3);
-      ctx.lineTo(box.x + box.w, box.y + box.h / 3);
-      ctx.moveTo(box.x, box.y + (2 * box.h) / 3);
-      ctx.lineTo(box.x + box.w, box.y + (2 * box.h) / 3);
-      ctx.stroke();
 
       const hs = Math.max(14, Math.round(canvas.width / 45));
       ctx.fillStyle = '#ffffff';
@@ -2417,7 +2439,7 @@
     }
 
     // =========================================================================
-    // 8. ATELIER GRAPHIQUE (ZOOM/PAN, SÉLECTION/DÉPLACEMENT/ROTATION, PIONS)
+    // 8. ATELIER GRAPHIQUE
     // =========================================================================
     const editors = {
       terrain: {
@@ -2909,7 +2931,7 @@
       canvas.addEventListener('mousemove', moveDraw);
       window.addEventListener('mouseup', endDraw);
       canvas.addEventListener('touchstart', startDraw, { passive: false });
-      window.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
       window.addEventListener('touchend', endDraw);
     }
 
@@ -2951,7 +2973,7 @@
           });
         });
         if (cachedImg) {
-          drawImageProportionally(ctx, cachedImg, w, h);
+          drawImageWithoutBlackBars(ctx, cachedImg, w, h);
         }
       }
 
@@ -3054,10 +3076,204 @@
     }
 
     // =========================================================================
-    // 9. VISUALISATION RESPONSIVE 16:9 & GÉNÉRATION DES DIAPOSITIVES
+    // 9. VISUALISATION RESPONSIVE 16:9, DÉPLACEMENT TEXTE & RETOUCHE IMAGES
     // =========================================================================
     const BASE_SLIDE_W = 1120;
     const BASE_SLIDE_H = 630;
+
+    let textMoveModeEnabled = false;
+    let selectedPreviewMediaEl = null;
+
+    function toggleTextMoveMode() {
+      textMoveModeEnabled = !textMoveModeEnabled;
+      const container = document.getElementById('slides-container');
+      const btn = document.getElementById('btn-toggle-text-move');
+      if (container) container.classList.toggle('preview-move-mode', textMoveModeEnabled);
+      if (btn) {
+        btn.textContent = textMoveModeEnabled ? '✥ Déplacer textes : ON' : '✥ Déplacer textes : OFF';
+        btn.className = textMoveModeEnabled
+          ? "px-2.5 py-1.5 rounded-lg bg-amber-500 text-black font-bold"
+          : "px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-amber-300";
+      }
+      document.querySelectorAll('#slides-container .editable-field').forEach(el => {
+        el.setAttribute('contenteditable', textMoveModeEnabled ? 'false' : 'true');
+      });
+    }
+
+    function getSlideScaleFactor() {
+      const slot = document.querySelector('#slides-container .slide-slot');
+      if (!slot) return 1;
+      const availW = slot.clientWidth || window.innerWidth - 24;
+      return Math.min(1, availW / BASE_SLIDE_W) || 1;
+    }
+
+    function setupPreviewTextDragging() {
+      let dragEl = null;
+      let startX = 0;
+      let startY = 0;
+      let origTx = 0;
+      let origTy = 0;
+
+      document.querySelectorAll('#slides-container .editable-field').forEach(el => {
+        if (!el.dataset.tx) el.dataset.tx = '0';
+        if (!el.dataset.ty) el.dataset.ty = '0';
+
+        const onDown = (evt) => {
+          if (!textMoveModeEnabled) return;
+          evt.preventDefault();
+          evt.stopPropagation();
+          dragEl = el;
+          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+          const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+          startX = clientX;
+          startY = clientY;
+          origTx = parseFloat(el.dataset.tx || '0') || 0;
+          origTy = parseFloat(el.dataset.ty || '0') || 0;
+        };
+
+        el.addEventListener('mousedown', onDown);
+        el.addEventListener('touchstart', onDown, { passive: false });
+      });
+
+      const onMove = (evt) => {
+        if (!dragEl) return;
+        evt.preventDefault();
+        const scale = getSlideScaleFactor();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        const dx = (clientX - startX) / scale;
+        const dy = (clientY - startY) / scale;
+        const nx = Math.round(origTx + dx);
+        const ny = Math.round(origTy + dy);
+        dragEl.dataset.tx = String(nx);
+        dragEl.dataset.ty = String(ny);
+        dragEl.style.transform = `translate(${nx}px, ${ny}px)`;
+      };
+
+      const onUp = () => {
+        dragEl = null;
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onUp);
+    }
+
+    function applyPreviewMediaTransform(el) {
+      if (!el) return;
+      const tx = parseFloat(el.dataset.mtx || '0') || 0;
+      const ty = parseFloat(el.dataset.mty || '0') || 0;
+      const sc = parseFloat(el.dataset.mscale || '1') || 1;
+      el.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
+      const ct = parseFloat(el.dataset.ctop || '0') || 0;
+      const cr = parseFloat(el.dataset.cright || '0') || 0;
+      const cb = parseFloat(el.dataset.cbottom || '0') || 0;
+      const cl = parseFloat(el.dataset.cleft || '0') || 0;
+      el.style.clipPath = `inset(${ct}% ${cr}% ${cb}% ${cl}%)`;
+    }
+
+    function setupPreviewMediaInteractions() {
+      let dragMedia = null;
+      let startX = 0;
+      let startY = 0;
+      let origTx = 0;
+      let origTy = 0;
+
+      document.querySelectorAll('#slides-container .preview-media-item').forEach(el => {
+        if (!el.dataset.mtx) el.dataset.mtx = '0';
+        if (!el.dataset.mty) el.dataset.mty = '0';
+        if (!el.dataset.mscale) el.dataset.mscale = '1';
+        if (!el.dataset.ctop) el.dataset.ctop = '0';
+        if (!el.dataset.cright) el.dataset.cright = '0';
+        if (!el.dataset.cbottom) el.dataset.cbottom = '0';
+        if (!el.dataset.cleft) el.dataset.cleft = '0';
+
+        const onDown = (evt) => {
+          evt.stopPropagation();
+          if (selectedPreviewMediaEl && selectedPreviewMediaEl !== el) {
+            selectedPreviewMediaEl.classList.remove('preview-media-selected');
+          }
+          selectedPreviewMediaEl = el;
+          el.classList.add('preview-media-selected');
+
+          if (textMoveModeEnabled) return;
+          dragMedia = el;
+          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+          const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+          startX = clientX;
+          startY = clientY;
+          origTx = parseFloat(el.dataset.mtx || '0') || 0;
+          origTy = parseFloat(el.dataset.mty || '0') || 0;
+        };
+
+        el.addEventListener('mousedown', onDown);
+        el.addEventListener('touchstart', onDown, { passive: false });
+      });
+
+      const onMove = (evt) => {
+        if (!dragMedia) return;
+        const scale = getSlideScaleFactor();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        const dx = (clientX - startX) / scale;
+        const dy = (clientY - startY) / scale;
+        dragMedia.dataset.mtx = String(Math.round(origTx + dx));
+        dragMedia.dataset.mty = String(Math.round(origTy + dy));
+        applyPreviewMediaTransform(dragMedia);
+      };
+
+      const onUp = () => {
+        dragMedia = null;
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onUp);
+    }
+
+    function adjustSelectedPreviewMediaScale(delta) {
+      if (!selectedPreviewMediaEl) {
+        alert("Cliquez d'abord sur une image dans une slide pour la sélectionner.");
+        return;
+      }
+      const cur = parseFloat(selectedPreviewMediaEl.dataset.mscale || '1') || 1;
+      const next = Math.max(0.3, Math.min(2.5, Number((cur + delta).toFixed(2))));
+      selectedPreviewMediaEl.dataset.mscale = String(next);
+      applyPreviewMediaTransform(selectedPreviewMediaEl);
+    }
+
+    function cropSelectedPreviewMedia() {
+      if (!selectedPreviewMediaEl) {
+        alert("Cliquez d'abord sur une image dans une slide pour la rogner.");
+        return;
+      }
+      const val = prompt("Rogner en % (haut, droite, bas, gauche — ex: 10, 0, 10, 0) :",
+        `${selectedPreviewMediaEl.dataset.ctop || 0}, ${selectedPreviewMediaEl.dataset.cright || 0}, ${selectedPreviewMediaEl.dataset.cbottom || 0}, ${selectedPreviewMediaEl.dataset.cleft || 0}`);
+      if (val === null) return;
+      const parts = val.split(',').map(s => Math.max(0, Math.min(45, parseFloat(s.trim()) || 0)));
+      selectedPreviewMediaEl.dataset.ctop = String(parts[0] || 0);
+      selectedPreviewMediaEl.dataset.cright = String(parts[1] || 0);
+      selectedPreviewMediaEl.dataset.cbottom = String(parts[2] || 0);
+      selectedPreviewMediaEl.dataset.cleft = String(parts[3] || 0);
+      applyPreviewMediaTransform(selectedPreviewMediaEl);
+    }
+
+    function resetSelectedPreviewMedia() {
+      if (!selectedPreviewMediaEl) {
+        alert("Cliquez d'abord sur une image dans une slide.");
+        return;
+      }
+      selectedPreviewMediaEl.dataset.mtx = '0';
+      selectedPreviewMediaEl.dataset.mty = '0';
+      selectedPreviewMediaEl.dataset.mscale = '1';
+      selectedPreviewMediaEl.dataset.ctop = '0';
+      selectedPreviewMediaEl.dataset.cright = '0';
+      selectedPreviewMediaEl.dataset.cbottom = '0';
+      selectedPreviewMediaEl.dataset.cleft = '0';
+      applyPreviewMediaTransform(selectedPreviewMediaEl);
+    }
 
     function layoutPreviewSlides() {
       const slots = document.querySelectorAll('#slides-container .slide-slot');
@@ -3146,7 +3362,7 @@
       }
       return `
         <div class="flex-1 flex flex-col items-center justify-center overflow-hidden">
-          <canvas data-slide-canvas="${key}" width="960" height="540" class="w-full h-full object-contain border border-slate-300 rounded shadow-sm bg-white"></canvas>
+          <canvas data-slide-canvas="${key}" width="960" height="540" class="preview-media-item w-full h-full object-cover rounded bg-white"></canvas>
           ${subtitle ? `<p class="text-xs font-bold text-slate-700 mt-1 editable-field" contenteditable="true">${escapeHtml(subtitle)}</p>` : ''}
         </div>
       `;
@@ -3155,8 +3371,8 @@
     function renderHypothesisSlide(label, hypText, orgaText, annonceText, sortieText, photos) {
       const validPhotos = (photos || []).filter(Boolean);
       const photosHTML = validPhotos.length
-        ? `<div class="grid ${validPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2 w-full h-full items-stretch justify-items-center">
-            ${validPhotos.map(src => `<img src="${src}" class="w-full h-full object-contain rounded shadow-sm bg-slate-100"/>`).join('')}
+        ? `<div class="grid ${validPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2 w-full h-full items-stretch justify-items-center overflow-hidden">
+            ${validPhotos.map(src => `<img src="${src}" class="preview-media-item w-full h-full object-cover rounded bg-white"/>`).join('')}
            </div>`
         : `<div class="border border-dashed border-slate-300 rounded-lg w-full h-full flex items-center justify-center text-xs text-slate-400 font-semibold">Photo ${label}</div>`;
 
@@ -3183,7 +3399,7 @@
               </div>
             </div>
 
-            <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1.5 bg-slate-50 overflow-hidden">
+            <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1 bg-white overflow-hidden">
               ${photosHTML}
             </div>
           </div>
@@ -3230,6 +3446,7 @@
 
     function generateAllSlides() {
       const container = document.getElementById('slides-container');
+      selectedPreviewMediaEl = null;
       const fullTarget = `${(state.targetNom || 'NOM').toUpperCase()} ${state.targetPrenom || 'Prénom'} (TARGET)`;
       const dobLine = `${state.targetDob || 'JJ/MM/AAAA'} ${state.targetAge ? `(${state.targetAge})` : ''} — ${state.targetPob || 'LIEU (CP)'}`;
       const aliasDisplay = state.hasAlias ? (state.targetAlias.trim() || 'Oui (à préciser)') : 'Néant';
@@ -3256,7 +3473,7 @@
         // GARDE
         `
         <div class="slide-body items-center justify-center text-center gap-3">
-          <img src="${state.crestImg}" class="w-36 h-36 object-contain mb-1" />
+          <img src="${state.crestImg}" class="preview-media-item w-36 h-36 object-contain mb-1" />
           <div class="text-2xl font-black tracking-wider uppercase editable-field" contenteditable="true">ORDRE INITIAL</div>
           <div class="text-lg font-extrabold text-slate-800 uppercase editable-field" contenteditable="true">${escapeHtml(state.uniteHeader)}</div>
           <div class="w-2/3 h-0.5 bg-black my-1"></div>
@@ -3303,7 +3520,7 @@
         <div class="slide-header"><span>I. SITUATION — C. ADVERSAIRE</span><span class="slide-sub">${escapeHtml(fullTarget)}</span></div>
         <div class="slide-body items-center justify-center">
           ${state.targetPhotos.length
-            ? `<div class="flex flex-wrap items-center justify-center gap-4 h-full">${state.targetPhotos.map(src => `<img src="${src}" class="max-h-96 max-w-sm object-contain border-2 border-slate-800 rounded shadow"/>`).join('')}</div>`
+            ? `<div class="flex flex-wrap items-center justify-center gap-4 h-full">${state.targetPhotos.map(src => `<img src="${src}" class="preview-media-item max-h-96 max-w-sm object-cover border-2 border-slate-800 rounded shadow"/>`).join('')}</div>`
             : `<div class="border-2 border-dashed border-slate-400 rounded-xl p-12 text-slate-500 font-bold text-xl">Aucune photo Target intégrée</div>`
           }
         </div>
@@ -3436,8 +3653,8 @@
                 </div>
               </div>
 
-              <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1.5 bg-slate-50 overflow-hidden">
-                <canvas data-slide-canvas="s23_ao" width="960" height="540" class="w-full h-full object-contain rounded bg-white"></canvas>
+              <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1 bg-white overflow-hidden">
+                <canvas data-slide-canvas="s23_ao" width="960" height="540" class="preview-media-item w-full h-full object-cover rounded bg-white"></canvas>
               </div>
             </div>
           </div>
@@ -3467,8 +3684,8 @@
                 </div>
               </div>
 
-              <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1.5 bg-slate-50 overflow-hidden">
-                <canvas data-slide-canvas="s28_assaut" width="960" height="540" class="w-full h-full object-contain rounded bg-white"></canvas>
+              <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1 bg-white overflow-hidden">
+                <canvas data-slide-canvas="s28_assaut" width="960" height="540" class="preview-media-item w-full h-full object-cover rounded bg-white"></canvas>
               </div>
             </div>
           </div>
@@ -3531,7 +3748,16 @@
         renderShapesToCtx(ctx, 960, 540, state.canvases[key], null, -1, false);
       });
 
+      container.classList.toggle('preview-move-mode', textMoveModeEnabled);
+      if (textMoveModeEnabled) {
+        document.querySelectorAll('#slides-container .editable-field').forEach(el => {
+          el.setAttribute('contenteditable', 'false');
+        });
+      }
+
       bindPreviewInlinePersistence();
+      setupPreviewTextDragging();
+      setupPreviewMediaInteractions();
       populateJumpSelect(totalCount);
       layoutPreviewSlides();
     }
