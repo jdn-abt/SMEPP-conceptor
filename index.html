@@ -1844,7 +1844,7 @@
         p.type = 'AO';
       } else {
         if (!p.cell || ['INTER/ASSAUT', 'EFFRAC', 'AO', 'AUTRE'].includes(p.cell.toUpperCase())) {
-          p.cell = '';
+          p.cell = 'AUTRE';
         }
         p.type = 'AUTRE';
       }
@@ -1882,7 +1882,7 @@
                 <option value="AO" ${mode === 'AO' ? 'selected' : ''}>AO</option>
                 <option value="AUTRE" ${mode === 'AUTRE' ? 'selected' : ''}>AUTRE</option>
               </select>
-              ${isAutre ? `<input type="text" value="${escapeAttr(p.cell || '')}" oninput="updatePersonnel(${idx}, 'cell', this.value)" placeholder="Nom de la cellule..." class="w-full bg-slate-950 border border-amber-500/70 rounded px-2 py-1 text-amber-200 font-semibold focus:outline-none"/>` : ''}
+              ${isAutre ? `<input type="text" value="${escapeAttr(p.cell || 'AUTRE')}" oninput="updatePersonnel(${idx}, 'cell', this.value)" placeholder="AUTRE..." class="w-full bg-slate-950 border border-amber-500/70 rounded px-2 py-1 text-amber-200 font-semibold focus:outline-none"/>` : ''}
             </div>
           </td>
           <td class="p-1.5 border border-slate-700">
