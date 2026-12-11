@@ -1084,7 +1084,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v15';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v16';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
@@ -1204,13 +1204,11 @@
           s18_charlie: false,
           s19_delta: false
         },
-        // Cellule AO (avant Effraction)
         aoMission: "",
         aoCAT: "",
         aoPlaceCDG: "",
         aoPlaceCDM: "",
 
-        // Effraction H1 & H2
         effracH1: "",
         effracOrgaH1: "",
         effracAnnonceH1: "Dès ouverture, annoncer « OUVERT / LIBRE » puis « GENDARMERIE »",
@@ -1223,7 +1221,6 @@
         effracSortieH2: "",
         effracH2Photos: [null, null],
 
-        // Assaut
         assautMission: "",
         assautItineraire: "",
         assautCAT: "",
@@ -1261,7 +1258,6 @@
 
     let state = createInitialState();
 
-    // Cache d'images chargées pour éviter toute disparition pendant un tracé ou zoom
     const loadedBgCache = {};
     function getCachedBgImage(dataUrl, onLoadedCallback = null) {
       if (!dataUrl) return null;
@@ -1277,6 +1273,26 @@
       img.src = dataUrl;
       loadedBgCache[dataUrl] = img;
       return null;
+    }
+
+    function drawImageProportionally(ctx, img, w, h) {
+      const natW = img.naturalWidth || img.width || w;
+      const natH = img.naturalHeight || img.height || h;
+      const imgRatio = natW / natH;
+      const canvasRatio = w / h;
+      let drawW = w;
+      let drawH = h;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      if (imgRatio > canvasRatio) {
+        drawH = w / imgRatio;
+        offsetY = (h - drawH) / 2;
+      } else {
+        drawW = h * imgRatio;
+        offsetX = (w - drawW) / 2;
+      }
+      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
     }
 
     function saveDraftToStorage() {
@@ -1624,6 +1640,9 @@
         return;
       }
       state.canvases.s26_portes.bg = src;
+      state.canvases.s26_portes.viewZoom = 1;
+      state.canvases.s26_portes.viewPanX = 0;
+      state.canvases.s26_portes.viewPanY = 0;
       editors.tactique.currentKey = 's26_portes';
       const sel = document.getElementById('select-canvas-tactique');
       if (sel) sel.value = 's26_portes';
@@ -2666,94 +2685,6 @@
         ctx.scale(z, z);
       }
 
-      const drawAll = () => {
-        const list = extraShape ? [...cData.shapes, extraShape] : cData.shapes;
-        list.forEach((s, idx) => {
-          ctx.save();
-          const center = getShapeCenter(s);
-          const rotRad = ((s.rotation || 0) * Math.PI) / 180;
-          if (rotRad) {
-            ctx.translate(center.x, center.y);
-            ctx.rotate(rotRad);
-            ctx.translate(-center.x, -center.y);
-          }
-
-          ctx.strokeStyle = s.color || '#ef4444';
-          ctx.fillStyle = s.color || '#ef4444';
-          ctx.lineWidth = s.lineWidth || 4;
-          ctx.lineCap = 'round';
-
-          if (s.type === 'line') {
-            ctx.beginPath();
-            ctx.moveTo(s.x1, s.y1);
-            ctx.lineTo(s.x2, s.y2);
-            ctx.stroke();
-          } else if (s.type === 'arrow') {
-            const headlen = 16;
-            const angle = Math.atan2(s.y2 - s.y1, s.x2 - s.x1);
-            ctx.beginPath();
-            ctx.moveTo(s.x1, s.y1);
-            ctx.lineTo(s.x2, s.y2);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(s.x2, s.y2);
-            ctx.lineTo(s.x2 - headlen * Math.cos(angle - Math.PI / 6), s.y2 - headlen * Math.sin(angle - Math.PI / 6));
-            ctx.lineTo(s.x2 - headlen * Math.cos(angle + Math.PI / 6), s.y2 - headlen * Math.sin(angle + Math.PI / 6));
-            ctx.closePath();
-            ctx.fill();
-          } else if (s.type === 'rect') {
-            ctx.strokeRect(s.x1, s.y1, s.x2 - s.x1, s.y2 - s.y1);
-          } else if (s.type === 'circle') {
-            const rx = Math.abs(s.x2 - s.x1) / 2;
-            const ry = Math.abs(s.y2 - s.y1) / 2;
-            const cx = (s.x1 + s.x2) / 2;
-            const cy = (s.y1 + s.y2) / 2;
-            ctx.beginPath();
-            ctx.ellipse(cx, cy, Math.max(rx, 2), Math.max(ry, 2), 0, 0, 2 * Math.PI);
-            ctx.stroke();
-          } else if (s.type === 'text') {
-            ctx.font = `bold ${s.fontSize || 18}px Arial, sans-serif`;
-            const metrics = ctx.measureText(s.text);
-            ctx.fillStyle = 'rgba(255,255,255,0.88)';
-            ctx.fillRect(s.x - 4, s.y - (s.fontSize || 18), metrics.width + 8, (s.fontSize || 18) + 6);
-            ctx.fillStyle = s.color || '#ef4444';
-            ctx.fillText(s.text, s.x, s.y);
-          } else if (s.type === 'role_pin' || s.type === 'ao_pin') {
-            ctx.fillStyle = s.pinColor || '#15803d';
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.roundRect(s.x - 30, s.y - 14, 60, 28, 6);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 14px Arial, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(s.text, s.x, s.y);
-          }
-
-          // Repère visuel de sélection sur l'éditeur
-          if (applyTransform && idx === selectedIdx) {
-            ctx.strokeStyle = '#0ea5e9';
-            ctx.lineWidth = 2;
-            ctx.setLineDash([6, 4]);
-            if (s.type === 'role_pin' || s.type === 'ao_pin') {
-              ctx.strokeRect(s.x - 35, s.y - 19, 70, 38);
-            } else if (s.type === 'text') {
-              ctx.strokeRect(s.x - 6, s.y - (s.fontSize || 18) - 2, 110, (s.fontSize || 18) + 10);
-            } else {
-              const minX = Math.min(s.x1, s.x2) - 8;
-              const minY = Math.min(s.y1, s.y2) - 8;
-              ctx.strokeRect(minX, minY, Math.abs(s.x2 - s.x1) + 16, Math.abs(s.y2 - s.y1) + 16);
-            }
-            ctx.setLineDash([]);
-          }
-
-          ctx.restore();
-        });
-      };
-
       if (cData.bg) {
         const cachedImg = getCachedBgImage(cData.bg, () => {
           redrawCanvas('terrain');
@@ -2764,11 +2695,95 @@
           });
         });
         if (cachedImg) {
-          ctx.drawImage(cachedImg, 0, 0, w, h);
+          drawImageProportionally(ctx, cachedImg, w, h);
         }
       }
 
-      drawAll();
+      const list = extraShape ? [...cData.shapes, extraShape] : cData.shapes;
+      list.forEach((s, idx) => {
+        ctx.save();
+        const center = getShapeCenter(s);
+        const rotRad = ((s.rotation || 0) * Math.PI) / 180;
+        if (rotRad) {
+          ctx.translate(center.x, center.y);
+          ctx.rotate(rotRad);
+          ctx.translate(-center.x, -center.y);
+        }
+
+        ctx.strokeStyle = s.color || '#ef4444';
+        ctx.fillStyle = s.color || '#ef4444';
+        ctx.lineWidth = s.lineWidth || 4;
+        ctx.lineCap = 'round';
+
+        if (s.type === 'line') {
+          ctx.beginPath();
+          ctx.moveTo(s.x1, s.y1);
+          ctx.lineTo(s.x2, s.y2);
+          ctx.stroke();
+        } else if (s.type === 'arrow') {
+          const headlen = 16;
+          const angle = Math.atan2(s.y2 - s.y1, s.x2 - s.x1);
+          ctx.beginPath();
+          ctx.moveTo(s.x1, s.y1);
+          ctx.lineTo(s.x2, s.y2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(s.x2, s.y2);
+          ctx.lineTo(s.x2 - headlen * Math.cos(angle - Math.PI / 6), s.y2 - headlen * Math.sin(angle - Math.PI / 6));
+          ctx.lineTo(s.x2 - headlen * Math.cos(angle + Math.PI / 6), s.y2 - headlen * Math.sin(angle + Math.PI / 6));
+          ctx.closePath();
+          ctx.fill();
+        } else if (s.type === 'rect') {
+          ctx.strokeRect(s.x1, s.y1, s.x2 - s.x1, s.y2 - s.y1);
+        } else if (s.type === 'circle') {
+          const rx = Math.abs(s.x2 - s.x1) / 2;
+          const ry = Math.abs(s.y2 - s.y1) / 2;
+          const cx = (s.x1 + s.x2) / 2;
+          const cy = (s.y1 + s.y2) / 2;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, Math.max(rx, 2), Math.max(ry, 2), 0, 0, 2 * Math.PI);
+          ctx.stroke();
+        } else if (s.type === 'text') {
+          ctx.font = `bold ${s.fontSize || 18}px Arial, sans-serif`;
+          const metrics = ctx.measureText(s.text);
+          ctx.fillStyle = 'rgba(255,255,255,0.88)';
+          ctx.fillRect(s.x - 4, s.y - (s.fontSize || 18), metrics.width + 8, (s.fontSize || 18) + 6);
+          ctx.fillStyle = s.color || '#ef4444';
+          ctx.fillText(s.text, s.x, s.y);
+        } else if (s.type === 'role_pin' || s.type === 'ao_pin') {
+          ctx.fillStyle = s.pinColor || '#15803d';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(s.x - 30, s.y - 14, 60, 28, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 14px Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(s.text, s.x, s.y);
+        }
+
+        if (applyTransform && idx === selectedIdx) {
+          ctx.strokeStyle = '#0ea5e9';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          if (s.type === 'role_pin' || s.type === 'ao_pin') {
+            ctx.strokeRect(s.x - 35, s.y - 19, 70, 38);
+          } else if (s.type === 'text') {
+            ctx.strokeRect(s.x - 6, s.y - (s.fontSize || 18) - 2, 110, (s.fontSize || 18) + 10);
+          } else {
+            const minX = Math.min(s.x1, s.x2) - 8;
+            const minY = Math.min(s.y1, s.y2) - 8;
+            ctx.strokeRect(minX, minY, Math.abs(s.x2 - s.x1) + 16, Math.abs(s.y2 - s.y1) + 16);
+          }
+          ctx.setLineDash([]);
+        }
+
+        ctx.restore();
+      });
+
       ctx.restore();
     }
 
@@ -2874,7 +2889,7 @@
       }
       return `
         <div class="flex-1 flex flex-col items-center justify-center overflow-hidden">
-          <canvas data-slide-canvas="${key}" width="960" height="540" class="max-h-full max-w-full border border-slate-300 rounded shadow-sm bg-white"></canvas>
+          <canvas data-slide-canvas="${key}" width="960" height="540" class="w-full h-full object-contain border border-slate-300 rounded shadow-sm bg-white"></canvas>
           ${subtitle ? `<p class="text-xs font-bold text-slate-700 mt-1 editable-field" contenteditable="true">${escapeHtml(subtitle)}</p>` : ''}
         </div>
       `;
@@ -2883,10 +2898,10 @@
     function renderHypothesisSlide(label, hypText, orgaText, annonceText, sortieText, photos) {
       const validPhotos = (photos || []).filter(Boolean);
       const photosHTML = validPhotos.length
-        ? `<div class="grid ${validPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2 h-full w-full items-center justify-items-center">
-            ${validPhotos.map(src => `<img src="${src}" class="max-h-44 max-w-full object-contain border border-slate-700 rounded shadow-sm bg-slate-100"/>`).join('')}
+        ? `<div class="grid ${validPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2 w-full h-full items-stretch justify-items-center">
+            ${validPhotos.map(src => `<img src="${src}" class="w-full h-full object-contain rounded shadow-sm bg-slate-100"/>`).join('')}
            </div>`
-        : `<div class="border border-dashed border-slate-300 rounded-lg h-full w-full flex items-center justify-center text-xs text-slate-400 font-semibold">Photo ${label}</div>`;
+        : `<div class="border border-dashed border-slate-300 rounded-lg w-full h-full flex items-center justify-center text-xs text-slate-400 font-semibold">Photo ${label}</div>`;
 
       return `
         <div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">HYPOTHÈSE ${escapeHtml(label)}</span></div>
@@ -2896,13 +2911,13 @@
           </div>
 
           <div class="grid grid-cols-12 gap-3 flex-1 min-h-0">
-            <div class="col-span-7 flex flex-col justify-between gap-2">
+            <div class="col-span-5 flex flex-col justify-between gap-2">
               <div class="p-2.5 bg-slate-50 border border-slate-300 rounded flex-1 overflow-hidden">
                 <div class="text-[11px] font-black uppercase text-slate-700 mb-1">Organisation</div>
                 <div class="text-xs leading-snug whitespace-pre-line editable-field" contenteditable="true">${escapeHtml(orgaText || 'Préciser la manière d’opérer...')}</div>
               </div>
 
-              <div class="p-2.5 bg-amber-100 border-2 border-amber-500 rounded-lg font-black text-center text-sm text-black editable-field" contenteditable="true">
+              <div class="p-2 bg-amber-100 border-2 border-amber-500 rounded-lg font-black text-center text-xs text-black editable-field" contenteditable="true">
                 ${escapeHtml(annonceText || 'Dès ouverture, annoncer « OUVERT / LIBRE » puis « GENDARMERIE »')}
               </div>
 
@@ -2911,7 +2926,7 @@
               </div>
             </div>
 
-            <div class="col-span-5 flex items-center justify-center border border-slate-300 rounded-lg p-2 bg-slate-50 overflow-hidden">
+            <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1.5 bg-slate-50 overflow-hidden">
               ${photosHTML}
             </div>
           </div>
@@ -3136,7 +3151,7 @@
           <div class="slide-body">${renderGraphicSlideBody('s21_demot', state.demotAddr)}</div>
         </div>
         ` : '',
-        // CELLULE AO (AVANT EFFRACTION : CDM SOUS CDG, CONSIGNES INDIVIDUELLES + CELLULE, CADRE PHOTO ÉLARGI)
+        // CELLULE AO (AVANT EFFRACTION)
         `
         <div class="slide-wrapper">
           <div class="slide-header"><span>CELLULE AO</span><span class="slide-sub">SURVEILLANCE & DISPOSITIF</span></div>
@@ -3155,7 +3170,7 @@
               </div>
 
               <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1.5 bg-slate-50 overflow-hidden">
-                <canvas data-slide-canvas="s23_ao" width="960" height="540" class="max-h-full max-w-full rounded bg-white"></canvas>
+                <canvas data-slide-canvas="s23_ao" width="960" height="540" class="w-full h-full object-contain rounded bg-white"></canvas>
               </div>
             </div>
           </div>
@@ -3167,7 +3182,7 @@
         renderHypothesisSlide('H2', state.effracH2, state.effracOrgaH2, state.effracAnnonceH2, state.effracSortieH2, state.effracH2Photos),
         // PORTES EFFRACTION (CONDITIONNEL)
         isGraphicSlideFilled('s26_portes') ? `<div class="slide-wrapper"><div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">CROQUIS / PLAN PORTES</span></div><div class="slide-body">${renderGraphicSlideBody('s26_portes')}</div></div>` : '',
-        // ASSAUT (CDM SOUS CDG, CADRE PHOTO ÉLARGI, 1 PHOTO ANNOTÉE)
+        // ASSAUT
         `
         <div class="slide-wrapper">
           <div class="slide-header"><span>ASSAUT</span><span class="slide-sub">EXÉCUTION & DISPOSITIF</span></div>
@@ -3186,7 +3201,7 @@
               </div>
 
               <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1.5 bg-slate-50 overflow-hidden">
-                <canvas data-slide-canvas="s28_assaut" width="960" height="540" class="max-h-full max-w-full rounded bg-white"></canvas>
+                <canvas data-slide-canvas="s28_assaut" width="960" height="540" class="w-full h-full object-contain rounded bg-white"></canvas>
               </div>
             </div>
           </div>
