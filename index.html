@@ -733,35 +733,19 @@
             <input type="text" data-bind="aoSecteur" placeholder="Secteur de surveillance :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
             <input type="text" data-bind="aoPointsParticuliers" placeholder="Points particuliers :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
             <textarea rows="2" data-bind="aoCAT" placeholder="Conduite à tenir :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white"></textarea>
-            <div class="grid grid-cols-2 gap-2">
-              <input type="text" data-bind="aoPlaceCDG" placeholder="Place du CDG :" class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
-              <input type="text" data-bind="aoPlaceCDM" placeholder="Place du CDM :" class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
-            </div>
+            <input type="text" data-bind="aoPlaceCDG" placeholder="Place du CDG :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
+            <input type="text" data-bind="aoPlaceCDM" placeholder="Place du CDM :" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
           </div>
 
-          <div class="bg-slate-900/75 border border-slate-700 rounded-xl p-3 space-y-2">
-            <div class="text-xs font-bold text-amber-400 uppercase">Photos AO (1 ou 2 photos)</div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="bg-slate-800 p-2 rounded-lg border border-slate-700 text-center space-y-1.5">
-                <div id="prev-aop1" class="h-24 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500">Photo AO 1</div>
-                <div class="flex items-center justify-center gap-1.5">
-                  <label class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[11px] font-bold text-white cursor-pointer">
-                    📷 Photo 1
-                    <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('aoPhotos', 0, event)" />
-                  </label>
-                  <button onclick="clearSlotPhoto('aoPhotos', 0)" class="px-1.5 py-1 bg-red-950 hover:bg-red-900 rounded text-[11px] text-red-300">✕</button>
-                </div>
-              </div>
-              <div class="bg-slate-800 p-2 rounded-lg border border-slate-700 text-center space-y-1.5">
-                <div id="prev-aop2" class="h-24 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500">Photo AO 2</div>
-                <div class="flex items-center justify-center gap-1.5">
-                  <label class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[11px] font-bold text-white cursor-pointer">
-                    📷 Photo 2
-                    <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('aoPhotos', 1, event)" />
-                  </label>
-                  <button onclick="clearSlotPhoto('aoPhotos', 1)" class="px-1.5 py-1 bg-red-950 hover:bg-red-900 rounded text-[11px] text-red-300">✕</button>
-                </div>
-              </div>
+          <div class="bg-slate-900/75 border border-slate-700 rounded-xl p-3 space-y-2 flex flex-col justify-between">
+            <div class="text-xs font-bold text-amber-400 uppercase">Photo Slide AO (1 photo annotable ci-dessous)</div>
+            <div id="prev-aop1" class="h-32 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-xs text-slate-500 border border-slate-800">Aucune photo AO</div>
+            <div class="flex items-center gap-2">
+              <label class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white cursor-pointer">
+                📷 Choisir / Recadrer photo AO
+                <input type="file" accept="image/*" class="hidden" onchange="handleSingleSlidePhotoUpload('s23_ao', 'aoPhoto', event)" />
+              </label>
+              <button onclick="clearSingleSlidePhoto('s23_ao', 'aoPhoto')" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕ Retirer photo</button>
             </div>
           </div>
         </div>
@@ -871,60 +855,44 @@
         </div>
       </div>
 
-      <!-- ASSAUT : CONSIGNES + 1 OU 2 PHOTOS -->
+      <!-- ASSAUT : CONSIGNES + 1 PHOTO ANNOTABLE -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
-        <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">Assaut — Consignes & 1 à 2 Photos</h2>
+        <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider border-b border-slate-700 pb-2">Assaut — Consignes & Photo annotable</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-2">
             <input type="text" data-bind="assautMission" placeholder="Mission / Objectif Assaut..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
             <input type="text" data-bind="assautItineraire" placeholder="Itinéraire d'approche / pénétration..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white" />
             <textarea rows="2" data-bind="assautCAT" placeholder="CAT Assaut (manière d'opérer)..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white"></textarea>
-            <div class="grid grid-cols-2 gap-2">
-              <input type="text" data-bind="placeCDG" placeholder="Place du CDG..." class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
-              <input type="text" data-bind="placeCDM" placeholder="Place du CDM..." class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
-            </div>
+            <input type="text" data-bind="placeCDG" placeholder="Place du CDG..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
+            <input type="text" data-bind="placeCDM" placeholder="Place du CDM..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
           </div>
 
-          <div class="bg-slate-900/75 border border-slate-700 rounded-xl p-3 space-y-2">
-            <div class="text-xs font-bold text-amber-400 uppercase">Photos Assaut (1 ou 2 photos)</div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="bg-slate-800 p-2 rounded-lg border border-slate-700 text-center space-y-1.5">
-                <div id="prev-assautp1" class="h-24 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500">Photo Assaut 1</div>
-                <div class="flex items-center justify-center gap-1.5">
-                  <label class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[11px] font-bold text-white cursor-pointer">
-                    📷 Photo 1
-                    <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('assautPhotos', 0, event)" />
-                  </label>
-                  <button onclick="clearSlotPhoto('assautPhotos', 0)" class="px-1.5 py-1 bg-red-950 hover:bg-red-900 rounded text-[11px] text-red-300">✕</button>
-                </div>
-              </div>
-              <div class="bg-slate-800 p-2 rounded-lg border border-slate-700 text-center space-y-1.5">
-                <div id="prev-assautp2" class="h-24 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500">Photo Assaut 2</div>
-                <div class="flex items-center justify-center gap-1.5">
-                  <label class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[11px] font-bold text-white cursor-pointer">
-                    📷 Photo 2
-                    <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('assautPhotos', 1, event)" />
-                  </label>
-                  <button onclick="clearSlotPhoto('assautPhotos', 1)" class="px-1.5 py-1 bg-red-950 hover:bg-red-900 rounded text-[11px] text-red-300">✕</button>
-                </div>
-              </div>
+          <div class="bg-slate-900/75 border border-slate-700 rounded-xl p-3 space-y-2 flex flex-col justify-between">
+            <div class="text-xs font-bold text-amber-400 uppercase">Photo Slide ASSAUT (1 photo annotable ci-dessous)</div>
+            <div id="prev-assautp1" class="h-32 bg-slate-950 rounded flex items-center justify-center overflow-hidden text-xs text-slate-500 border border-slate-800">Aucune photo Assaut</div>
+            <div class="flex items-center gap-2">
+              <label class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white cursor-pointer">
+                📷 Choisir / Recadrer photo Assaut
+                <input type="file" accept="image/*" class="hidden" onchange="handleSingleSlidePhotoUpload('s28_assaut', 'assautPhoto', event)" />
+              </label>
+              <button onclick="clearSingleSlidePhoto('s28_assaut', 'assautPhoto')" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕ Retirer photo</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ATELIER GRAPHIQUE TACTIQUE (AO, PORTES, SCHÉMA ASSAUT) -->
+      <!-- ATELIER GRAPHIQUE TACTIQUE (AO, PORTES, ASSAUT) -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col gap-3 border-b border-slate-700 pb-3">
           <div>
-            <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Atelier Graphique : AO, Portes & Schéma Assaut</h2>
-            <p class="text-xs text-slate-400">Placez les pions <strong>EFFRAC</strong>, <strong>ASSAUT</strong> ou <strong>AO</strong> sur le canevas puis glissez-les à leur position.</p>
+            <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Atelier Graphique : AO, Portes & Assaut</h2>
+            <p class="text-xs text-slate-400">Ajoutez des formes, du texte et les positions (trigrammes) des personnels directement sur la photo de la slide AO ou ASSAUT.</p>
           </div>
           <div class="w-full">
             <select id="select-canvas-tactique" onchange="selectCanvasKey('tactique', this.value)" class="w-full max-w-full truncate bg-slate-900 border border-blue-500 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none">
-              <option value="s23_ao">AO : Placement sur photo aérienne</option>
+              <option value="s23_ao">AO : Photo & positions personnels</option>
+              <option value="s28_assaut">ASSAUT : Photo & positions personnels</option>
               <option value="s26_portes">EFFRACTION : Croquis / Plan portes</option>
-              <option value="s28_assaut">ASSAUT : Schéma à la levée / Vue aérienne</option>
             </select>
           </div>
         </div>
@@ -1093,7 +1061,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v13';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v14';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE AU DÉFILEMENT
@@ -1198,7 +1166,6 @@
         aoCAT: "",
         aoPlaceCDG: "",
         aoPlaceCDM: "",
-        aoPhotos: [null, null],
 
         // Effraction H1 & H2
         effracH1: "",
@@ -1219,7 +1186,6 @@
         assautCAT: "",
         placeCDG: "",
         placeCDM: "",
-        assautPhotos: [null, null],
 
         catList: [
           "Allumage CAM dans le SOUM",
@@ -1273,10 +1239,8 @@
         if (parsed.canvases) state.canvases = Object.assign(createInitialState().canvases, parsed.canvases);
         if (!Array.isArray(state.vehicles)) state.vehicles = createInitialState().vehicles;
         if (!Array.isArray(state.personnelArticulation)) state.personnelArticulation = createInitialState().personnelArticulation;
-        if (!Array.isArray(state.aoPhotos)) state.aoPhotos = [null, null];
         if (!Array.isArray(state.effracH1Photos)) state.effracH1Photos = [null, null];
         if (!Array.isArray(state.effracH2Photos)) state.effracH2Photos = [null, null];
-        if (!Array.isArray(state.assautPhotos)) state.assautPhotos = [null, null];
       } catch (e) {}
     }
 
@@ -1548,6 +1512,24 @@
       saveDraftToStorage();
     }
 
+    function handleSingleSlidePhotoUpload(canvasKey, label, e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        openCropModal({ canvasKey, label }, ev.target.result);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function clearSingleSlidePhoto(canvasKey, label) {
+      if (state.canvases[canvasKey]) state.canvases[canvasKey].bg = null;
+      if (editors.tactique.currentKey === canvasKey) redrawCanvas('tactique');
+      renderSlotPhotoPreviews();
+      saveDraftToStorage();
+    }
+
     function handleSlotPhotoUpload(arrayKey, slotIdx, e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1567,14 +1549,12 @@
 
     function renderSlotPhotoPreviews() {
       const map = [
-        { id: 'prev-aop1', src: state.aoPhotos[0], label: 'Photo AO 1' },
-        { id: 'prev-aop2', src: state.aoPhotos[1], label: 'Photo AO 2' },
+        { id: 'prev-aop1', src: state.canvases.s23_ao?.bg, label: 'Aucune photo AO' },
+        { id: 'prev-assautp1', src: state.canvases.s28_assaut?.bg, label: 'Aucune photo Assaut' },
         { id: 'prev-h1p1', src: state.effracH1Photos[0], label: 'Photo 1' },
         { id: 'prev-h1p2', src: state.effracH1Photos[1], label: 'Photo 2' },
         { id: 'prev-h2p1', src: state.effracH2Photos[0], label: 'Photo 1' },
-        { id: 'prev-h2p2', src: state.effracH2Photos[1], label: 'Photo 2' },
-        { id: 'prev-assautp1', src: state.assautPhotos[0], label: 'Photo Assaut 1' },
-        { id: 'prev-assautp2', src: state.assautPhotos[1], label: 'Photo Assaut 2' }
+        { id: 'prev-h2p2', src: state.effracH2Photos[1], label: 'Photo 2' }
       ];
       map.forEach(item => {
         const el = document.getElementById(item.id);
@@ -2060,6 +2040,10 @@
         const key = editors[target].currentKey;
         state.canvases[key].bg = dataUrl;
         redrawCanvas(target);
+      } else if (target && target.canvasKey) {
+        state.canvases[target.canvasKey].bg = dataUrl;
+        if (editors.tactique.currentKey === target.canvasKey) redrawCanvas('tactique');
+        renderSlotPhotoPreviews();
       } else if (target && target.targetArray) {
         state[target.targetArray][target.slotIdx] = dataUrl;
         renderSlotPhotoPreviews();
@@ -2243,6 +2227,7 @@
       if (state.blindSides[key] !== undefined) state.blindSides[key] = false;
       updateTerrainExtraFields();
       redrawCanvas(group);
+      renderSlotPhotoPreviews();
       saveDraftToStorage();
     }
 
@@ -2630,21 +2615,6 @@
       const radioLine = getFormattedRadioString();
 
       const rameByVehicle = getRameByVehicle();
-      const aoBadges = getTrigramsByRole('AO').map(tri => `<span class="tri-badge tri-ao">${escapeHtml(tri)}</span>`).join(' ');
-
-      const validAOPhotos = (state.aoPhotos || []).filter(Boolean);
-      const aoPhotosHTML = validAOPhotos.length
-        ? `<div class="grid ${validAOPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2 h-full w-full items-center justify-items-center">
-            ${validAOPhotos.map(src => `<img src="${src}" class="max-h-52 max-w-full object-contain border border-slate-700 rounded shadow-sm bg-slate-100"/>`).join('')}
-           </div>`
-        : `<div class="border border-dashed border-slate-300 rounded-lg h-full w-full flex items-center justify-center text-xs text-slate-400 font-semibold">Photos AO (1 ou 2)</div>`;
-
-      const validAssautPhotos = (state.assautPhotos || []).filter(Boolean);
-      const assautPhotosHTML = validAssautPhotos.length
-        ? `<div class="grid ${validAssautPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2 h-full w-full items-center justify-items-center">
-            ${validAssautPhotos.map(src => `<img src="${src}" class="max-h-52 max-w-full object-contain border border-slate-700 rounded shadow-sm bg-slate-100"/>`).join('')}
-           </div>`
-        : `<div class="border border-dashed border-slate-300 rounded-lg h-full w-full flex items-center justify-center text-xs text-slate-400 font-semibold">Photos Assaut (1 ou 2)</div>`;
 
       const rawSlides = [
         // GARDE
@@ -2812,34 +2782,27 @@
           <div class="slide-body">${renderGraphicSlideBody('s21_demot', state.demotAddr)}</div>
         </div>
         ` : '',
-        isGraphicSlideFilled('s23_ao') ? `
-        <div class="slide-wrapper">
-          <div class="slide-header">
-            <span>APPUI / OBSERVATION (AO)</span>
-            <span class="slide-sub flex items-center gap-1">Éléments AO : ${aoBadges || 'Néant'}</span>
-          </div>
-          <div class="slide-body">${renderGraphicSlideBody('s23_ao')}</div>
-        </div>
-        ` : '',
-        // CELLULE AO (AVANT EFFRACTION)
+        // CELLULE AO (AVANT EFFRACTION : CDM SOUS CDG, CADRE PHOTO ÉLARGI, 1 PHOTO ANNOTÉE)
         `
         <div class="slide-wrapper">
-          <div class="slide-header"><span>CELLULE AO</span><span class="slide-sub">SURVEILLANCE, CADRES & PHOTOS</span></div>
+          <div class="slide-header"><span>CELLULE AO</span><span class="slide-sub">SURVEILLANCE & DISPOSITIF</span></div>
           <div class="slide-body justify-between gap-3">
             <div class="grid grid-cols-12 gap-3 flex-1 min-h-0">
-              <div class="col-span-7 flex flex-col justify-center space-y-2 text-xs sm:text-sm">
-                <div class="editable-field" contenteditable="true"><strong>Mission :</strong> ${escapeHtml(state.aoMission || '...')}</div>
-                <div class="editable-field" contenteditable="true"><strong>Secteur de surveillance :</strong> ${escapeHtml(state.aoSecteur || '...')}</div>
-                <div class="editable-field" contenteditable="true"><strong>Points particuliers :</strong> ${escapeHtml(state.aoPointsParticuliers || '...')}</div>
-                <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Conduite à tenir :</strong> ${escapeHtml(state.aoCAT || '...')}</div>
-                <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="col-span-5 flex flex-col justify-between gap-2 text-xs">
+                <div class="space-y-1.5">
+                  <div class="editable-field" contenteditable="true"><strong>Mission :</strong> ${escapeHtml(state.aoMission || '...')}</div>
+                  <div class="editable-field" contenteditable="true"><strong>Secteur de surveillance :</strong> ${escapeHtml(state.aoSecteur || '...')}</div>
+                  <div class="editable-field" contenteditable="true"><strong>Points particuliers :</strong> ${escapeHtml(state.aoPointsParticuliers || '...')}</div>
+                  <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>Conduite à tenir :</strong> ${escapeHtml(state.aoCAT || '...')}</div>
+                </div>
+                <div class="space-y-1.5">
                   <div class="p-2 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDG :</strong> ${escapeHtml(state.aoPlaceCDG || '...')}</div>
                   <div class="p-2 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDM :</strong> ${escapeHtml(state.aoPlaceCDM || '...')}</div>
                 </div>
               </div>
 
-              <div class="col-span-5 flex items-center justify-center border border-slate-300 rounded-lg p-2 bg-slate-50 overflow-hidden">
-                ${aoPhotosHTML}
+              <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1.5 bg-slate-50 overflow-hidden">
+                <canvas data-slide-canvas="s23_ao" width="960" height="540" class="max-h-full max-w-full rounded bg-white"></canvas>
               </div>
             </div>
           </div>
@@ -2851,31 +2814,31 @@
         renderHypothesisSlide('H2', state.effracH2, state.effracOrgaH2, state.effracAnnonceH2, state.effracSortieH2, state.effracH2Photos),
         // PORTES EFFRACTION (CONDITIONNEL)
         isGraphicSlideFilled('s26_portes') ? `<div class="slide-wrapper"><div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">CROQUIS / PLAN PORTES</span></div><div class="slide-body">${renderGraphicSlideBody('s26_portes')}</div></div>` : '',
-        // ASSAUT CONSIGNES + 1 OU 2 PHOTOS
+        // ASSAUT (CDM SOUS CDG, CADRE PHOTO ÉLARGI, 1 PHOTO ANNOTÉE)
         `
         <div class="slide-wrapper">
-          <div class="slide-header"><span>ASSAUT</span><span class="slide-sub">EXÉCUTION, CADRES & PHOTOS</span></div>
+          <div class="slide-header"><span>ASSAUT</span><span class="slide-sub">EXÉCUTION & DISPOSITIF</span></div>
           <div class="slide-body justify-between gap-3">
             <div class="grid grid-cols-12 gap-3 flex-1 min-h-0">
-              <div class="col-span-7 flex flex-col justify-center space-y-2 text-xs sm:text-sm">
-                <div class="editable-field" contenteditable="true"><strong>Mission / Objectif :</strong> ${escapeHtml(state.assautMission || '...')}</div>
-                <div class="editable-field" contenteditable="true"><strong>Itinéraire :</strong> ${escapeHtml(state.assautItineraire || '...')}</div>
-                <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>CAT :</strong> ${escapeHtml(state.assautCAT || '...')}</div>
-                <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="col-span-5 flex flex-col justify-between gap-2 text-xs">
+                <div class="space-y-1.5">
+                  <div class="editable-field" contenteditable="true"><strong>Mission / Objectif :</strong> ${escapeHtml(state.assautMission || '...')}</div>
+                  <div class="editable-field" contenteditable="true"><strong>Itinéraire :</strong> ${escapeHtml(state.assautItineraire || '...')}</div>
+                  <div class="editable-field whitespace-pre-line" contenteditable="true"><strong>CAT :</strong> ${escapeHtml(state.assautCAT || '...')}</div>
+                </div>
+                <div class="space-y-1.5">
                   <div class="p-2 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDG :</strong> ${escapeHtml(state.placeCDG || '...')}</div>
                   <div class="p-2 bg-slate-100 border border-slate-400 rounded editable-field" contenteditable="true"><strong>Place du CDM :</strong> ${escapeHtml(state.placeCDM || '...')}</div>
                 </div>
               </div>
 
-              <div class="col-span-5 flex items-center justify-center border border-slate-300 rounded-lg p-2 bg-slate-50 overflow-hidden">
-                ${assautPhotosHTML}
+              <div class="col-span-7 flex items-center justify-center border border-slate-300 rounded-lg p-1.5 bg-slate-50 overflow-hidden">
+                <canvas data-slide-canvas="s28_assaut" width="960" height="540" class="max-h-full max-w-full rounded bg-white"></canvas>
               </div>
             </div>
           </div>
         </div>
         `,
-        // SCHÉMA ASSAUT (CONDITIONNEL)
-        isGraphicSlideFilled('s28_assaut') ? `<div class="slide-wrapper"><div class="slide-header"><span>ASSAUT</span><span class="slide-sub">SCHÉMA DE PROGRESSION / VUE AÉRIENNE</span></div><div class="slide-body">${renderGraphicSlideBody('s28_assaut')}</div></div>` : '',
         // CONDUITES À TENIR (CAT GÉNÉRALES & CNC)
         `
         <div class="slide-wrapper">
