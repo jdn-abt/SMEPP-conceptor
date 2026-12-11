@@ -256,7 +256,7 @@
         </div>
       </div>
 
-      <!-- Sélecteur de Mode + Actions (↺ Nouveau & ⚙️ Paramètres) -->
+      <!-- Sélecteur de Mode + Actions -->
       <div class="flex flex-col gap-2">
         <div class="bg-slate-800 p-1 rounded-lg flex border border-slate-700">
           <button id="btn-mode-edit" onclick="switchMode('edit')" class="flex-1 px-3 py-1.5 rounded-md text-xs font-bold bg-blue-600 text-white transition">
@@ -267,11 +267,18 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="resetAllData()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-amber-300 transition text-center" title="Réinitialiser le brouillon">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <button onclick="resetAllData()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-amber-300 transition text-center" title="Réinitialiser le brouillon">
             ↺ Nouveau
           </button>
-          <button onclick="openSettingsTab()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-blue-300 transition text-center" title="Paramètres d'unité & rondache">
+          <button onclick="exportDraftJSON()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-emerald-300 transition text-center" title="Exporter le dossier en JSON">
+            📤 Export JSON
+          </button>
+          <label class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-amber-200 transition text-center cursor-pointer" title="Importer un dossier JSON">
+            📥 Import JSON
+            <input type="file" accept=".json,application/json" class="hidden" onchange="importDraftJSON(event)" />
+          </label>
+          <button onclick="openSettingsTab()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-blue-300 transition text-center" title="Paramètres d'unité & rondache">
             ⚙️ Paramètres
           </button>
         </div>
@@ -1091,7 +1098,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v18';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v19';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
@@ -1132,7 +1139,7 @@
     });
 
     // =========================================================================
-    // 2. ÉTAT GLOBAL DE L'APPLICATION & SAUVEGARDE AUTOMATIQUE
+    // 2. ÉTAT GLOBAL DE L'APPLICATION, SAUVEGARDE & EXPORT/IMPORT JSON
     // =========================================================================
     const DEFAULT_CREST_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
@@ -1343,35 +1350,98 @@
       }
     }
 
+    function applyImportedStateObject(importedState) {
+      const init = createInitialState();
+      state = Object.assign(init, importedState);
+      if (importedState.blindSides) {
+        state.blindSides = Object.assign(init.blindSides, importedState.blindSides);
+      }
+      if (importedState.canvases) {
+        Object.keys(init.canvases).forEach((k) => {
+          state.canvases[k] = Object.assign(init.canvases[k], importedState.canvases[k] || {});
+        });
+      }
+      if (!Array.isArray(state.vehicles)) state.vehicles = init.vehicles;
+      if (!Array.isArray(state.personnelArticulation)) state.personnelArticulation = init.personnelArticulation;
+      state.personnelArticulation.forEach(p => {
+        if (p.secteur === undefined) p.secteur = "";
+        if (p.pointsPart === undefined) p.pointsPart = "";
+        if (!p.cellMode) {
+          const cUp = (p.cell || '').trim().toUpperCase();
+          if (cUp === 'INTER/ASSAUT' || cUp === 'INTER / ASSAUT') p.cellMode = 'INTER/ASSAUT';
+          else if (cUp === 'EFFRAC') p.cellMode = 'EFFRAC';
+          else if (cUp === 'AO') p.cellMode = 'AO';
+          else p.cellMode = 'AUTRE';
+        }
+      });
+      if (!Array.isArray(state.effracH1Photos)) state.effracH1Photos = [null, null];
+      if (!Array.isArray(state.effracH2Photos)) state.effracH2Photos = [null, null];
+    }
+
     function loadDraftFromStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        state = Object.assign(createInitialState(), parsed);
-        if (parsed.blindSides) state.blindSides = Object.assign(createInitialState().blindSides, parsed.blindSides);
-        if (parsed.canvases) {
-          const initC = createInitialState().canvases;
-          Object.keys(initC).forEach(k => {
-            state.canvases[k] = Object.assign(initC[k], parsed.canvases[k] || {});
-          });
-        }
-        if (!Array.isArray(state.vehicles)) state.vehicles = createInitialState().vehicles;
-        if (!Array.isArray(state.personnelArticulation)) state.personnelArticulation = createInitialState().personnelArticulation;
-        state.personnelArticulation.forEach(p => {
-          if (p.secteur === undefined) p.secteur = "";
-          if (p.pointsPart === undefined) p.pointsPart = "";
-          if (!p.cellMode) {
-            const cUp = (p.cell || '').trim().toUpperCase();
-            if (cUp === 'INTER/ASSAUT' || cUp === 'INTER / ASSAUT') p.cellMode = 'INTER/ASSAUT';
-            else if (cUp === 'EFFRAC') p.cellMode = 'EFFRAC';
-            else if (cUp === 'AO') p.cellMode = 'AO';
-            else p.cellMode = 'AUTRE';
-          }
-        });
-        if (!Array.isArray(state.effracH1Photos)) state.effracH1Photos = [null, null];
-        if (!Array.isArray(state.effracH2Photos)) state.effracH2Photos = [null, null];
+        if (parsed && typeof parsed === 'object') applyImportedStateObject(parsed);
       } catch (e) {}
+    }
+
+    function exportDraftJSON() {
+      try {
+        const payload = {
+          app: "SMEPP_ORDRE_INITIAL",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const targetSlug = (state.targetNom || "brouillon").toLowerCase().replace(/[^a-z0-9-_]+/gi, "_");
+        const dateSlug = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `smepp_oi_${targetSlug}_${dateSlug}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        alert("Erreur lors de l'export JSON.");
+      }
+    }
+
+    function importDraftJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const importedState = parsed && parsed.data ? parsed.data : parsed;
+          if (!importedState || typeof importedState !== "object") {
+            alert("Fichier JSON invalide.");
+            return;
+          }
+
+          if (!confirm("Remplacer le brouillon actuel par les données du fichier JSON importé ?")) {
+            return;
+          }
+
+          applyImportedStateObject(importedState);
+          saveDraftToStorage();
+          refreshAllUI();
+          if (!document.getElementById("preview-section").classList.contains("hidden")) {
+            generateAllSlides();
+          }
+          alert("Dossier JSON importé avec succès.");
+        } catch (err) {
+          alert("Impossible de lire le fichier JSON.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
     }
 
     function resetAllData() {
