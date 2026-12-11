@@ -47,6 +47,15 @@
       border-bottom: 1px solid #334155;
     }
 
+    /* Barre de visualisation & retouches collante au défilement */
+    #preview-sticky-toolbar {
+      position: sticky;
+      top: 8px;
+      z-index: 45;
+      background-color: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(8px);
+    }
+
     /* Masquage scrollbar horizontale sur onglets */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -743,7 +752,7 @@
       </div>
     </section>
 
-    <!-- ONGLET 3 : RAME VL, CELLULE AO, EFFRACTION (1 PHOTO PAR SLIDE) & ASSAUT (+ ASSAUT BIS OPTIONNEL) -->
+    <!-- ONGLET 3 : RAME VL, CELLULE AO, EFFRACTION & ASSAUT -->
     <section class="tab-panel hidden space-y-6">
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
@@ -888,7 +897,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Assaut — Consignes & Photo annotable</h2>
           <label class="flex items-center gap-2 text-xs font-bold text-amber-300 cursor-pointer">
-            <input type="checkbox" id="chk-assaut-bis" data-bind-chk="hasAssautBis" onchange="toggleConditional('assaut-bis-box', this.checked); saveDraftToStorage();" class="w-4 h-4 accent-amber-500"/>
+            <input type="checkbox" id="chk-assaut-bis" data-bind-chk="hasAssautBis" onchange="onAssautBisToggle(this.checked)" class="w-4 h-4 accent-amber-500"/>
             Assaut bis (optionnel — lié à H2)
           </label>
         </div>
@@ -915,7 +924,7 @@
           </div>
         </div>
 
-        <!-- Bloc Assaut Bis (si coché) -->
+        <!-- Bloc Assaut Bis (apparaît/disparaît immédiatement selon la case) -->
         <div id="assaut-bis-box" class="hidden pt-4 border-t border-amber-500/40 space-y-3">
           <div class="text-xs font-extrabold text-amber-300 uppercase tracking-wider">Assaut Bis (lié à l'Hypothèse H2)</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -942,12 +951,12 @@
         </div>
       </div>
 
-      <!-- ATELIER GRAPHIQUE TACTIQUE + GALERIES PHOTOS PAR CATÉGORIE (AO, ASSAUT, EFFRACTION) -->
+      <!-- ATELIER GRAPHIQUE TACTIQUE (SANS ENCART GALERIE PAR CATÉGORIE) -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 sm:p-5 space-y-4">
         <div class="flex flex-col gap-3 border-b border-slate-700 pb-3">
           <div>
             <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Atelier Graphique : AO, Assaut & Effraction</h2>
-            <p class="text-xs text-slate-400">Ajoutez d'autres photos dans chaque catégorie et cliquez sur une vignette pour la charger dans le canevas.</p>
+            <p class="text-xs text-slate-400">Zoomez/déplacez l'image, cliquez sur un tracé ou un pion pour le déplacer ou le pivoter, et placez les personnels EFFRAC, ASSAUT ou AO.</p>
           </div>
           <div class="w-full">
             <select id="select-canvas-tactique" onchange="selectCanvasKey('tactique', this.value)" class="w-full max-w-full truncate bg-slate-900 border border-blue-500 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none">
@@ -956,42 +965,6 @@
               <option value="s28_assaut_bis">ASSAUT BIS : Photo & positions personnels</option>
               <option value="s26_portes">EFFRACTION : Photo / Croquis à modifier</option>
             </select>
-          </div>
-        </div>
-
-        <!-- Galeries supplémentaires par catégorie -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-900/70 p-3 rounded-lg border border-slate-700">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-emerald-400 uppercase">Photos AO</span>
-              <label class="px-2 py-0.5 bg-emerald-700 hover:bg-emerald-600 rounded text-[10px] font-bold text-white cursor-pointer">
-                + Photo
-                <input type="file" accept="image/*" multiple class="hidden" onchange="addCategoryPhotos('aoGallery', 's23_ao', event)" />
-              </label>
-            </div>
-            <div id="gallery-ao" class="flex flex-wrap gap-1.5 min-h-[44px]"></div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-blue-400 uppercase">Photos Assaut</span>
-              <label class="px-2 py-0.5 bg-blue-700 hover:bg-blue-600 rounded text-[10px] font-bold text-white cursor-pointer">
-                + Photo
-                <input type="file" accept="image/*" multiple class="hidden" onchange="addCategoryPhotos('assautGallery', 's28_assaut', event)" />
-              </label>
-            </div>
-            <div id="gallery-assaut" class="flex flex-wrap gap-1.5 min-h-[44px]"></div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-amber-400 uppercase">Photos Effraction</span>
-              <label class="px-2 py-0.5 bg-amber-600 hover:bg-amber-500 rounded text-[10px] font-bold text-black cursor-pointer">
-                + Photo
-                <input type="file" accept="image/*" multiple class="hidden" onchange="addCategoryPhotos('effracGallery', 's26_portes', event)" />
-              </label>
-            </div>
-            <div id="gallery-effrac" class="flex flex-wrap gap-1.5 min-h-[44px]"></div>
           </div>
         </div>
 
@@ -1127,7 +1100,7 @@
 
   <!-- ZONE 2 : VISUALISATION AVANT EXTRACTION (RETOUCHES DIRECTES & EXPORT PDF) -->
   <section id="preview-section" class="hidden flex-1 w-full bg-slate-950 py-4 px-3">
-    <div class="max-w-5xl mx-auto mb-5 bg-slate-900 border border-slate-700 rounded-xl p-3.5 space-y-3 no-print shadow-lg">
+    <div id="preview-sticky-toolbar" class="max-w-5xl mx-auto mb-5 border border-slate-700 rounded-xl p-3.5 space-y-3 no-print shadow-xl">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-sm font-extrabold text-white uppercase tracking-wide">Visualisation & Retouches avant extraction</h2>
@@ -1169,7 +1142,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v22';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v23';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
@@ -1294,7 +1267,6 @@
         aoPlaceCDG: "",
         aoPlaceCDM: "",
 
-        // 1 photo unique par slide H1 & H2
         effracH1: "",
         effracOrgaH1: "",
         effracAnnonceH1: "Dès ouverture, annoncer « OUVERT / LIBRE » puis « GENDARMERIE »",
@@ -1307,7 +1279,6 @@
         effracSortieH2: "",
         effracH2Photos: [null],
 
-        // Assaut + Assaut bis optionnel lié à H2
         assautMission: "",
         assautItineraire: "",
         assautCAT: "",
@@ -1320,11 +1291,6 @@
         assautBisCAT: "",
         assautBisPlaceCDG: "",
         assautBisPlaceCDM: "",
-
-        // Galeries supplémentaires par catégorie dans l'Atelier Graphique
-        aoGallery: [],
-        assautGallery: [],
-        effracGallery: [],
 
         catList: [
           "Allumage CAM dans le SOUM",
@@ -1462,9 +1428,6 @@
       });
       state.effracH1Photos = [Array.isArray(state.effracH1Photos) ? (state.effracH1Photos[0] || null) : null];
       state.effracH2Photos = [Array.isArray(state.effracH2Photos) ? (state.effracH2Photos[0] || null) : null];
-      if (!Array.isArray(state.aoGallery)) state.aoGallery = [];
-      if (!Array.isArray(state.assautGallery)) state.assautGallery = [];
-      if (!Array.isArray(state.effracGallery)) state.effracGallery = [];
     }
 
     function loadDraftFromStorage() {
@@ -1684,6 +1647,16 @@
       computeTargetAge(formatted);
     }
 
+    function onAssautBisToggle(checked) {
+      state.hasAssautBis = !!checked;
+      toggleConditional('assaut-bis-box', state.hasAssautBis);
+      saveDraftToStorage();
+      if (state.hasAssautBis) {
+        const box = document.getElementById('assaut-bis-box');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
     function bindInputs() {
       document.querySelectorAll('[data-bind]').forEach(el => {
         const key = el.getAttribute('data-bind');
@@ -1699,6 +1672,9 @@
         el.checked = !!state[key];
         el.onchange = () => {
           state[key] = el.checked;
+          if (key === 'hasAssautBis') {
+            toggleConditional('assaut-bis-box', el.checked);
+          }
           saveDraftToStorage();
         };
       });
@@ -1715,7 +1691,6 @@
       document.getElementById('target-photo-count').textContent = `${state.targetPhotos.length} photo(s)`;
       renderCrestPreviews();
       renderSlotPhotoPreviews();
-      renderCategoryGalleries();
     }
 
     function updateDefaultUnit(val) {
@@ -1882,71 +1857,6 @@
       renderSlotPhotoPreviews();
       saveDraftToStorage();
       alert(`Image annotée injectée dans ${targetArrayKey === 'effracH1Photos' ? 'Hypothèse H1' : 'Hypothèse H2'}.`);
-    }
-
-    function addCategoryPhotos(galleryKey, defaultCanvasKey, event) {
-      const files = Array.from((event.target && event.target.files) || []);
-      if (!files.length) return;
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          compressImageDataUrl(ev.target.result, 1280, 0.82, (compressed) => {
-            if (!Array.isArray(state[galleryKey])) state[galleryKey] = [];
-            state[galleryKey].push(compressed);
-            renderCategoryGalleries();
-            saveDraftToStorage();
-          });
-        };
-        reader.readAsDataURL(file);
-      });
-      event.target.value = '';
-    }
-
-    function loadGalleryPhotoToCanvas(galleryKey, idx, canvasKey) {
-      const src = state[galleryKey]?.[idx];
-      if (!src) return;
-      state.canvases[canvasKey].bg = src;
-      state.canvases[canvasKey].viewZoom = 1;
-      state.canvases[canvasKey].viewPanX = 0;
-      state.canvases[canvasKey].viewPanY = 0;
-      editors.tactique.currentKey = canvasKey;
-      editors.tactique.selectedShapeIdx = -1;
-      const sel = document.getElementById('select-canvas-tactique');
-      if (sel) sel.value = canvasKey;
-      buildToolbar('tactique');
-      redrawCanvas('tactique');
-      renderSlotPhotoPreviews();
-      saveDraftToStorage();
-    }
-
-    function removeGalleryPhoto(galleryKey, idx) {
-      if (!Array.isArray(state[galleryKey])) return;
-      state[galleryKey].splice(idx, 1);
-      renderCategoryGalleries();
-      saveDraftToStorage();
-    }
-
-    function renderCategoryGalleries() {
-      const configs = [
-        { galleryKey: 'aoGallery', containerId: 'gallery-ao', canvasKey: 's23_ao' },
-        { galleryKey: 'assautGallery', containerId: 'gallery-assaut', canvasKey: 's28_assaut' },
-        { galleryKey: 'effracGallery', containerId: 'gallery-effrac', canvasKey: 's26_portes' }
-      ];
-      configs.forEach(cfg => {
-        const el = document.getElementById(cfg.containerId);
-        if (!el) return;
-        const list = state[cfg.galleryKey] || [];
-        if (!list.length) {
-          el.innerHTML = `<span class="text-[10px] text-slate-500 italic">Aucune photo ajoutée</span>`;
-          return;
-        }
-        el.innerHTML = list.map((src, idx) => `
-          <div class="relative group w-12 h-9 rounded overflow-hidden border border-slate-600 bg-slate-950 shrink-0">
-            <img src="${src}" onclick="loadGalleryPhotoToCanvas('${cfg.galleryKey}', ${idx}, '${cfg.canvasKey}')" class="w-full h-full object-cover cursor-pointer" title="Charger dans le canevas" />
-            <button onclick="removeGalleryPhoto('${cfg.galleryKey}', ${idx})" class="absolute top-0 right-0 bg-black/75 text-red-300 text-[9px] px-1 leading-tight" title="Supprimer">✕</button>
-          </div>
-        `).join('');
-      });
     }
 
     function renderSlotPhotoPreviews() {
@@ -3049,7 +2959,7 @@
       canvas.addEventListener('mousemove', moveDraw);
       window.addEventListener('mouseup', endDraw);
       canvas.addEventListener('touchstart', startDraw, { passive: false });
-      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchmove', moveDraw, { passive: false });
       window.addEventListener('touchend', endDraw);
     }
 
@@ -3486,7 +3396,6 @@
       `;
     }
 
-    // Une photo unique par slide Hypothèse H1 / H2
     function renderHypothesisSlide(label, hypText, orgaText, annonceText, sortieText, photos) {
       const singlePhoto = (photos && photos[0]) ? photos[0] : null;
       const photoHTML = singlePhoto
@@ -3929,7 +3838,7 @@
         renderAOPersonnelEditor();
         renderRameLivePreview();
         renderSlotPhotoPreviews();
-        renderCategoryGalleries();
+        toggleConditional('assaut-bis-box', !!state.hasAssautBis);
         buildToolbar('tactique');
         redrawCanvas('tactique');
       }
