@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Générateur SMEPP — Ordre Initial PSIG SABRE</title>
+  <title>Générateur SMEPP — Ordre Initial</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -240,43 +240,36 @@
   <header id="top-header" class="bg-slate-900 border-b border-slate-700 px-4 py-3 z-50">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div id="header-crest-preview" class="w-11 h-11 rounded-full bg-white flex items-center justify-center overflow-hidden border-2 border-slate-500 shrink-0">
-          <svg viewBox="0 0 100 100" class="w-full h-full">
-            <circle cx="50" cy="50" r="48" fill="#000" stroke="#fff" stroke-width="2"/>
-            <path d="M 12 50 A 38 38 0 0 1 88 50 Z" fill="#b91c1c"/>
-            <path d="M 12 50 A 38 38 0 0 0 88 50 Z" fill="#15803d"/>
-            <text x="50" y="22" font-size="8.5" font-weight="900" fill="#fff" text-anchor="middle">PSIG SABRE</text>
-            <text x="50" y="62" font-size="22" font-weight="900" fill="#facc15" text-anchor="middle">N</text>
-            <text x="50" y="86" font-size="6.8" font-weight="800" fill="#fff" text-anchor="middle">LA ROCHE-SUR-YON</text>
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base md:text-lg font-extrabold tracking-wide text-white leading-tight">
-              GÉNÉRATEUR SMEPP — ORDRE INITIAL
-            </h1>
-            <span id="autosave-indicator" class="text-[10px] font-semibold text-emerald-400 bg-emerald-950/70 border border-emerald-700/50 px-2 py-0.5 rounded-full">
-              Sauvegarde auto active
-            </span>
-          </div>
-          <p class="text-xs text-slate-400">PSIG SABRE • LA ROCHE-SUR-YON • Format Paysage 16:9</p>
+        <div id="header-crest-preview" class="w-12 h-12 rounded-full bg-white flex items-center justify-center overflow-hidden border-2 border-slate-500 shrink-0"></div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h1 class="text-base md:text-lg font-extrabold tracking-wide text-white leading-tight">
+            GÉNÉRATEUR SMEPP — ORDRE INITIAL
+          </h1>
+          <span id="autosave-indicator" class="text-[10px] font-semibold text-emerald-400 bg-emerald-950/70 border border-emerald-700/50 px-2 py-0.5 rounded-full">
+            Sauvegarde auto active
+          </span>
         </div>
       </div>
 
-      <!-- Sélecteur de Mode & Bouton Nouveau -->
-      <div class="flex flex-wrap items-center gap-2">
+      <!-- Sélecteur de Mode + Actions (↺ Nouveau & ⚙️ Paramètres) -->
+      <div class="flex flex-col gap-2">
         <div class="bg-slate-800 p-1 rounded-lg flex border border-slate-700">
-          <button id="btn-mode-edit" onclick="switchMode('edit')" class="px-3 py-1.5 rounded-md text-xs font-bold bg-blue-600 text-white transition">
+          <button id="btn-mode-edit" onclick="switchMode('edit')" class="flex-1 px-3 py-1.5 rounded-md text-xs font-bold bg-blue-600 text-white transition">
             1. Saisie & Préparation
           </button>
-          <button id="btn-mode-preview" onclick="switchMode('preview')" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition">
+          <button id="btn-mode-preview" onclick="switchMode('preview')" class="flex-1 px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition">
             2. Aperçu, Retouches & PDF
           </button>
         </div>
 
-        <button onclick="resetAllData()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-amber-300 transition" title="Réinitialiser le brouillon">
-          ↺ Nouveau
-        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="resetAllData()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-amber-300 transition text-center" title="Réinitialiser le brouillon">
+            ↺ Nouveau
+          </button>
+          <button onclick="openSettingsTab()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-blue-300 transition text-center" title="Paramètres d'unité & rondache">
+            ⚙️ Paramètres
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -731,7 +724,7 @@
         <div id="rame-live-preview" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- EFFRACTION : 2 SLIDES DISTINCTES (H1 & H2), CHACUNE AVEC ORGANISATION, ANNONCE OUVERT/LIBRE, SORTIE & 1-2 PHOTOS -->
+      <!-- EFFRACTION : 2 SLIDES DISTINCTES (H1 & H2) -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-5">
         <div class="border-b border-slate-700 pb-2">
           <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Effraction — Slide H1 & Slide H2 (1 à 2 photos par hypothèse)</h2>
@@ -759,7 +752,6 @@
               <input type="text" data-bind="effracSortieH1" placeholder="Sortie Effrac pour H1..." class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
             </div>
 
-            <!-- 1 ou 2 photos H1 -->
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="text-[11px] font-bold text-blue-300 uppercase">Photos H1 (1 ou 2 photos)</div>
               <div class="grid grid-cols-2 gap-2">
@@ -807,7 +799,6 @@
               <input type="text" data-bind="effracSortieH2" placeholder="Sortie Effrac pour H2..." class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white" />
             </div>
 
-            <!-- 1 ou 2 photos H2 -->
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="text-[11px] font-bold text-blue-300 uppercase">Photos H2 (1 ou 2 photos)</div>
               <div class="grid grid-cols-2 gap-2">
@@ -1059,7 +1050,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v8';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v9';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE AU DÉFILEMENT
@@ -1082,13 +1073,9 @@
     // =========================================================================
     const DEFAULT_CREST_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="96" fill="#000000" stroke="#ffffff" stroke-width="4"/>
-        <circle cx="100" cy="100" r="88" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-dasharray="180 400"/>
-        <path d="M 24 100 A 76 76 0 0 1 176 100 Z" fill="#b91c1c"/>
-        <path d="M 24 100 A 76 76 0 0 0 176 100 Z" fill="#15803d"/>
-        <text x="100" y="34" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">PSIG SABRE</text>
-        <text x="100" y="122" font-family="Georgia, serif" font-size="48" font-weight="900" fill="#facc15" text-anchor="middle">N</text>
-        <text x="100" y="176" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">LA ROCHE-SUR-YON</text>
+        <circle cx="100" cy="100" r="94" fill="#0f172a" stroke="#ffffff" stroke-width="5"/>
+        <text x="100" y="92" font-family="Arial, sans-serif" font-size="18" font-weight="900" fill="#ffffff" text-anchor="middle">RONDACHE</text>
+        <text x="100" y="122" font-family="Arial, sans-serif" font-size="24" font-weight="900" fill="#facc15" text-anchor="middle">PSIG</text>
       </svg>
     `);
 
@@ -1161,7 +1148,6 @@
           s18_charlie: false,
           s19_delta: false
         },
-        // Effraction H1 & H2 (chacune : hypothèse, organisation, annonce, sortie, 1-2 photos)
         effracH1: "",
         effracOrgaH1: "",
         effracAnnonceH1: "Dès ouverture, annoncer « OUVERT / LIBRE » puis « GENDARMERIE »",
@@ -1174,7 +1160,6 @@
         effracSortieH2: "",
         effracH2Photos: [null, null],
 
-        // Assaut consignes + 1-2 photos
         assautMission: "",
         assautItineraire: "",
         assautCAT: "",
@@ -1251,6 +1236,11 @@
       state.crestImg = savedCrest;
       saveDraftToStorage();
       refreshAllUI();
+    }
+
+    function openSettingsTab() {
+      switchMode('edit');
+      showTab(5);
     }
 
     // =========================================================================
@@ -1503,7 +1493,6 @@
       saveDraftToStorage();
     }
 
-    // Gestion photos H1 (1-2), H2 (1-2) et Assaut (1-2) avec recadrage
     function handleSlotPhotoUpload(arrayKey, slotIdx, e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1844,7 +1833,7 @@
     // 7. MODULE DE RECADRAGE D'IMAGE (CROP MODAL)
     // =========================================================================
     const cropState = {
-      target: null, // string group ('terrain' | 'tactique') OR { targetArray, slotIdx }
+      target: null,
       img: null,
       box: { x: 0, y: 0, w: 0, h: 0 },
       dragMode: null,
@@ -2624,10 +2613,10 @@
           <div class="p-3 bg-slate-100 border-l-4 border-red-700 editable-field" contenteditable="true"><strong>ME 3 :</strong> ${escapeHtml(state.me3 || 'Non renseigné')}</div>
         </div>
         `,
-        // I. SITUATION E
+        // I. SITUATION E (3 ENCARTS RAPPROCHÉS AVEC LÉGER ESPACEMENT)
         `
         <div class="slide-header"><span>I. SITUATION</span><span class="slide-sub">E — CADRE LÉGAL • AMIS • POPULATION / MÉDIAS</span></div>
-        <div class="slide-body justify-between gap-2 text-sm">
+        <div class="slide-body justify-start gap-2.5 text-sm">
           <div class="p-2.5 bg-slate-100 border-l-4 border-blue-900 rounded space-y-1">
             <div class="font-black uppercase text-xs text-blue-950">Cadre Légal</div>
             <div class="editable-field" contenteditable="true">
@@ -2884,15 +2873,15 @@
         nav.classList.add('hidden');
         preview.classList.remove('hidden');
         generateAllSlides();
-        btnPrev.className = "px-3 py-1.5 rounded-md text-xs font-bold bg-blue-600 text-white transition";
-        btnEdit.className = "px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition";
+        btnPrev.className = "flex-1 px-3 py-1.5 rounded-md text-xs font-bold bg-blue-600 text-white transition";
+        btnEdit.className = "flex-1 px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition";
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         preview.classList.add('hidden');
         editor.classList.remove('hidden');
         nav.classList.remove('hidden');
-        btnEdit.className = "px-3 py-1.5 rounded-md text-xs font-bold bg-blue-600 text-white transition";
-        btnPrev.className = "px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition";
+        btnEdit.className = "flex-1 px-3 py-1.5 rounded-md text-xs font-bold bg-blue-600 text-white transition";
+        btnPrev.className = "flex-1 px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition";
       }
     }
 
