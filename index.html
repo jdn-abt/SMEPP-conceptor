@@ -806,11 +806,11 @@
         </div>
       </div>
 
-      <!-- EFFRACTION : 2 SLIDES DISTINCTES (H1 & H2) — BOUTON CHOISIR / RECADRER IDENTIQUE À ASSAUT -->
+      <!-- EFFRACTION : 2 SLIDES DISTINCTES (H1 & H2) — CONSIGNE MISE À JOUR & SANS BOUTON 🎨 -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-5">
         <div class="border-b border-slate-700 pb-2">
           <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Effraction — Slide H1 & Slide H2 (1 photo par slide)</h2>
-          <p class="text-xs text-slate-400">Chaque hypothèse s'affiche sur sa slide (consignes à gauche, photo à droite) ; cliquez sur 🎨 pour charger la photo dans l'Atelier Graphique.</p>
+          <p class="text-xs text-slate-400">Ajoutez du texte, des formes et les positions des personnels sur la photo dans l'atelier ci-dessous.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -842,7 +842,6 @@
                   📷 Choisir / Recadrer
                   <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('effracH1Photos', 0, event)" />
                 </label>
-                <button onclick="sendPhotoToGraphicEditor('effracH1Photos', 0)" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-500 rounded-lg text-xs font-bold text-black" title="Modifier dans Atelier Graphique">🎨</button>
                 <button onclick="clearSlotPhoto('effracH1Photos', 0)" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕</button>
               </div>
             </div>
@@ -876,7 +875,6 @@
                   📷 Choisir / Recadrer
                   <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('effracH2Photos', 0, event)" />
                 </label>
-                <button onclick="sendPhotoToGraphicEditor('effracH2Photos', 0)" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-500 rounded-lg text-xs font-bold text-black" title="Modifier dans Atelier Graphique">🎨</button>
                 <button onclick="clearSlotPhoto('effracH2Photos', 0)" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕</button>
               </div>
             </div>
@@ -1132,17 +1130,17 @@
         <button onclick="adjustSelectedPreviewMediaScale(-0.1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-white" title="Rétrécir l'image sélectionnée">Image −</button>
         <button onclick="adjustSelectedPreviewMediaScale(0.1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-white" title="Agrandir l'image sélectionnée">Image +</button>
         <button onclick="cropSelectedPreviewMedia()" class="px-2.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 font-bold text-white" title="Rogner l'image sélectionnée">✂ Rogner image</button>
-        <button onclick="resetSelectedPreviewMedia()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300" title="Réinitialiser position, taille et rognage de l'image">↺ Reset image</button>
+        <button onclick="resetSelectedPreviewMedia()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300" title="Réinitialiser position, taille et rognage">↺ Reset</button>
+        <button onclick="switchMode('edit')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-white">
+          ← Retour saisie
+        </button>
       </div>
     </div>
 
     <div id="slides-container"></div>
 
-    <!-- Boutons placés tout en bas de la page de visualisation -->
-    <div class="max-w-5xl mx-auto mt-6 mb-4 bg-slate-900 border border-slate-700 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 no-print shadow-lg">
-      <button onclick="switchMode('edit')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white">
-        ← Retour saisie
-      </button>
+    <!-- Bouton Exporter PDF Paysage tout en bas de la page de visualisation -->
+    <div class="max-w-5xl mx-auto mt-6 mb-4 bg-slate-900 border border-slate-700 rounded-xl p-3.5 flex items-center justify-end no-print shadow-lg">
       <button onclick="triggerPrintPDF()" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-bold text-white shadow">
         🖨️ Exporter PDF Paysage
       </button>
@@ -1150,7 +1148,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v27';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v28';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
@@ -1849,26 +1847,6 @@
       saveDraftToStorage();
     }
 
-    function sendPhotoToGraphicEditor(arrayKey, slotIdx) {
-      const src = state[arrayKey]?.[slotIdx];
-      if (!src) {
-        alert("Aucune photo présente sur cet emplacement.");
-        return;
-      }
-      const targetKey = arrayKey === 'effracH1Photos' ? 's26_h1' : 's26_h2';
-      state.canvases[targetKey].bg = src;
-      state.canvases[targetKey].viewZoom = 1;
-      state.canvases[targetKey].viewPanX = 0;
-      state.canvases[targetKey].viewPanY = 0;
-      editors.tactique.currentKey = targetKey;
-      editors.tactique.selectedShapeIdx = -1;
-      populateTactiqueCanvasSelect();
-      buildToolbar('tactique');
-      redrawCanvas('tactique');
-      saveDraftToStorage();
-      document.getElementById('stage-tactique').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
     function exportGraphicToHypothesis(targetArrayKey) {
       const key = editors.tactique.currentKey;
       const cData = state.canvases[key];
@@ -1925,22 +1903,6 @@
       saveDraftToStorage();
     }
 
-    function editExtraPhotoSlideInCanvas(idx) {
-      const item = state.extraPhotoSlides[idx];
-      if (!item) return;
-      if (!state.canvases[item.canvasKey]) {
-        state.canvases[item.canvasKey] = { bg: item.photo || null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 };
-      } else if (!state.canvases[item.canvasKey].bg && item.photo) {
-        state.canvases[item.canvasKey].bg = item.photo;
-      }
-      editors.tactique.currentKey = item.canvasKey;
-      editors.tactique.selectedShapeIdx = -1;
-      populateTactiqueCanvasSelect();
-      buildToolbar('tactique');
-      redrawCanvas('tactique');
-      document.getElementById('stage-tactique').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
     function removeExtraPhotoSlide(idx) {
       const item = state.extraPhotoSlides[idx];
       if (item && state.canvases[item.canvasKey]) {
@@ -1979,7 +1941,6 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="editExtraPhotoSlideInCanvas(${idx})" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-500 rounded-lg text-xs font-bold text-black" title="Annoter dans l'Atelier Graphique">🎨</button>
             <button onclick="removeExtraPhotoSlide(${idx})" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕</button>
           </div>
         </div>
@@ -3161,7 +3122,7 @@
           redrawCanvas('tactique');
           document.querySelectorAll(`canvas[data-slide-canvas]`).forEach(cvs => {
             const k = cvs.getAttribute('data-slide-canvas');
-            renderShapesToCtx(cvs.getContext('2d'), 960, 540, state.canvases[k], null, -1, false);
+            renderShapesToCtx(cvs.getContext('2d'), 960, 540, state.canvases[k] || { bg: null, shapes: [] }, null, -1, false);
           });
         });
         if (cachedImg) {
@@ -3264,7 +3225,7 @@
       canvas.height = 540;
       const ctx = canvas.getContext('2d');
       const ed = editors[group];
-      renderShapesToCtx(ctx, 960, 540, state.canvases[ed.currentKey], extraShape, ed.selectedShapeIdx, true);
+      renderShapesToCtx(ctx, 960, 540, state.canvases[ed.currentKey] || { bg: null, shapes: [] }, extraShape, ed.selectedShapeIdx, true);
     }
 
     // =========================================================================
@@ -3784,10 +3745,10 @@
           <div class="slide-body">${renderGraphicSlideBody('s21_demot', state.demotAddr)}</div>
         </div>
         ` : '',
-        // CELLULE AO (AVANT EFFRACTION) + PHOTOS SUPPLÉMENTAIRES AO
+        // AO (AVANT EFFRACTION) + PHOTOS SUPPLÉMENTAIRES AO
         `
         <div class="slide-wrapper">
-          <div class="slide-header"><span>CELLULE AO</span><span class="slide-sub">SURVEILLANCE & DISPOSITIF</span></div>
+          <div class="slide-header"><span>AO</span><span class="slide-sub">SURVEILLANCE & DISPOSITIF</span></div>
           <div class="slide-body justify-between gap-3">
             <div class="grid grid-cols-12 gap-3 flex-1 min-h-0">
               <div class="col-span-5 flex flex-col justify-between gap-1.5 text-[11px] overflow-y-auto">
@@ -3811,7 +3772,7 @@
         `,
         ...extraAOSlides,
 
-        // EFFRACTION SLIDE H1 + SLIDE H2 (PAS DE SLIDE SUPPLÉMENTAIRE PHOTO SEULE) + PHOTOS SUPPLÉMENTAIRES EFFRACTION + PORTES
+        // EFFRACTION SLIDE H1 + SLIDE H2 + PHOTOS SUPPLÉMENTAIRES EFFRACTION + PORTES
         renderHypothesisSlide('H1', state.effracH1, state.effracOrgaH1, state.effracAnnonceH1, state.effracSortieH1, state.effracH1Photos, 's26_h1'),
         renderHypothesisSlide('H2', state.effracH2, state.effracOrgaH2, state.effracAnnonceH2, state.effracSortieH2, state.effracH2Photos, 's26_h2'),
         ...extraEffracSlides,
