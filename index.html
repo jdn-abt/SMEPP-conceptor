@@ -806,7 +806,7 @@
         </div>
       </div>
 
-      <!-- EFFRACTION : 2 SLIDES DISTINCTES (H1 & H2) — CONSIGNE MISE À JOUR & SANS BOUTON 🎨 -->
+      <!-- EFFRACTION : 2 SLIDES DISTINCTES (H1 & H2) -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-5">
         <div class="border-b border-slate-700 pb-2">
           <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Effraction — Slide H1 & Slide H2 (1 photo par slide)</h2>
@@ -1102,11 +1102,32 @@
   <!-- ZONE 2 : VISUALISATION AVANT EXTRACTION (RETOUCHES DIRECTES & EXPORT PDF) -->
   <section id="preview-section" class="hidden flex-1 w-full bg-slate-950 py-4 px-3">
     <div id="preview-sticky-toolbar" class="max-w-5xl mx-auto mb-5 border border-slate-700 rounded-xl p-3.5 space-y-3 no-print shadow-xl">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-start justify-between gap-2">
         <div>
           <h2 class="text-sm font-extrabold text-white uppercase tracking-wide">Visualisation & Retouches avant extraction</h2>
           <p class="text-[11px] text-slate-400">Cliquez sur un élément pour le sélectionner, puis utilisez les flèches pour le déplacer.</p>
         </div>
+        <button onclick="switchMode('edit')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white shrink-0">
+          ← Retour saisie
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <!-- Pavé directionnel de déplacement pour l'élément sélectionné (image ou texte) -->
+          <div class="inline-flex items-center gap-1 bg-slate-800 border border-slate-600 rounded-lg px-1.5 py-1">
+            <button onclick="nudgeSelectedPreviewItem(-8, 0)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer à gauche">←</button>
+            <button onclick="nudgeSelectedPreviewItem(0, -8)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer vers le haut">↑</button>
+            <button onclick="nudgeSelectedPreviewItem(0, 8)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer vers le bas">↓</button>
+            <button onclick="nudgeSelectedPreviewItem(8, 0)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer à droite">→</button>
+          </div>
+
+          <button onclick="adjustSelectedPreviewMediaScale(-0.1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-white" title="Rétrécir l'image sélectionnée">Image −</button>
+          <button onclick="adjustSelectedPreviewMediaScale(0.1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-white" title="Agrandir l'image sélectionnée">Image +</button>
+          <button onclick="cropSelectedPreviewMedia()" class="px-2.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 font-bold text-white" title="Rogner l'image sélectionnée">✂ Rogner image</button>
+          <button onclick="resetSelectedPreviewMedia()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300" title="Réinitialiser position, taille et rognage">↺ Reset</button>
+        </div>
+
         <div class="flex items-center gap-1.5">
           <button onclick="stepSlide(-1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200" title="Slide précédente">◀</button>
           <select id="jump-slide-select" onchange="jumpToSlide(this.value)" class="bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs font-bold text-amber-300">
@@ -1114,26 +1135,6 @@
           </select>
           <button onclick="stepSlide(1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200" title="Slide suivante">▶</button>
         </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800 text-xs">
-        <!-- Pavé directionnel de déplacement pour l'élément sélectionné (image ou texte) -->
-        <div class="inline-flex items-center gap-1 bg-slate-800 border border-slate-600 rounded-lg px-1.5 py-1">
-          <button onclick="nudgeSelectedPreviewItem(-8, 0)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer à gauche">←</button>
-          <button onclick="nudgeSelectedPreviewItem(0, -8)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer vers le haut">↑</button>
-          <button onclick="nudgeSelectedPreviewItem(0, 8)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer vers le bas">↓</button>
-          <button onclick="nudgeSelectedPreviewItem(8, 0)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer à droite">→</button>
-        </div>
-
-        <div class="h-5 w-px bg-slate-700 mx-0.5 hidden sm:block"></div>
-
-        <button onclick="adjustSelectedPreviewMediaScale(-0.1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-white" title="Rétrécir l'image sélectionnée">Image −</button>
-        <button onclick="adjustSelectedPreviewMediaScale(0.1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-white" title="Agrandir l'image sélectionnée">Image +</button>
-        <button onclick="cropSelectedPreviewMedia()" class="px-2.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 font-bold text-white" title="Rogner l'image sélectionnée">✂ Rogner image</button>
-        <button onclick="resetSelectedPreviewMedia()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300" title="Réinitialiser position, taille et rognage">↺ Reset</button>
-        <button onclick="switchMode('edit')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-white">
-          ← Retour saisie
-        </button>
       </div>
     </div>
 
@@ -1148,7 +1149,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v28';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v29';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
@@ -1298,7 +1299,6 @@
         assautBisPlaceCDG: "",
         assautBisPlaceCDM: "",
 
-        // Slides photo supplémentaires nommées librement (catégorie: 'AO' | 'Effraction' | 'Assaut')
         extraPhotoSlides: [],
 
         catList: [
@@ -1326,7 +1326,6 @@
           s23_ao: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
           s26_h1: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
           s26_h2: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
-          s26_portes: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
           s28_assaut: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
           s28_assaut_bis: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 }
         }
@@ -1830,6 +1829,20 @@
       saveDraftToStorage();
     }
 
+    function syncHypothesisToGraphicCanvas(arrayKey, photoDataUrl) {
+      const targetKey = arrayKey === 'effracH1Photos' ? 's26_h1' : 's26_h2';
+      if (!state.canvases[targetKey]) {
+        state.canvases[targetKey] = { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 };
+      }
+      state.canvases[targetKey].bg = photoDataUrl || null;
+      state.canvases[targetKey].viewZoom = 1;
+      state.canvases[targetKey].viewPanX = 0;
+      state.canvases[targetKey].viewPanY = 0;
+      if (editors.tactique.currentKey === targetKey) {
+        redrawCanvas('tactique');
+      }
+    }
+
     function handleSlotPhotoUpload(arrayKey, slotIdx, e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1843,6 +1856,7 @@
 
     function clearSlotPhoto(arrayKey, slotIdx) {
       state[arrayKey][slotIdx] = null;
+      syncHypothesisToGraphicCanvas(arrayKey, null);
       renderSlotPhotoPreviews();
       saveDraftToStorage();
     }
@@ -1955,8 +1969,7 @@
         { value: 's26_h1', label: 'EFFRACTION H1 : Photo & annotations' },
         { value: 's26_h2', label: 'EFFRACTION H2 : Photo & annotations' },
         { value: 's28_assaut', label: 'ASSAUT : Photo & positions personnels' },
-        { value: 's28_assaut_bis', label: 'ASSAUT BIS : Photo & positions personnels' },
-        { value: 's26_portes', label: 'EFFRACTION : Croquis / Plan portes' }
+        { value: 's28_assaut_bis', label: 'ASSAUT BIS : Photo & positions personnels' }
       ];
       const extraOptions = (state.extraPhotoSlides || []).map((item, idx) => ({
         value: item.canvasKey,
@@ -2545,6 +2558,7 @@
           renderSlotPhotoPreviews();
         } else if (target && target.targetArray) {
           state[target.targetArray][target.slotIdx] = compressed;
+          syncHypothesisToGraphicCanvas(target.targetArray, compressed);
           renderSlotPhotoPreviews();
         }
         closeCropModal();
@@ -2706,7 +2720,7 @@
       const selShape = (ed.selectedShapeIdx >= 0 && cData?.shapes[ed.selectedShapeIdx]) ? cData.shapes[ed.selectedShapeIdx] : null;
       const angleDeg = selShape ? (selShape.rotation || 0) : 0;
       const hasTextSelected = selShape && (selShape.type === 'text' || selShape.type === 'role_pin' || selShape.type === 'ao_pin');
-      const showHypExport = group === 'tactique' && (key === 's26_h1' || key === 's26_h2' || key === 's26_portes');
+      const showHypExport = group === 'tactique' && (key === 's26_h1' || key === 's26_h2');
 
       const container = document.getElementById(`toolbar-${group}`);
       container.innerHTML = `
@@ -3772,11 +3786,10 @@
         `,
         ...extraAOSlides,
 
-        // EFFRACTION SLIDE H1 + SLIDE H2 + PHOTOS SUPPLÉMENTAIRES EFFRACTION + PORTES
+        // EFFRACTION SLIDE H1 + SLIDE H2 + PHOTOS SUPPLÉMENTAIRES EFFRACTION
         renderHypothesisSlide('H1', state.effracH1, state.effracOrgaH1, state.effracAnnonceH1, state.effracSortieH1, state.effracH1Photos, 's26_h1'),
         renderHypothesisSlide('H2', state.effracH2, state.effracOrgaH2, state.effracAnnonceH2, state.effracSortieH2, state.effracH2Photos, 's26_h2'),
         ...extraEffracSlides,
-        isGraphicSlideFilled('s26_portes') ? `<div class="slide-wrapper"><div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">CROQUIS / PLAN PORTES</span></div><div class="slide-body">${renderGraphicSlideBody('s26_portes')}</div></div>` : '',
 
         // ASSAUT + ASSAUT BIS OPTIONNEL + PHOTOS SUPPLÉMENTAIRES ASSAUT
         `
