@@ -155,15 +155,6 @@
       background-color: rgba(245, 158, 11, 0.12);
     }
 
-    .preview-move-mode .editable-field {
-      cursor: grab !important;
-      outline: 2px dashed #f59e0b !important;
-      background-color: rgba(245, 158, 11, 0.08);
-    }
-    .preview-move-mode .editable-field:active {
-      cursor: grabbing !important;
-    }
-
     .preview-media-item {
       cursor: pointer;
       transition: outline 0.12s;
@@ -815,11 +806,11 @@
         </div>
       </div>
 
-      <!-- EFFRACTION : 2 SLIDES DISTINCTES (H1 & H2) — CONSIGNES À GAUCHE, PHOTO À DROITE -->
+      <!-- EFFRACTION : 2 SLIDES DISTINCTES (H1 & H2) — BOUTON CHOISIR / RECADRER IDENTIQUE À ASSAUT -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-5">
         <div class="border-b border-slate-700 pb-2">
           <h2 class="text-base font-bold text-blue-400 uppercase tracking-wider">Effraction — Slide H1 & Slide H2 (1 photo par slide)</h2>
-          <p class="text-xs text-slate-400">Chaque hypothèse s'affiche sur sa slide (consignes à gauche, photo à droite) ; cliquez sur 🎨 pour charger la photo dans l'Atelier Graphique et la réinjecter.</p>
+          <p class="text-xs text-slate-400">Chaque hypothèse s'affiche sur sa slide (consignes à gauche, photo à droite) ; cliquez sur 🎨 pour charger la photo dans l'Atelier Graphique.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -845,16 +836,14 @@
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="text-[11px] font-bold text-blue-300 uppercase">Photo H1 (1 photo)</div>
-              <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700 flex items-center justify-between gap-3">
-                <div id="prev-h1p1" class="w-24 h-16 bg-white rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500 shrink-0">Photo H1</div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <label class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[11px] font-bold text-white cursor-pointer">
-                    📷 Choisir
-                    <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('effracH1Photos', 0, event)" />
-                  </label>
-                  <button onclick="sendPhotoToGraphicEditor('effracH1Photos', 0)" class="px-2 py-1 bg-amber-600 hover:bg-amber-500 rounded text-[11px] font-bold text-black" title="Modifier dans Atelier Graphique">🎨</button>
-                  <button onclick="clearSlotPhoto('effracH1Photos', 0)" class="px-2 py-1 bg-red-950 hover:bg-red-900 rounded text-[11px] text-red-300">✕</button>
-                </div>
+              <div id="prev-h1p1" class="h-32 bg-white rounded flex items-center justify-center overflow-hidden text-xs text-slate-500 border border-slate-800">Photo H1</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white cursor-pointer">
+                  📷 Choisir / Recadrer
+                  <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('effracH1Photos', 0, event)" />
+                </label>
+                <button onclick="sendPhotoToGraphicEditor('effracH1Photos', 0)" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-500 rounded-lg text-xs font-bold text-black" title="Modifier dans Atelier Graphique">🎨</button>
+                <button onclick="clearSlotPhoto('effracH1Photos', 0)" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕</button>
               </div>
             </div>
           </div>
@@ -881,16 +870,14 @@
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="text-[11px] font-bold text-blue-300 uppercase">Photo H2 (1 photo)</div>
-              <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700 flex items-center justify-between gap-3">
-                <div id="prev-h2p1" class="w-24 h-16 bg-white rounded flex items-center justify-center overflow-hidden text-[10px] text-slate-500 shrink-0">Photo H2</div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <label class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded text-[11px] font-bold text-white cursor-pointer">
-                    📷 Choisir
-                    <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('effracH2Photos', 0, event)" />
-                  </label>
-                  <button onclick="sendPhotoToGraphicEditor('effracH2Photos', 0)" class="px-2 py-1 bg-amber-600 hover:bg-amber-500 rounded text-[11px] font-bold text-black" title="Modifier dans Atelier Graphique">🎨</button>
-                  <button onclick="clearSlotPhoto('effracH2Photos', 0)" class="px-2 py-1 bg-red-950 hover:bg-red-900 rounded text-[11px] text-red-300">✕</button>
-                </div>
+              <div id="prev-h2p1" class="h-32 bg-white rounded flex items-center justify-center overflow-hidden text-xs text-slate-500 border border-slate-800">Photo H2</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white cursor-pointer">
+                  📷 Choisir / Recadrer
+                  <input type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoUpload('effracH2Photos', 0, event)" />
+                </label>
+                <button onclick="sendPhotoToGraphicEditor('effracH2Photos', 0)" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-500 rounded-lg text-xs font-bold text-black" title="Modifier dans Atelier Graphique">🎨</button>
+                <button onclick="clearSlotPhoto('effracH2Photos', 0)" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕</button>
               </div>
             </div>
           </div>
@@ -956,7 +943,23 @@
         </div>
       </div>
 
-      <!-- ATELIER GRAPHIQUE TACTIQUE -->
+      <!-- AJOUT DE PHOTOS SUPPLÉMENTAIRES PAR RUBRIQUE (AO, EFFRACTION, ASSAUT) AVEC TITRE LIBRE -->
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+          <div>
+            <h2 class="text-base font-bold text-emerald-400 uppercase tracking-wider">Photos supplémentaires (1 slide par photo — titre libre)</h2>
+            <p class="text-xs text-slate-400">Ajoutez une ou plusieurs photos, choisissez la rubrique (<strong>AO</strong>, <strong>Effraction</strong>, <strong>Assaut</strong>) et nommez librement chaque slide.</p>
+          </div>
+          <label class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-xs font-bold text-white cursor-pointer">
+            + Ajouter photo(s)
+            <input type="file" accept="image/*" multiple class="hidden" onchange="handleExtraPhotoSlidesUpload(event)" />
+          </label>
+        </div>
+
+        <div id="extra-photo-slides-editor" class="space-y-3"></div>
+      </div>
+
+      <!-- ATELIER GRAPHIQUE TACTIQUE (EFFRACTION H1 & H2 SÉPARÉS + PHOTOS SUPPLÉMENTAIRES) -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 sm:p-5 space-y-4">
         <div class="flex flex-col gap-3 border-b border-slate-700 pb-3">
           <div>
@@ -964,12 +967,7 @@
             <p class="text-xs text-slate-400">Zoomez/déplacez l'image, cliquez sur un tracé ou un pion pour le déplacer ou le pivoter, et placez les personnels EFFRAC, ASSAUT ou AO.</p>
           </div>
           <div class="w-full">
-            <select id="select-canvas-tactique" onchange="selectCanvasKey('tactique', this.value)" class="w-full max-w-full truncate bg-slate-900 border border-blue-500 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none">
-              <option value="s23_ao">AO : Photo & positions personnels</option>
-              <option value="s28_assaut">ASSAUT : Photo & positions personnels</option>
-              <option value="s28_assaut_bis">ASSAUT BIS : Photo & positions personnels</option>
-              <option value="s26_portes">EFFRACTION : Photo / Croquis à modifier</option>
-            </select>
+            <select id="select-canvas-tactique" onchange="selectCanvasKey('tactique', this.value)" class="w-full max-w-full truncate bg-slate-900 border border-blue-500 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none"></select>
           </div>
         </div>
 
@@ -1109,7 +1107,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-sm font-extrabold text-white uppercase tracking-wide">Visualisation & Retouches avant extraction</h2>
-          <p class="text-[11px] text-slate-400">Cliquez sur un élément (texte ou image) pour le modifier ou le déplacer avec les flèches.</p>
+          <p class="text-[11px] text-slate-400">Cliquez sur un élément pour le sélectionner, puis utilisez les flèches pour le déplacer.</p>
         </div>
         <div class="flex items-center gap-1.5">
           <button onclick="stepSlide(-1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200" title="Slide précédente">◀</button>
@@ -1121,10 +1119,6 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800 text-xs">
-        <button id="btn-toggle-text-move" onclick="toggleTextMoveMode()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-amber-300">
-          ✥ Déplacer textes : OFF
-        </button>
-
         <!-- Pavé directionnel de déplacement pour l'élément sélectionné (image ou texte) -->
         <div class="inline-flex items-center gap-1 bg-slate-800 border border-slate-600 rounded-lg px-1.5 py-1">
           <button onclick="nudgeSelectedPreviewItem(-8, 0)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer à gauche">←</button>
@@ -1156,7 +1150,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v26';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v27';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
@@ -1306,6 +1300,9 @@
         assautBisPlaceCDG: "",
         assautBisPlaceCDM: "",
 
+        // Slides photo supplémentaires nommées librement (catégorie: 'AO' | 'Effraction' | 'Assaut')
+        extraPhotoSlides: [],
+
         catList: [
           "Allumage CAM dans le SOUM",
           "Discrétion et silence absolus lors de l'approche",
@@ -1329,6 +1326,8 @@
           s20_transport: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
           s21_demot: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
           s23_ao: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s26_h1: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
+          s26_h2: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
           s26_portes: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
           s28_assaut: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 },
           s28_assaut_bis: { bg: null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 }
@@ -1447,6 +1446,12 @@
       });
       state.effracH1Photos = [Array.isArray(state.effracH1Photos) ? (state.effracH1Photos[0] || null) : null];
       state.effracH2Photos = [Array.isArray(state.effracH2Photos) ? (state.effracH2Photos[0] || null) : null];
+      if (!Array.isArray(state.extraPhotoSlides)) state.extraPhotoSlides = [];
+      state.extraPhotoSlides.forEach(item => {
+        if (item.canvasKey && !state.canvases[item.canvasKey]) {
+          state.canvases[item.canvasKey] = { bg: item.photo || null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 };
+        }
+      });
     }
 
     function loadDraftFromStorage() {
@@ -1710,6 +1715,8 @@
       document.getElementById('target-photo-count').textContent = `${state.targetPhotos.length} photo(s)`;
       renderCrestPreviews();
       renderSlotPhotoPreviews();
+      renderExtraPhotoSlidesEditor();
+      populateTactiqueCanvasSelect();
     }
 
     function updateDefaultUnit(val) {
@@ -1848,14 +1855,14 @@
         alert("Aucune photo présente sur cet emplacement.");
         return;
       }
-      state.canvases.s26_portes.bg = src;
-      state.canvases.s26_portes.viewZoom = 1;
-      state.canvases.s26_portes.viewPanX = 0;
-      state.canvases.s26_portes.viewPanY = 0;
-      editors.tactique.currentKey = 's26_portes';
+      const targetKey = arrayKey === 'effracH1Photos' ? 's26_h1' : 's26_h2';
+      state.canvases[targetKey].bg = src;
+      state.canvases[targetKey].viewZoom = 1;
+      state.canvases[targetKey].viewPanX = 0;
+      state.canvases[targetKey].viewPanY = 0;
+      editors.tactique.currentKey = targetKey;
       editors.tactique.selectedShapeIdx = -1;
-      const sel = document.getElementById('select-canvas-tactique');
-      if (sel) sel.value = 's26_portes';
+      populateTactiqueCanvasSelect();
       buildToolbar('tactique');
       redrawCanvas('tactique');
       saveDraftToStorage();
@@ -1876,6 +1883,127 @@
       renderSlotPhotoPreviews();
       saveDraftToStorage();
       alert(`Image annotée injectée dans ${targetArrayKey === 'effracH1Photos' ? 'Hypothèse H1' : 'Hypothèse H2'}.`);
+    }
+
+    // =========================================================================
+    // 4B. SLIDES PHOTO SUPPLÉMENTAIRES (AO, EFFRACTION, ASSAUT) & LISTE ATELIER
+    // =========================================================================
+    function handleExtraPhotoSlidesUpload(event) {
+      const files = Array.from((event.target && event.target.files) || []);
+      if (!files.length) return;
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          compressImageDataUrl(ev.target.result, 1280, 0.82, (compressed) => {
+            if (!Array.isArray(state.extraPhotoSlides)) state.extraPhotoSlides = [];
+            const num = state.extraPhotoSlides.length + 1;
+            const canvasKey = `s_extra_${Date.now()}_${idx}_${Math.floor(Math.random() * 1000)}`;
+            state.canvases[canvasKey] = { bg: compressed, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 };
+            state.extraPhotoSlides.push({
+              id: canvasKey,
+              canvasKey,
+              category: 'Assaut',
+              title: `Photo complémentaire ${num}`,
+              photo: compressed
+            });
+            renderExtraPhotoSlidesEditor();
+            populateTactiqueCanvasSelect();
+            saveDraftToStorage();
+          });
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = '';
+    }
+
+    function updateExtraPhotoSlide(idx, field, val) {
+      if (!state.extraPhotoSlides[idx]) return;
+      state.extraPhotoSlides[idx][field] = val;
+      if (field === 'category' || field === 'title') {
+        populateTactiqueCanvasSelect();
+      }
+      saveDraftToStorage();
+    }
+
+    function editExtraPhotoSlideInCanvas(idx) {
+      const item = state.extraPhotoSlides[idx];
+      if (!item) return;
+      if (!state.canvases[item.canvasKey]) {
+        state.canvases[item.canvasKey] = { bg: item.photo || null, shapes: [], viewZoom: 1, viewPanX: 0, viewPanY: 0 };
+      } else if (!state.canvases[item.canvasKey].bg && item.photo) {
+        state.canvases[item.canvasKey].bg = item.photo;
+      }
+      editors.tactique.currentKey = item.canvasKey;
+      editors.tactique.selectedShapeIdx = -1;
+      populateTactiqueCanvasSelect();
+      buildToolbar('tactique');
+      redrawCanvas('tactique');
+      document.getElementById('stage-tactique').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function removeExtraPhotoSlide(idx) {
+      const item = state.extraPhotoSlides[idx];
+      if (item && state.canvases[item.canvasKey]) {
+        delete state.canvases[item.canvasKey];
+      }
+      if (item && editors.tactique.currentKey === item.canvasKey) {
+        editors.tactique.currentKey = 's23_ao';
+      }
+      state.extraPhotoSlides.splice(idx, 1);
+      renderExtraPhotoSlidesEditor();
+      populateTactiqueCanvasSelect();
+      buildToolbar('tactique');
+      redrawCanvas('tactique');
+      saveDraftToStorage();
+    }
+
+    function renderExtraPhotoSlidesEditor() {
+      const box = document.getElementById('extra-photo-slides-editor');
+      if (!box) return;
+      const list = state.extraPhotoSlides || [];
+      if (!list.length) {
+        box.innerHTML = `<div class="text-xs text-slate-400 italic">Aucune photo supplémentaire ajoutée.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((item, idx) => `
+        <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 flex-1 min-w-0">
+            <img src="${item.photo || ''}" class="w-20 h-14 object-contain bg-white rounded border border-slate-700 shrink-0" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 min-w-0">
+              <select onchange="updateExtraPhotoSlide(${idx}, 'category', this.value)" class="bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white">
+                <option value="AO" ${item.category === 'AO' ? 'selected' : ''}>Rubrique : AO</option>
+                <option value="Effraction" ${item.category === 'Effraction' ? 'selected' : ''}>Rubrique : Effraction</option>
+                <option value="Assaut" ${item.category === 'Assaut' ? 'selected' : ''}>Rubrique : Assaut</option>
+              </select>
+              <input type="text" value="${escapeAttr(item.title || '')}" oninput="updateExtraPhotoSlide(${idx}, 'title', this.value)" placeholder="Nom libre de la slide..." class="bg-slate-800 border border-amber-500/60 rounded-lg px-2.5 py-1.5 text-xs font-bold text-amber-200" />
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="editExtraPhotoSlideInCanvas(${idx})" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-500 rounded-lg text-xs font-bold text-black" title="Annoter dans l'Atelier Graphique">🎨</button>
+            <button onclick="removeExtraPhotoSlide(${idx})" class="px-2.5 py-1.5 bg-red-950 hover:bg-red-900 rounded-lg text-xs text-red-300">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function populateTactiqueCanvasSelect() {
+      const sel = document.getElementById('select-canvas-tactique');
+      if (!sel) return;
+      const baseOptions = [
+        { value: 's23_ao', label: 'AO : Photo & positions personnels' },
+        { value: 's26_h1', label: 'EFFRACTION H1 : Photo & annotations' },
+        { value: 's26_h2', label: 'EFFRACTION H2 : Photo & annotations' },
+        { value: 's28_assaut', label: 'ASSAUT : Photo & positions personnels' },
+        { value: 's28_assaut_bis', label: 'ASSAUT BIS : Photo & positions personnels' },
+        { value: 's26_portes', label: 'EFFRACTION : Croquis / Plan portes' }
+      ];
+      const extraOptions = (state.extraPhotoSlides || []).map((item, idx) => ({
+        value: item.canvasKey,
+        label: `${(item.category || 'ASSAUT').toUpperCase()} — ${item.title || `Photo ${idx + 1}`}`
+      }));
+      const allOpts = [...baseOptions, ...extraOptions];
+      const currentVal = editors.tactique.currentKey || 's23_ao';
+      sel.innerHTML = allOpts.map(o => `<option value="${escapeAttr(o.value)}" ${o.value === currentVal ? 'selected' : ''}>${escapeHtml(o.label)}</option>`).join('');
     }
 
     function renderSlotPhotoPreviews() {
@@ -2617,7 +2745,7 @@
       const selShape = (ed.selectedShapeIdx >= 0 && cData?.shapes[ed.selectedShapeIdx]) ? cData.shapes[ed.selectedShapeIdx] : null;
       const angleDeg = selShape ? (selShape.rotation || 0) : 0;
       const hasTextSelected = selShape && (selShape.type === 'text' || selShape.type === 'role_pin' || selShape.type === 'ao_pin');
-      const showHypExport = group === 'tactique' && key === 's26_portes';
+      const showHypExport = group === 'tactique' && (key === 's26_h1' || key === 's26_h2' || key === 's26_portes');
 
       const container = document.getElementById(`toolbar-${group}`);
       container.innerHTML = `
@@ -3140,37 +3268,13 @@
     }
 
     // =========================================================================
-    // 9. VISUALISATION RESPONSIVE 16:9, DÉPLACEMENT TEXTE & RETOUCHE IMAGES
+    // 9. VISUALISATION RESPONSIVE 16:9 & DÉPLACEMENT UNIQUEMENT PAR FLÈCHES
     // =========================================================================
     const BASE_SLIDE_W = 1120;
     const BASE_SLIDE_H = 630;
 
-    let textMoveModeEnabled = false;
     let selectedPreviewMediaEl = null;
     let selectedPreviewTextEl = null;
-
-    function toggleTextMoveMode() {
-      textMoveModeEnabled = !textMoveModeEnabled;
-      const container = document.getElementById('slides-container');
-      const btn = document.getElementById('btn-toggle-text-move');
-      if (container) container.classList.toggle('preview-move-mode', textMoveModeEnabled);
-      if (btn) {
-        btn.textContent = textMoveModeEnabled ? '✥ Déplacer textes : ON' : '✥ Déplacer textes : OFF';
-        btn.className = textMoveModeEnabled
-          ? "px-2.5 py-1.5 rounded-lg bg-amber-500 text-black font-bold"
-          : "px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-amber-300";
-      }
-      document.querySelectorAll('#slides-container .editable-field').forEach(el => {
-        el.setAttribute('contenteditable', textMoveModeEnabled ? 'false' : 'true');
-      });
-    }
-
-    function getSlideScaleFactor() {
-      const slot = document.querySelector('#slides-container .slide-slot');
-      if (!slot) return 1;
-      const availW = slot.clientWidth || window.innerWidth - 24;
-      return Math.min(1, availW / BASE_SLIDE_W) || 1;
-    }
 
     function applyPreviewTextTransform(el) {
       if (!el) return;
@@ -3199,18 +3303,12 @@
       alert("Cliquez d'abord sur une image ou une zone de texte dans une slide.");
     }
 
-    function setupPreviewTextDragging() {
-      let dragEl = null;
-      let startX = 0;
-      let startY = 0;
-      let origTx = 0;
-      let origTy = 0;
-
+    function setupPreviewTextSelection() {
       document.querySelectorAll('#slides-container .editable-field').forEach(el => {
         if (!el.dataset.tx) el.dataset.tx = '0';
         if (!el.dataset.ty) el.dataset.ty = '0';
-
-        const selectText = () => {
+        el.addEventListener('click', (evt) => {
+          evt.stopPropagation();
           if (selectedPreviewTextEl && selectedPreviewTextEl !== el) {
             selectedPreviewTextEl.classList.remove('preview-text-selected');
           }
@@ -3220,51 +3318,8 @@
             selectedPreviewMediaEl.classList.remove('preview-media-selected');
             selectedPreviewMediaEl = null;
           }
-        };
-
-        el.addEventListener('click', selectText);
-
-        const onDown = (evt) => {
-          selectText();
-          if (!textMoveModeEnabled) return;
-          evt.preventDefault();
-          evt.stopPropagation();
-          dragEl = el;
-          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-          const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-          startX = clientX;
-          startY = clientY;
-          origTx = parseFloat(el.dataset.tx || '0') || 0;
-          origTy = parseFloat(el.dataset.ty || '0') || 0;
-        };
-
-        el.addEventListener('mousedown', onDown);
-        el.addEventListener('touchstart', onDown, { passive: false });
+        });
       });
-
-      const onMove = (evt) => {
-        if (!dragEl) return;
-        evt.preventDefault();
-        const scale = getSlideScaleFactor();
-        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-        const dx = (clientX - startX) / scale;
-        const dy = (clientY - startY) / scale;
-        const nx = Math.round(origTx + dx);
-        const ny = Math.round(origTy + dy);
-        dragEl.dataset.tx = String(nx);
-        dragEl.dataset.ty = String(ny);
-        applyPreviewTextTransform(dragEl);
-      };
-
-      const onUp = () => {
-        dragEl = null;
-      };
-
-      window.addEventListener('mousemove', onMove);
-      window.addEventListener('mouseup', onUp);
-      window.addEventListener('touchmove', onMove, { passive: false });
-      window.addEventListener('touchend', onUp);
     }
 
     function applyPreviewMediaTransform(el) {
@@ -3280,13 +3335,7 @@
       el.style.clipPath = `inset(${ct}% ${cr}% ${cb}% ${cl}%)`;
     }
 
-    function setupPreviewMediaInteractions() {
-      let dragMedia = null;
-      let startX = 0;
-      let startY = 0;
-      let origTx = 0;
-      let origTy = 0;
-
+    function setupPreviewMediaSelection() {
       document.querySelectorAll('#slides-container .preview-media-item').forEach(el => {
         if (!el.dataset.mtx) el.dataset.mtx = '0';
         if (!el.dataset.mty) el.dataset.mty = '0';
@@ -3296,7 +3345,7 @@
         if (!el.dataset.cbottom) el.dataset.cbottom = '0';
         if (!el.dataset.cleft) el.dataset.cleft = '0';
 
-        const onDown = (evt) => {
+        el.addEventListener('click', (evt) => {
           evt.stopPropagation();
           if (selectedPreviewMediaEl && selectedPreviewMediaEl !== el) {
             selectedPreviewMediaEl.classList.remove('preview-media-selected');
@@ -3307,41 +3356,8 @@
             selectedPreviewTextEl.classList.remove('preview-text-selected');
             selectedPreviewTextEl = null;
           }
-
-          if (textMoveModeEnabled) return;
-          dragMedia = el;
-          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-          const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-          startX = clientX;
-          startY = clientY;
-          origTx = parseFloat(el.dataset.mtx || '0') || 0;
-          origTy = parseFloat(el.dataset.mty || '0') || 0;
-        };
-
-        el.addEventListener('mousedown', onDown);
-        el.addEventListener('touchstart', onDown, { passive: false });
+        });
       });
-
-      const onMove = (evt) => {
-        if (!dragMedia) return;
-        const scale = getSlideScaleFactor();
-        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-        const dx = (clientX - startX) / scale;
-        const dy = (clientY - startY) / scale;
-        dragMedia.dataset.mtx = String(Math.round(origTx + dx));
-        dragMedia.dataset.mty = String(Math.round(origTy + dy));
-        applyPreviewMediaTransform(dragMedia);
-      };
-
-      const onUp = () => {
-        dragMedia = null;
-      };
-
-      window.addEventListener('mousemove', onMove);
-      window.addEventListener('mouseup', onUp);
-      window.addEventListener('touchmove', onMove, { passive: false });
-      window.addEventListener('touchend', onUp);
     }
 
     function adjustSelectedPreviewMediaScale(delta) {
@@ -3479,11 +3495,17 @@
       `;
     }
 
-    function renderHypothesisSlide(label, hypText, orgaText, annonceText, sortieText, photos) {
+    function renderHypothesisSlide(label, hypText, orgaText, annonceText, sortieText, photos, hypCanvasKey = '') {
+      const customCanvas = hypCanvasKey ? state.canvases[hypCanvasKey] : null;
+      const hasCustomCanvas = customCanvas && (customCanvas.bg || (customCanvas.shapes && customCanvas.shapes.length > 0));
       const singlePhoto = (photos && photos[0]) ? photos[0] : null;
-      const photoHTML = singlePhoto
-        ? `<img src="${singlePhoto}" class="preview-media-item w-full h-full object-contain bg-white rounded"/>`
-        : `<div class="border border-dashed border-slate-300 rounded-lg w-full h-full flex items-center justify-center text-xs text-slate-400 font-semibold">Photo ${label}</div>`;
+
+      let photoHTML = `<div class="border border-dashed border-slate-300 rounded-lg w-full h-full flex items-center justify-center text-xs text-slate-400 font-semibold">Photo ${label}</div>`;
+      if (hasCustomCanvas) {
+        photoHTML = `<canvas data-slide-canvas="${hypCanvasKey}" width="960" height="540" class="preview-media-item w-full h-full object-contain bg-white rounded"></canvas>`;
+      } else if (singlePhoto) {
+        photoHTML = `<img src="${singlePhoto}" class="preview-media-item w-full h-full object-contain bg-white rounded"/>`;
+      }
 
       return `
         <div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">HYPOTHÈSE ${escapeHtml(label)}</span></div>
@@ -3514,6 +3536,19 @@
           </div>
         </div>
       `;
+    }
+
+    function getExtraSlidesForCategory(categoryName) {
+      return (state.extraPhotoSlides || [])
+        .filter(item => (item.category || '').toLowerCase() === categoryName.toLowerCase())
+        .map(item => `
+          <div class="slide-wrapper">
+            <div class="slide-header"><span>${escapeHtml(item.category || 'PHOTO')}</span><span class="slide-sub">${escapeHtml(item.title || 'Sans titre')}</span></div>
+            <div class="slide-body items-center justify-center bg-white">
+              <canvas data-slide-canvas="${escapeAttr(item.canvasKey)}" width="960" height="540" class="preview-media-item w-full h-full object-contain bg-white rounded"></canvas>
+            </div>
+          </div>
+        `);
     }
 
     function populateJumpSelect(totalSlides) {
@@ -3579,8 +3614,12 @@
           }).join('')
         : `<div class="text-[11px] text-slate-500 italic">Aucun personnel AO</div>`;
 
+      const extraAOSlides = getExtraSlidesForCategory('AO');
+      const extraEffracSlides = getExtraSlidesForCategory('Effraction');
+      const extraAssautSlides = getExtraSlidesForCategory('Assaut');
+
       const rawSlides = [
-        // GARDE (rondache agrandie w-52 h-52)
+        // GARDE
         `
         <div class="slide-body items-center justify-center text-center gap-3">
           <img src="${state.crestImg}" class="preview-media-item w-52 h-52 object-contain mb-1" />
@@ -3745,7 +3784,7 @@
           <div class="slide-body">${renderGraphicSlideBody('s21_demot', state.demotAddr)}</div>
         </div>
         ` : '',
-        // CELLULE AO (AVANT EFFRACTION)
+        // CELLULE AO (AVANT EFFRACTION) + PHOTOS SUPPLÉMENTAIRES AO
         `
         <div class="slide-wrapper">
           <div class="slide-header"><span>CELLULE AO</span><span class="slide-sub">SURVEILLANCE & DISPOSITIF</span></div>
@@ -3770,13 +3809,15 @@
           </div>
         </div>
         `,
-        // EFFRACTION SLIDE H1 (CONSIGNES À GAUCHE, PHOTO À DROITE)
-        renderHypothesisSlide('H1', state.effracH1, state.effracOrgaH1, state.effracAnnonceH1, state.effracSortieH1, state.effracH1Photos),
-        // EFFRACTION SLIDE H2 (CONSIGNES À GAUCHE, PHOTO À DROITE)
-        renderHypothesisSlide('H2', state.effracH2, state.effracOrgaH2, state.effracAnnonceH2, state.effracSortieH2, state.effracH2Photos),
-        // PORTES EFFRACTION (CONDITIONNEL)
+        ...extraAOSlides,
+
+        // EFFRACTION SLIDE H1 + SLIDE H2 (PAS DE SLIDE SUPPLÉMENTAIRE PHOTO SEULE) + PHOTOS SUPPLÉMENTAIRES EFFRACTION + PORTES
+        renderHypothesisSlide('H1', state.effracH1, state.effracOrgaH1, state.effracAnnonceH1, state.effracSortieH1, state.effracH1Photos, 's26_h1'),
+        renderHypothesisSlide('H2', state.effracH2, state.effracOrgaH2, state.effracAnnonceH2, state.effracSortieH2, state.effracH2Photos, 's26_h2'),
+        ...extraEffracSlides,
         isGraphicSlideFilled('s26_portes') ? `<div class="slide-wrapper"><div class="slide-header"><span>EFFRACTION</span><span class="slide-sub">CROQUIS / PLAN PORTES</span></div><div class="slide-body">${renderGraphicSlideBody('s26_portes')}</div></div>` : '',
-        // ASSAUT
+
+        // ASSAUT + ASSAUT BIS OPTIONNEL + PHOTOS SUPPLÉMENTAIRES ASSAUT
         `
         <div class="slide-wrapper">
           <div class="slide-header"><span>ASSAUT</span><span class="slide-sub">EXÉCUTION & DISPOSITIF</span></div>
@@ -3801,7 +3842,6 @@
           </div>
         </div>
         `,
-        // ASSAUT BIS (OPTIONNEL — LIÉ À H2)
         state.hasAssautBis ? `
         <div class="slide-wrapper">
           <div class="slide-header"><span>ASSAUT BIS</span><span class="slide-sub">OPTIONNEL — LIÉ À HYPOTHÈSE H2</span></div>
@@ -3826,6 +3866,8 @@
           </div>
         </div>
         ` : '',
+        ...extraAssautSlides,
+
         // CONDUITES À TENIR (CAT GÉNÉRALES & CNC)
         `
         <div class="slide-wrapper">
@@ -3880,19 +3922,13 @@
       document.querySelectorAll('canvas[data-slide-canvas]').forEach(cvs => {
         const key = cvs.getAttribute('data-slide-canvas');
         const ctx = cvs.getContext('2d');
-        renderShapesToCtx(ctx, 960, 540, state.canvases[key], null, -1, false);
+        const cObj = state.canvases[key] || { bg: null, shapes: [] };
+        renderShapesToCtx(ctx, 960, 540, cObj, null, -1, false);
       });
 
-      container.classList.toggle('preview-move-mode', textMoveModeEnabled);
-      if (textMoveModeEnabled) {
-        document.querySelectorAll('#slides-container .editable-field').forEach(el => {
-          el.setAttribute('contenteditable', 'false');
-        });
-      }
-
       bindPreviewInlinePersistence();
-      setupPreviewTextDragging();
-      setupPreviewMediaInteractions();
+      setupPreviewTextSelection();
+      setupPreviewMediaSelection();
       populateJumpSelect(totalCount);
       layoutPreviewSlides();
     }
@@ -3922,6 +3958,8 @@
         renderAOPersonnelEditor();
         renderRameLivePreview();
         renderSlotPhotoPreviews();
+        renderExtraPhotoSlidesEditor();
+        populateTactiqueCanvasSelect();
         toggleConditional('assaut-bis-box', !!state.hasAssautBis);
         buildToolbar('tactique');
         redrawCanvas('tactique');
