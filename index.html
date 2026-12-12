@@ -150,6 +150,11 @@
       outline: 2.5px solid #2563eb;
     }
 
+    .preview-text-selected {
+      outline: 2.5px solid #f59e0b !important;
+      background-color: rgba(245, 158, 11, 0.12);
+    }
+
     .preview-move-mode .editable-field {
       cursor: grab !important;
       outline: 2px dashed #f59e0b !important;
@@ -261,7 +266,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .editable-field:hover, .editable-field:focus, .preview-media-item:hover, .preview-media-selected {
+      .editable-field:hover, .editable-field:focus, .preview-text-selected, .preview-media-item:hover, .preview-media-selected {
         outline: none !important;
         background: transparent !important;
       }
@@ -1104,7 +1109,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-sm font-extrabold text-white uppercase tracking-wide">Visualisation & Retouches avant extraction</h2>
-          <p class="text-[11px] text-slate-400">Cliquez sur un texte pour le modifier, ou activez le déplacement de texte / retouche d'image.</p>
+          <p class="text-[11px] text-slate-400">Cliquez sur un élément (texte ou image) pour le modifier ou le déplacer avec les flèches.</p>
         </div>
         <div class="flex items-center gap-1.5">
           <button onclick="stepSlide(-1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200" title="Slide précédente">◀</button>
@@ -1119,6 +1124,14 @@
         <button id="btn-toggle-text-move" onclick="toggleTextMoveMode()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-amber-300">
           ✥ Déplacer textes : OFF
         </button>
+
+        <!-- Pavé directionnel de déplacement pour l'élément sélectionné (image ou texte) -->
+        <div class="inline-flex items-center gap-1 bg-slate-800 border border-slate-600 rounded-lg px-1.5 py-1">
+          <button onclick="nudgeSelectedPreviewItem(-8, 0)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer à gauche">←</button>
+          <button onclick="nudgeSelectedPreviewItem(0, -8)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer vers le haut">↑</button>
+          <button onclick="nudgeSelectedPreviewItem(0, 8)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer vers le bas">↓</button>
+          <button onclick="nudgeSelectedPreviewItem(8, 0)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold text-white" title="Déplacer à droite">→</button>
+        </div>
 
         <div class="h-5 w-px bg-slate-700 mx-0.5 hidden sm:block"></div>
 
@@ -1143,7 +1156,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v25';
+    const STORAGE_KEY = 'smepp_oi_psig_sabre_draft_v26';
 
     // =========================================================================
     // 1. GESTION DE L'EN-TÊTE RÉTRACTABLE & NAVIGATION RETOUR SÉCURISÉE
@@ -2469,7 +2482,7 @@
     }
 
     // =========================================================================
-    // 8. ATELIER GRAPHIQUE
+    // 8. ATELIER GRAPHIQUE + DÉPLACEMENT AUX FLÈCHES
     // =========================================================================
     const editors = {
       terrain: {
@@ -2513,6 +2526,19 @@
       const hasBg = !!(c.bg && String(c.bg).trim().length > 0);
       const hasShapes = Array.isArray(c.shapes) && c.shapes.length > 0;
       return hasBg || hasShapes;
+    }
+
+    function nudgeSelectedCanvasShape(group, dx, dy) {
+      const ed = editors[group];
+      const key = ed.currentKey;
+      const shapes = state.canvases[key]?.shapes || [];
+      if (ed.selectedShapeIdx < 0 || ed.selectedShapeIdx >= shapes.length) {
+        alert("Cliquez d'abord sur une forme ou un pion pour le sélectionner.");
+        return;
+      }
+      translateShape(shapes[ed.selectedShapeIdx], dx, dy);
+      redrawCanvas(group);
+      saveDraftToStorage();
     }
 
     function adjustZoom(group, delta) {
@@ -2618,6 +2644,13 @@
           <button onclick="placeRolePinsOnCanvas('${group}', 'ASSAUT')" class="px-2 py-1.5 rounded font-bold bg-blue-700 hover:bg-blue-600 text-white">📍 ASSAUT</button>
           <button onclick="placeRolePinsOnCanvas('${group}', 'AO')" class="px-2 py-1.5 rounded font-bold bg-emerald-700 hover:bg-emerald-600 text-white">📍 AO</button>
 
+          <div class="inline-flex items-center gap-0.5 bg-slate-800 border border-slate-600 rounded px-1 py-0.5">
+            <button onclick="nudgeSelectedCanvasShape('${group}', -8, 0)" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold" title="Déplacer à gauche">←</button>
+            <button onclick="nudgeSelectedCanvasShape('${group}', 0, -8)" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold" title="Déplacer vers le haut">↑</button>
+            <button onclick="nudgeSelectedCanvasShape('${group}', 0, 8)" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold" title="Déplacer vers le bas">↓</button>
+            <button onclick="nudgeSelectedCanvasShape('${group}', 8, 0)" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold" title="Déplacer à droite">→</button>
+          </div>
+
           <div class="h-5 w-px bg-slate-700 mx-0.5 hidden sm:block"></div>
 
           <button onclick="rotateSelectedShape('${group}', -15)" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 font-bold" title="Pivoter -15°">↺</button>
@@ -2696,7 +2729,7 @@
           </div>
         `;
       } else {
-        box.innerHTML = `<p class="text-xs text-slate-400 col-span-full">Astuce : Utilisez <strong>Trait</strong> ou <strong>Rect.</strong> pour tracer, <strong>↺ / ↻</strong> pour pivoter la forme sélectionnée, et <strong>− / +</strong> pour zoomer.</p>`;
+        box.innerHTML = `<p class="text-xs text-slate-400 col-span-full">Astuce : Utilisez <strong>Trait</strong> ou <strong>Rect.</strong> pour tracer, les flèches <strong>← ↑ ↓ →</strong> pour déplacer l'élément sélectionné, et <strong>− / +</strong> pour zoomer.</p>`;
       }
     }
 
@@ -3114,6 +3147,7 @@
 
     let textMoveModeEnabled = false;
     let selectedPreviewMediaEl = null;
+    let selectedPreviewTextEl = null;
 
     function toggleTextMoveMode() {
       textMoveModeEnabled = !textMoveModeEnabled;
@@ -3138,6 +3172,33 @@
       return Math.min(1, availW / BASE_SLIDE_W) || 1;
     }
 
+    function applyPreviewTextTransform(el) {
+      if (!el) return;
+      const tx = parseFloat(el.dataset.tx || '0') || 0;
+      const ty = parseFloat(el.dataset.ty || '0') || 0;
+      el.style.transform = `translate(${tx}px, ${ty}px)`;
+    }
+
+    function nudgeSelectedPreviewItem(dx, dy) {
+      if (selectedPreviewMediaEl) {
+        const tx = (parseFloat(selectedPreviewMediaEl.dataset.mtx || '0') || 0) + dx;
+        const ty = (parseFloat(selectedPreviewMediaEl.dataset.mty || '0') || 0) + dy;
+        selectedPreviewMediaEl.dataset.mtx = String(Math.round(tx));
+        selectedPreviewMediaEl.dataset.mty = String(Math.round(ty));
+        applyPreviewMediaTransform(selectedPreviewMediaEl);
+        return;
+      }
+      if (selectedPreviewTextEl) {
+        const tx = (parseFloat(selectedPreviewTextEl.dataset.tx || '0') || 0) + dx;
+        const ty = (parseFloat(selectedPreviewTextEl.dataset.ty || '0') || 0) + dy;
+        selectedPreviewTextEl.dataset.tx = String(Math.round(tx));
+        selectedPreviewTextEl.dataset.ty = String(Math.round(ty));
+        applyPreviewTextTransform(selectedPreviewTextEl);
+        return;
+      }
+      alert("Cliquez d'abord sur une image ou une zone de texte dans une slide.");
+    }
+
     function setupPreviewTextDragging() {
       let dragEl = null;
       let startX = 0;
@@ -3149,7 +3210,22 @@
         if (!el.dataset.tx) el.dataset.tx = '0';
         if (!el.dataset.ty) el.dataset.ty = '0';
 
+        const selectText = () => {
+          if (selectedPreviewTextEl && selectedPreviewTextEl !== el) {
+            selectedPreviewTextEl.classList.remove('preview-text-selected');
+          }
+          selectedPreviewTextEl = el;
+          el.classList.add('preview-text-selected');
+          if (selectedPreviewMediaEl) {
+            selectedPreviewMediaEl.classList.remove('preview-media-selected');
+            selectedPreviewMediaEl = null;
+          }
+        };
+
+        el.addEventListener('click', selectText);
+
         const onDown = (evt) => {
+          selectText();
           if (!textMoveModeEnabled) return;
           evt.preventDefault();
           evt.stopPropagation();
@@ -3178,7 +3254,7 @@
         const ny = Math.round(origTy + dy);
         dragEl.dataset.tx = String(nx);
         dragEl.dataset.ty = String(ny);
-        dragEl.style.transform = `translate(${nx}px, ${ny}px)`;
+        applyPreviewTextTransform(dragEl);
       };
 
       const onUp = () => {
@@ -3227,6 +3303,10 @@
           }
           selectedPreviewMediaEl = el;
           el.classList.add('preview-media-selected');
+          if (selectedPreviewTextEl) {
+            selectedPreviewTextEl.classList.remove('preview-text-selected');
+            selectedPreviewTextEl = null;
+          }
 
           if (textMoveModeEnabled) return;
           dragMedia = el;
@@ -3399,7 +3479,6 @@
       `;
     }
 
-    // Slide Hypothèse H1 / H2 : consignes à gauche, photo à droite (pas de slide image seule)
     function renderHypothesisSlide(label, hypText, orgaText, annonceText, sortieText, photos) {
       const singlePhoto = (photos && photos[0]) ? photos[0] : null;
       const photoHTML = singlePhoto
@@ -3477,6 +3556,7 @@
     function generateAllSlides() {
       const container = document.getElementById('slides-container');
       selectedPreviewMediaEl = null;
+      selectedPreviewTextEl = null;
       const fullTarget = `${(state.targetNom || 'NOM').toUpperCase()} ${state.targetPrenom || 'Prénom'} (TARGET)`;
       const dobLine = `${state.targetDob || 'JJ/MM/AAAA'} ${state.targetAge ? `(${state.targetAge})` : ''} — ${state.targetPob || 'LIEU (CP)'}`;
       const aliasDisplay = state.hasAlias ? (state.targetAlias.trim() || 'Oui (à préciser)') : 'Néant';
@@ -3500,10 +3580,10 @@
         : `<div class="text-[11px] text-slate-500 italic">Aucun personnel AO</div>`;
 
       const rawSlides = [
-        // GARDE
+        // GARDE (rondache agrandie w-52 h-52)
         `
         <div class="slide-body items-center justify-center text-center gap-3">
-          <img src="${state.crestImg}" class="preview-media-item w-36 h-36 object-contain mb-1" />
+          <img src="${state.crestImg}" class="preview-media-item w-52 h-52 object-contain mb-1" />
           <div class="text-2xl font-black tracking-wider uppercase editable-field" contenteditable="true">ORDRE INITIAL</div>
           <div class="text-lg font-extrabold text-slate-800 uppercase editable-field" contenteditable="true">${escapeHtml(state.uniteHeader)}</div>
           <div class="w-2/3 h-0.5 bg-black my-1"></div>
