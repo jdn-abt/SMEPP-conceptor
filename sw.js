@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smepp-oi-offline-v21';
+const CACHE_NAME = 'smepp-oi-offline-v2.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
